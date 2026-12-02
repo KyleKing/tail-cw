@@ -239,11 +239,6 @@ def default_memory_ceiling_mb() -> int | None:
     return int(physical * DEFAULT_MEMORY_FRACTION) if physical else None
 
 
-def memory_ceiling_mb() -> int | None:
-    """The ceiling in force, for parts of the process that can honor it natively."""
-    return _MEMORY_CEILING['mb']
-
-
 def duckdb_memory_limit() -> str | None:
     """The ``SET memory_limit`` value a DuckDB connection should adopt, if any."""
     mb = _MEMORY_CEILING['mb']
