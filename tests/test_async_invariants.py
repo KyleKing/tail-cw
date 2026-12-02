@@ -293,8 +293,10 @@ async def test_resolve_parquet_paths_cancels_siblings_when_one_fails(tmp_path: P
         yield _event(log_group)
 
     config = TailCWConfig(cache=CacheConfig(cache_dir=tmp_path / 'cache'))
-    with blocking_pool(max_workers=2) as pool, pytest.raises(BaseExceptionGroup) as caught:
+    with (
+        blocking_pool(max_workers=2) as pool,
+        pytest.RaisesGroup(pytest.RaisesExc(RuntimeError, match='fetch exploded'), flatten_subgroups=True),
+    ):
         await resolve_parquet_paths(object(), _requests(3), config, fetch_events=fetch, executor=pool)
 
-    assert caught.group_contains(RuntimeError, match='fetch exploded')
     assert finished == [], 'siblings kept running after a failure'
