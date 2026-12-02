@@ -24,7 +24,7 @@ from rich.console import Group
 from rich.text import Text
 from textual import events
 from textual.app import ComposeResult
-from textual.binding import Binding
+from textual.binding import Binding, BindingType
 from textual.containers import Container, Horizontal, Vertical, VerticalScroll
 from textual.widgets import Label, Markdown, Static
 
@@ -242,7 +242,7 @@ class DashboardScreen(ShellScreen):
     }
     """
 
-    BINDINGS: ClassVar[Sequence[Binding]] = [
+    BINDINGS: ClassVar[list[BindingType]] = [
         Binding('h', 'nav_left', 'Left'),
         Binding('j', 'nav_down', 'Down'),
         Binding('k', 'nav_up', 'Up'),

@@ -49,7 +49,7 @@ def _tolerate_unwritable_sso_cache() -> None:
     The tracebacks duplicate the error the CLI already prints. Remove this when botocore
     keeps a refreshed token it cannot save.
     """
-    AioSSOTokenProvider.DEFAULT_CACHE_CLS = _WriteTolerantTokenCache
+    AioSSOTokenProvider.DEFAULT_CACHE_CLS = _WriteTolerantTokenCache  # ty: ignore[invalid-assignment]
     for name in ('aiobotocore.credentials', 'aiobotocore.tokens'):
         logging.getLogger(name).setLevel(logging.ERROR)
 

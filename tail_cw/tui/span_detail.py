@@ -7,12 +7,12 @@ none of that fits on a row. Without this screen it was fetched and unreachable.
 
 from __future__ import annotations
 
-from collections.abc import Iterator, Sequence
+from collections.abc import Iterator
 from typing import ClassVar
 
 from rich.text import Text
 from textual.app import ComposeResult
-from textual.binding import Binding
+from textual.binding import Binding, BindingType
 from textual.containers import VerticalScroll
 from textual.screen import ModalScreen
 from textual.widgets import Label, Static
@@ -75,7 +75,7 @@ class SpanDetailScreen(ModalScreen[None]):
     }
     """
 
-    BINDINGS: ClassVar[Sequence[Binding]] = [  # type: ignore[assignment]
+    BINDINGS: ClassVar[list[BindingType]] = [
         Binding('escape,q,enter', 'dismiss', 'Close'),
     ]
 

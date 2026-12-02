@@ -8,13 +8,12 @@ shapes with counts, per ADR 0008.
 
 from __future__ import annotations
 
-from collections.abc import Sequence
 from typing import TYPE_CHECKING, ClassVar
 
 from rich.text import Text
 from textual import on
 from textual.app import ComposeResult
-from textual.binding import Binding
+from textual.binding import Binding, BindingType
 from textual.widgets import DataTable, Input
 
 from tail_cw.aws.log_groups import LogGroupInfo, resolve_group_pattern
@@ -123,7 +122,7 @@ def _append_roster(body: Text, preview: GroupPreview) -> None:
 class GroupsScreen(ShellScreen):
     """Browse log groups, preview their contents, and open a selection."""
 
-    BINDINGS: ClassVar[Sequence[Binding]] = [
+    BINDINGS: ClassVar[list[BindingType]] = [
         Binding('slash', 'open_filter', 'Filter', key_display='/'),
         Binding('space', 'toggle_select', 'Select'),
         Binding('enter', 'open_logs', 'Open logs'),

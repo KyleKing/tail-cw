@@ -21,7 +21,7 @@ from typing import Any, ClassVar
 from rich.text import Text
 from textual import events, on
 from textual.app import ComposeResult
-from textual.binding import Binding
+from textual.binding import Binding, BindingType
 from textual.containers import Container, Horizontal
 from textual.message import Message
 from textual.timer import Timer
@@ -182,7 +182,7 @@ class LogsScreen(ShellScreen):  # ruff: ignore[too-many-public-methods]
     }
     """
 
-    BINDINGS: ClassVar[Sequence[Binding]] = [
+    BINDINGS: ClassVar[list[BindingType]] = [
         Binding('/', 'focus_search', 'Search', show=True),
         Binding('enter', 'show_detail', 'Detail', show=True),
         Binding('r', 'refresh', 'Refresh', show=True),
@@ -267,7 +267,7 @@ class LogsScreen(ShellScreen):  # ruff: ignore[too-many-public-methods]
                     show_cursor=True,
                     cursor_type='row',
                 )
-                yield FacetsPanel(id='facets')
+                yield FacetsPanel(widget_id='facets')
             yield Label('No logs loaded', id='status')
 
     def on_mount(self) -> None:

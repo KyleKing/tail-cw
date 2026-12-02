@@ -10,14 +10,13 @@ neither a key from a value nor a string from a number.
 
 from __future__ import annotations
 
-from collections.abc import Sequence
 from typing import ClassVar
 
 from rich.console import RenderableType
 from rich.json import JSON
 from rich.text import Text
 from textual.app import ComposeResult
-from textual.binding import Binding
+from textual.binding import Binding, BindingType
 from textual.containers import Vertical, VerticalScroll
 from textual.screen import ModalScreen
 from textual.widgets import Static
@@ -70,7 +69,7 @@ class RecordDetailScreen(ModalScreen[None]):
     }
     """
 
-    BINDINGS: ClassVar[Sequence[Binding]] = [  # type: ignore[assignment]
+    BINDINGS: ClassVar[list[BindingType]] = [
         Binding('escape', 'dismiss_modal', 'Close', show=True),
         Binding('q', 'dismiss_modal', 'Close', show=False),
         Binding('r', 'toggle_raw', 'Raw line', show=True),

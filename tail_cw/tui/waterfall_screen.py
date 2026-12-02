@@ -9,13 +9,12 @@ Layout is :mod:`tail_cw.waterfall`; this file picks a width and paints it.
 
 from __future__ import annotations
 
-from collections.abc import Sequence
 from typing import ClassVar
 
 from rich.text import Text
 from textual import events, on
 from textual.app import ComposeResult
-from textual.binding import Binding
+from textual.binding import Binding, BindingType
 from textual.widgets import DataTable, Label
 
 from tail_cw.aws.xray import XRaySpan, XRayTrace
@@ -116,7 +115,7 @@ class WaterfallScreen(ShellScreen):
     }
     """
 
-    BINDINGS: ClassVar[Sequence[Binding]] = [
+    BINDINGS: ClassVar[list[BindingType]] = [
         Binding('r', 'reload', 'Reload'),
         Binding('s', 'toggle_inferred', 'Inferred'),
         Binding('enter', 'show_span', 'Span detail'),

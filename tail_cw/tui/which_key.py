@@ -10,7 +10,7 @@ from collections.abc import Sequence
 from typing import ClassVar
 
 from textual.app import ComposeResult
-from textual.binding import Binding
+from textual.binding import Binding, BindingType
 from textual.containers import Horizontal, VerticalScroll
 from textual.screen import ModalScreen
 from textual.widgets import Static
@@ -59,7 +59,7 @@ class WhichKeyScreen(ModalScreen[None]):
     }
     """
 
-    BINDINGS: ClassVar[Sequence[Binding]] = [  # type: ignore[assignment]
+    BINDINGS: ClassVar[list[BindingType]] = [
         Binding('escape,comma,q,question_mark', 'dismiss', 'Close'),
         Binding('down,j', 'scroll(1)', 'Down', show=False),
         Binding('up,k', 'scroll(-1)', 'Up', show=False),

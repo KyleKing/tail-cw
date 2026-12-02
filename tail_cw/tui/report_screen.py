@@ -14,7 +14,7 @@ from typing import ClassVar
 
 from rich.text import Text
 from textual.app import ComposeResult
-from textual.binding import Binding
+from textual.binding import Binding, BindingType
 from textual.containers import VerticalScroll
 from textual.widgets import Label, Markdown
 
@@ -63,7 +63,7 @@ class ReportScreen(ShellScreen):
     }
     """
 
-    BINDINGS: ClassVar[Sequence[Binding]] = [
+    BINDINGS: ClassVar[list[BindingType]] = [
         Binding('r', 'reload', 'Reload'),
         Binding('y', 'confirm', 'Run it'),
     ]

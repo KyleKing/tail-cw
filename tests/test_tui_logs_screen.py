@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+from textual.binding import Binding
 from textual.pilot import Pilot
 from textual.widgets import DataTable, Label
 
@@ -1395,7 +1396,7 @@ async def test_trace_view_multiple_toggles(tmp_path: Path):
 
 
 def test_bindings_include_trace_and_live_shortcuts():
-    keys = {binding.key for binding in LogsScreen.BINDINGS}
+    keys = {binding.key for binding in LogsScreen.BINDINGS if isinstance(binding, Binding)}
 
     assert {'t', 'shift+t', 'L', '/', 'r', 'space', 'enter'} <= keys
     assert 'q' not in keys

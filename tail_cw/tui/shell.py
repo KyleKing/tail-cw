@@ -18,7 +18,7 @@ from typing import ClassVar
 
 from textual import events, on
 from textual.app import App, ComposeResult, InvalidThemeError
-from textual.binding import ActiveBinding, Binding
+from textual.binding import ActiveBinding, Binding, BindingType
 from textual.screen import Screen
 from textual.widgets import Footer, Input, Label
 
@@ -212,7 +212,7 @@ class ShellScreen(Screen[None]):
     }
     """
 
-    BINDINGS: ClassVar[Sequence[Binding]] = [  # type: ignore[assignment]
+    BINDINGS: ClassVar[list[BindingType]] = [
         Binding('colon', 'command', 'Command', key_display=':'),
         Binding('escape', 'nav_pop', 'Back'),
         # Hidden from the footer, listed by `?`. These four are vim conventions a reader

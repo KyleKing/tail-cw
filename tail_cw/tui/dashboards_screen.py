@@ -7,13 +7,12 @@ and render.
 
 from __future__ import annotations
 
-from collections.abc import Sequence
 from typing import ClassVar
 
 from rich.text import Text
 from textual import on
 from textual.app import ComposeResult
-from textual.binding import Binding
+from textual.binding import Binding, BindingType
 from textual.widgets import DataTable, Input
 
 from tail_cw.aws.dashboards import (
@@ -85,7 +84,7 @@ def render_dashboard_detail(dashboard: Dashboard) -> Text:
 class DashboardsScreen(ShellScreen):
     """Browse the account's dashboards and open one."""
 
-    BINDINGS: ClassVar[Sequence[Binding]] = [
+    BINDINGS: ClassVar[list[BindingType]] = [
         Binding('slash', 'open_filter', 'Filter', key_display='/'),
         Binding('enter', 'open_dashboard', 'Open dashboard'),
         Binding('r', 'reload', 'Reload'),

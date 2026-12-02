@@ -64,9 +64,9 @@ class FacetsPanel(OptionList):
     }
     """
 
-    def __init__(self, **kwargs: object) -> None:
+    def __init__(self, *, widget_id: str) -> None:
         """Build an empty panel; the counts arrive through :meth:`set_facets`."""
-        super().__init__(**kwargs)  # type: ignore[arg-type]
+        super().__init__(id=widget_id)
         self._selectable: dict[str, tuple[str, str]] = {}
         """Option id to the field and value it stands for, replaced whole on every render."""
 

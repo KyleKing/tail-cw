@@ -39,13 +39,13 @@ class HiddenInput(Input):
     while showing nothing at all.
     """
 
-    def __init__(self, **kwargs: object) -> None:
+    def __init__(self, *, widget_id: str, placeholder: str) -> None:
         """Create the input closed and unfocusable.
 
         Closed in code rather than in CSS, because a subclass that declares its
         own rule for this type would otherwise decide whether it starts hidden.
         """
-        super().__init__(**kwargs)  # type: ignore[arg-type]
+        super().__init__(id=widget_id, placeholder=placeholder)
         self.display = False
         self.can_focus = False
 
@@ -81,7 +81,7 @@ class SearchLine(HiddenInput):
 
     def __init__(self, *, placeholder: str) -> None:
         """Create the search box, closed."""
-        super().__init__(id='search_input', placeholder=placeholder)
+        super().__init__(widget_id='search_input', placeholder=placeholder)
 
 
 class CommandLine(HiddenInput):
@@ -97,7 +97,9 @@ class CommandLine(HiddenInput):
 
     def __init__(self, *, completer: Completer) -> None:
         """Create the command line with a value completer, closed."""
-        super().__init__(id='command_line', placeholder=': run a command (Tab completes, Enter runs, Esc cancels)')
+        super().__init__(
+            widget_id='command_line', placeholder=': run a command (Tab completes, Enter runs, Esc cancels)'
+        )
         self._completer = completer
         self._history: list[str] = []
         self._history_index = 0

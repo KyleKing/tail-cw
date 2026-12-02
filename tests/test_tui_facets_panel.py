@@ -27,7 +27,7 @@ class _Host(App[None]):
         self.selected: list[tuple[str, str]] = []
 
     def compose(self) -> ComposeResult:  # ruff: ignore[no-self-use]
-        yield FacetsPanel(id='facets')
+        yield FacetsPanel(widget_id='facets')
 
     def on_mount(self) -> None:
         panel = self.query_one(FacetsPanel)

@@ -213,7 +213,7 @@ class Picker(Horizontal):
             The left-hand list column followed by the right-hand detail pane.
         """
         with Vertical(id='picker_list'):
-            yield FilterInput(placeholder=self._placeholder, id='picker_filter')
+            yield FilterInput(placeholder=self._placeholder, widget_id='picker_filter')
             yield DataTable(id='picker_table', cursor_type='row', zebra_stripes=True)
             yield Label('', id='picker_status')
         with VerticalScroll(id='picker_detail'):

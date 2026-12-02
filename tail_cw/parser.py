@@ -29,6 +29,10 @@ DEFAULT_STATS_FIELD_LIMIT = 10
 DEFAULT_STATS_VALUE_LIMIT = 10
 
 
+def _complete_log_groups(action: argparse.Action) -> None:
+    vars(action)['completer'] = log_group_completer
+
+
 def _add_aws_flags(parser: argparse.ArgumentParser, *, root: bool = False) -> None:
     # A subcommand's default would overwrite the value given before the subcommand.
     default = None if root else argparse.SUPPRESS
@@ -108,11 +112,13 @@ def _add_export_parsers(export: argparse.ArgumentParser) -> None:
 
 
 def _configure_logs(parser: argparse.ArgumentParser) -> None:
-    parser.add_argument(
-        'patterns',
-        nargs='*',
-        help='Log group names or glob patterns (e.g. /aws/lambda/my-function, "/aws/lambda/*")',
-    ).completer = log_group_completer  # type: ignore[attr-defined]
+    _complete_log_groups(
+        parser.add_argument(
+            'patterns',
+            nargs='*',
+            help='Log group names or glob patterns (e.g. /aws/lambda/my-function, "/aws/lambda/*")',
+        ),
+    )
     _add_aws_flags(parser)
     _add_window_flags(parser, default_start=DEFAULT_WINDOW)
     _add_parsed_flag(parser)
@@ -171,11 +177,13 @@ def _add_demo_flag(parser: argparse.ArgumentParser, help_text: str, *, root: boo
 
 
 def _configure_stats(parser: argparse.ArgumentParser) -> None:
-    parser.add_argument(
-        'patterns',
-        nargs='*',
-        help='Log group names or glob patterns',
-    ).completer = log_group_completer  # type: ignore[attr-defined]
+    _complete_log_groups(
+        parser.add_argument(
+            'patterns',
+            nargs='*',
+            help='Log group names or glob patterns',
+        ),
+    )
     _add_aws_flags(parser)
     _add_window_flags(parser, default_start=DEFAULT_WINDOW)
     parser.add_argument(
@@ -208,11 +216,13 @@ def _configure_stats(parser: argparse.ArgumentParser) -> None:
 
 
 def _configure_tail(parser: argparse.ArgumentParser) -> None:
-    parser.add_argument(
-        'log_groups',
-        nargs='+',
-        help='One or more CloudWatch log group names (max 10)',
-    ).completer = log_group_completer  # type: ignore[attr-defined]
+    _complete_log_groups(
+        parser.add_argument(
+            'log_groups',
+            nargs='+',
+            help='One or more CloudWatch log group names (max 10)',
+        ),
+    )
     _add_aws_flags(parser)
     parser.add_argument('--filter', dest='filter_pattern', default=None, help='CloudWatch Logs filter pattern')
     parser.add_argument(
@@ -228,11 +238,13 @@ def _configure_groups(parser: argparse.ArgumentParser) -> None:
 
 
 def _configure_summary(parser: argparse.ArgumentParser) -> None:
-    parser.add_argument(
-        'patterns',
-        nargs='*',
-        help='Log group names or glob patterns (omit for every group)',
-    ).completer = log_group_completer  # type: ignore[attr-defined]
+    _complete_log_groups(
+        parser.add_argument(
+            'patterns',
+            nargs='*',
+            help='Log group names or glob patterns (omit for every group)',
+        ),
+    )
     _add_aws_flags(parser)
     _add_window_flags(parser, default_start=DEFAULT_WINDOW)
     parser.add_argument(
@@ -280,11 +292,13 @@ def _configure_summary(parser: argparse.ArgumentParser) -> None:
 
 def _configure_trace(parser: argparse.ArgumentParser) -> None:
     parser.add_argument('trace_id', help='Trace identifier to collect spans for')
-    parser.add_argument(
-        'patterns',
-        nargs='*',
-        help='Log group names or glob patterns (omit for every group)',
-    ).completer = log_group_completer  # type: ignore[attr-defined]
+    _complete_log_groups(
+        parser.add_argument(
+            'patterns',
+            nargs='*',
+            help='Log group names or glob patterns (omit for every group)',
+        ),
+    )
     _add_aws_flags(parser)
     _add_window_flags(parser, default_start=DEFAULT_WINDOW)
     parser.add_argument(
@@ -334,11 +348,13 @@ def _configure_xray_trace(parser: argparse.ArgumentParser) -> None:
 
 
 def _configure_insights(parser: argparse.ArgumentParser) -> None:
-    parser.add_argument(
-        'patterns',
-        nargs='*',
-        help='Log group names or glob patterns',
-    ).completer = log_group_completer  # type: ignore[attr-defined]
+    _complete_log_groups(
+        parser.add_argument(
+            'patterns',
+            nargs='*',
+            help='Log group names or glob patterns',
+        ),
+    )
     _add_aws_flags(parser)
     parser.add_argument(
         '--start',
@@ -479,11 +495,13 @@ def build_parser() -> argparse.ArgumentParser:
     subparsers = parser.add_subparsers(dest='command')
 
     logs = subparsers.add_parser('logs', help='Open the log view on the groups matching a pattern.')
-    logs.add_argument(
-        'patterns',
-        nargs='*',
-        help='Log group names or glob patterns (omit to use the browser)',
-    ).completer = log_group_completer  # type: ignore[attr-defined]
+    _complete_log_groups(
+        logs.add_argument(
+            'patterns',
+            nargs='*',
+            help='Log group names or glob patterns (omit to use the browser)',
+        ),
+    )
     _add_aws_flags(logs)
     _add_window_flags(logs, default_start=DEFAULT_WINDOW)
     logs.add_argument(
@@ -502,11 +520,13 @@ def build_parser() -> argparse.ArgumentParser:
     _add_fetch_budget_flags(logs)
 
     tail = subparsers.add_parser('tail', help='Open the log view streaming live events.')
-    tail.add_argument(
-        'patterns',
-        nargs='*',
-        help='Log group names or glob patterns (max 10)',
-    ).completer = log_group_completer  # type: ignore[attr-defined]
+    _complete_log_groups(
+        tail.add_argument(
+            'patterns',
+            nargs='*',
+            help='Log group names or glob patterns (max 10)',
+        ),
+    )
     _add_aws_flags(tail)
     _add_window_flags(tail, default_start=DEFAULT_WINDOW)
     tail.add_argument(

@@ -10,12 +10,11 @@ text in as the starting filter.
 from __future__ import annotations
 
 import re
-from collections.abc import Sequence
 from typing import TYPE_CHECKING, Any, ClassVar, cast
 
 from textual import on
 from textual.app import App, ComposeResult
-from textual.binding import Binding
+from textual.binding import Binding, BindingType
 from textual.screen import ModalScreen
 from textual.widgets import Label, OptionList
 
@@ -86,7 +85,7 @@ class DiveConfirmScreen(ModalScreen[None]):
     }
     """
 
-    BINDINGS: ClassVar[Sequence[Binding]] = [  # type: ignore[assignment]
+    BINDINGS: ClassVar[list[BindingType]] = [
         Binding('escape,q', 'dismiss', 'Cancel'),
         Binding('j', 'cursor_down', 'Down'),
         Binding('k', 'cursor_up', 'Up'),
