@@ -38,7 +38,7 @@ broken.
 
 ### Maintenance
 
-Dependency upgrades can be accomplished with:
+Upgrade dependencies with:
 
 ```sh
 uv lock --upgrade
@@ -52,7 +52,7 @@ Check aiobotocore's supported range first
 
 ## Publishing
 
-Publishing is automated via GitHub Actions using PyPI Trusted Publishing. Tag creation triggers automated publishing.
+A pushed tag triggers a GitHub Actions publish to PyPI through Trusted Publishing.
 
 ```sh
 uv run cz bump   # Bumps the version from the commit history, writes the changelog, tags
@@ -83,7 +83,7 @@ PyPI: https://pypi.org/manage/project/tail_cw/settings/publishing/
 
 ### Manual Publishing
 
-For emergency manual publish:
+To publish by hand:
 
 ```sh
 export UV_PUBLISH_TOKEN=pypi-...

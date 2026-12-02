@@ -1,6 +1,6 @@
 [env]
 DISABLE_MKDOCS_2_WARNING = "true"
-_.python.venv = {path = ".venv"}
+_.python.venv = { path = ".venv" }
 
 [tasks.demo]
 description = "Launch the offline demo dashboard (screenshot this in a Kitty-graphics terminal like WezTerm)"
@@ -14,6 +14,19 @@ ffmpeg -y -i docs/images/demo.gif -vf "fps=8,scale=1000:-1:flags=lanczos,split[s
 mv docs/images/demo.compressed.gif docs/images/demo.gif
 '''
 
+[tasks.test]
+description = "Run tests with the default Python version"
+run = "uv run pytest tests/"
+
+[tasks."test:313"]
+description = "Run tests with Python 3.13"
+run = "uv run pytest tests/"
+tools.python = "3.13"
+
+[tasks."test:all"]
+depends = ["test:313"]
+description = "Run tests on all supported Python versions (sequential)"
+
 [tasks.views]
 description = "Re-record the README stills from the offline demo (docs/images/histogram.png, waterfall.png)"
 run = """
@@ -22,5 +35,5 @@ rm -f docs/images/views-throwaway.gif
 """
 
 [tools]
-pkl = "0.32.1"
+pkl = "0.33.1"
 python = ["3.13.11", "3.14.7"]

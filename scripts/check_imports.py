@@ -2,6 +2,6 @@
 
 from pprint import pprint
 
-from tail_cw import replace_me
+import tail_cw
 
-pprint(locals())  # ruff: ignore[p-print]
+pprint(vars(tail_cw))  # ruff: ignore[p-print]
