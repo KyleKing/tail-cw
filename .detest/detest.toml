@@ -1,0 +1,3 @@
+adapters = ["python"]
+budget = "90s"
+prove = "fix"
