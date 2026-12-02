@@ -445,13 +445,10 @@ def write_log_events_to_parquet(
 
 
 def _scan_ndjson(source: Path) -> pl.LazyFrame:
-    # The whole file is scanned to infer the schema. Sampling the first N rows is
-    # unsound over arbitrary log payloads: a key that is null in the sample and a string
-    # later panics the Parquet writer, an int-then-string key fails to parse, and a key
-    # first appearing after the sample is silently dropped and becomes unqueryable.
+    # Infer from every row: a sampled schema panics the writer on a null-then-string key
+    # and silently drops a key that first appears after the sample.
     lazy = pl.scan_ndjson(str(source), infer_schema_length=None)
-    # maintain_order keeps events that share a millisecond in the order CloudWatch
-    # returned them, which is the only ordering information they carry.
+    # Events sharing a millisecond carry no order but CloudWatch's, so keep it.
     return _normalized_columns(lazy).sort('timestamp', maintain_order=True)
 
 
@@ -817,17 +814,11 @@ class LogCache:
     When cache entries are evicted (via TTL or FIFO), both the metadata and
     the corresponding Parquet files are automatically cleaned up.
 
-    Attributes:
-        _cache_dir: Base directory for cache storage.
-        _parquet_dir: Subdirectory containing Parquet files.
-        _metadata: DiskCache instance for metadata management.
-        _default_ttl: Default TTL in seconds for cache entries (None = no expiration).
-
     Example:
         >>> from pathlib import Path
         >>> from datetime import datetime, timezone, timedelta
         >>> from tail_cw.aws.events import LogEvent
-        >>> from tail_cw.cache import LogCache, generate_cache_key
+        >>> from tail_cw.cache.storage import LogCache, generate_cache_key
         >>> # Create cache with 1GB limit and 1-hour default TTL
         >>> cache_dir = Path('/tmp/my-cache')
         >>> with LogCache(cache_dir, size_limit_mb=1000, default_ttl_seconds=3600) as cache:
@@ -902,16 +893,11 @@ class LogCache:
         self._last_reads_marker: tuple[int, int] | None = None
         self._last_reads: dict[str, datetime] = {}
 
-        # Create directories
         self._cache_dir.mkdir(parents=True, exist_ok=True)
         self._parquet_dir.mkdir(parents=True, exist_ok=True)
 
-        # Initialize DiskCache with size limit and eviction policy
-        # Size limit is in bytes
-        # JSONDisk rather than the default pickle Disk: CVE-2025-69872 lets anyone
-        # with write access to the cache directory run code when we read it back,
-        # and it has no upstream fix. Everything stored here is plain data, so JSON
-        # costs nothing and removes the deserialization gadget entirely.
+        # Never the default pickle Disk: CVE-2025-69872 runs code from a writable cache
+        # directory on read and has no upstream fix. Everything stored here is plain data.
         self._metadata = Cache(
             str(self._cache_dir / METADATA_DIRNAME),
             size_limit=self._size_limit_bytes,

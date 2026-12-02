@@ -137,8 +137,8 @@ def test_cluster_messages_lambda_sample():
 @pytest.mark.parametrize(
     ('message', 'expected'),
     [
-        # A word boundary cannot fire after an underscore, so a prefixed id used to shred
-        # into fragments that kept its letters and split one shape per entity.
+        # A word boundary cannot fire after an underscore, so a prefixed id must still
+        # collapse to one shape instead of one per entity.
         ('org cborg_b7deea1ad2a3ce4a5b6 seen', 'org cborg_<hex> seen'),
         ('user cbuser_9c8c7e6eef5c4a3eadf2c1 seen', 'user cbuser_<hex> seen'),
         ('at ts_1787152412762 seen', 'at ts_<ts> seen'),
