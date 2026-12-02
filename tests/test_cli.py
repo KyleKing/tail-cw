@@ -1659,7 +1659,7 @@ def test_run_cli_export_alarms_says_so_when_none_match(tmp_path, capsys, monkeyp
 
 
 def test_run_cli_export_metrics_builds_a_dimensioned_query(tmp_path, capsys, monkeypatch):
-    captured: dict[str, object] = {}
+    captured: dict[str, Any] = {}
 
     async def fake_fetch(_client, queries, start_time, end_time):
         captured.update({'queries': queries, 'start': start_time, 'end': end_time})
@@ -1689,7 +1689,7 @@ def test_run_cli_export_metrics_builds_a_dimensioned_query(tmp_path, capsys, mon
     result = run_cli(argv, None, is_tty=False)
 
     assert result == 0
-    metric = captured['queries'][0]['MetricStat']  # type: ignore[index]
+    metric = captured['queries'][0]['MetricStat']
     assert metric['Metric']['Namespace'] == 'AWS/ECS'
     assert metric['Metric']['MetricName'] == 'MemoryUtilization'
     assert metric['Metric']['Dimensions'] == [
@@ -1896,7 +1896,8 @@ def test_run_cli_cache_clear_empties_the_cache_but_keeps_scheduling_state(tmp_pa
     assert result == 0
     record = json.loads(capsys.readouterr().out)
     assert record['bytes_freed'] == 32
-    assert {child.name for child in cache_dir.iterdir()} == {'command.lock', 'warm-marks.json'}
+    lock = {'command.lock'} if HAS_FLOCK else set()
+    assert {child.name for child in cache_dir.iterdir()} == {'warm-marks.json', *lock}
     assert load_marks(cache_dir) == {'/g': NOW}
 
 

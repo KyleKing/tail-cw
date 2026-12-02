@@ -50,6 +50,12 @@ def history_file(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> Path:
     return path
 
 
+@pytest.fixture(autouse=True)
+def _roomy_disk(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Report a roomy volume, so a full developer disk does not turn cache writes sparse."""
+    monkeypatch.setattr('tail_cw.cache.storage.LogCache._free_bytes', lambda _self: 1024**4)
+
+
 @pytest.fixture
 def fix_test_cache(tmp_path: Path) -> Path:
     """Return a cache directory private to this test.
