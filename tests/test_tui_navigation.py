@@ -2,9 +2,6 @@
 
 from __future__ import annotations
 
-from pathlib import Path
-
-from tail_cw.tui import navigation
 from tail_cw.tui.navigation import (
     NavState,
     NavTarget,
@@ -23,12 +20,6 @@ _GROUPS = NavTarget(kind=ViewKind.GROUPS, label='groups')
 _LOGS = NavTarget(kind=ViewKind.LOGS, label='/aws/lambda/api', payload=('/aws/lambda/api',))
 _DASHBOARDS = NavTarget(kind=ViewKind.DASHBOARDS, label='dashboards')
 _DASHBOARD = NavTarget(kind=ViewKind.DASHBOARD, label='prod-overview', payload=('prod-overview',))
-
-
-def test_module_does_not_import_textual() -> None:
-    source = Path(navigation.__file__).read_text(encoding='utf-8')
-    assert 'textual' not in source
-    assert not any(name.startswith('textual') for name in vars(navigation))
 
 
 def test_initial_roots_stack_and_jumplist() -> None:

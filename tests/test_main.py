@@ -83,9 +83,10 @@ def test_main_returns_run_cli_exit_code():
 HEAVY_MODULES = ('aiobotocore', 'duckdb', 'polars', 'textual')
 
 
-def test_the_entry_point_does_not_load_the_heavy_stack():
-    """--help must not pay for aiobotocore, Polars, DuckDB, or Textual."""
-    probe = f'import sys, tail_cw.__main__;print([name for name in {HEAVY_MODULES!r} if name in sys.modules])'
+@pytest.mark.parametrize('module', ['tail_cw.__main__', 'tail_cw.tui.navigation'])
+def test_the_entry_point_does_not_load_the_heavy_stack(module):
+    """--help must not pay for aiobotocore, Polars, DuckDB, or Textual, and navigation stays pure."""
+    probe = f'import sys, {module};print([name for name in {HEAVY_MODULES!r} if name in sys.modules])'
     loaded = subprocess.run([sys.executable, '-c', probe], capture_output=True, text=True, check=True)  # noqa: S603
 
     assert loaded.stdout.strip() == '[]'
