@@ -20,8 +20,8 @@ uv run pyright
 `-n auto` stays out of `addopts` so the default invocation is debuggable.
 Every fixture is per-test, so parallel runs are safe.
 
-The `./run` wrapper and `noxfile.py` are calcipy task runners this project has outgrown.
-Neither one currently works, so use the commands above.
+The `./run` wrapper is a calcipy task runner this project has outgrown.
+It does not currently work, so use the commands above.
 
 ### Documentation
 

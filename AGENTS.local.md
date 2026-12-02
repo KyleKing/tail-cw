@@ -19,7 +19,7 @@ and the fewest dependencies practical.
 
 ## Core commands
 
-WARN: the `./run` commands (and nox) are currently broken.
+WARN: the `./run` commands are currently broken.
 Use the direct commands listed below instead
 
 - Format: `uv run ruff format`
