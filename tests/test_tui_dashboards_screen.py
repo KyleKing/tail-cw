@@ -237,8 +237,7 @@ async def test_detail_debounces_a_burst_into_one_call() -> None:
         await pilot.pause()
         assert requested == []
 
-        assert screen._detail_debounce is not None
-        screen._detail_debounce.flush()
+        screen._detail.debounce.flush()
         await _settle(app, pilot)
         assert requested == ['staging']
 
@@ -282,22 +281,21 @@ async def test_a_body_that_arrives_while_pending_is_not_refetched() -> None:
     async with app.run_test(size=(140, 40)) as pilot:
         await _settle(app, pilot)
         screen = _screen(app)
-        assert screen._detail_debounce is not None
 
         await pilot.press('down')
         await pilot.pause()
-        screen._detail_debounce.flush()
+        screen._detail.debounce.flush()
         await pilot.pause()
         assert requested == ['prod-lambda']
 
         await pilot.press('up')
         await pilot.press('down')
         await pilot.pause()
-        assert screen._detail_debounce.pending
+        assert screen._detail.debounce.pending
 
         release.set()
         await _settle(app, pilot)
-        screen._detail_debounce.flush()
+        screen._detail.debounce.flush()
         await _settle(app, pilot)
         assert requested == ['prod-lambda']
 

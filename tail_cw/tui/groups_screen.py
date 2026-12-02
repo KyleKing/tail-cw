@@ -23,7 +23,8 @@ from tail_cw.recents import sort_by_recency
 from tail_cw.tui.picker import (
     DEBOUNCE_SECONDS,
     SELECTED_MARKER,
-    Debounce,
+    DetailLoader,
+    DetailTexts,
     FilterInput,
     Picker,
     PickerColumn,
@@ -32,7 +33,6 @@ from tail_cw.tui.picker import (
     format_window,
     humanize_bytes,
     selection_status,
-    should_fetch,
 )
 from tail_cw.tui.shell import MAX_SELECTED_GROUPS, ShellCommand, ShellScreen
 
@@ -47,6 +47,14 @@ NO_PREVIEW_SERVICE = 'No preview available. Start tail-cw with AWS credentials t
 
 RECENT_MARKER = '·'
 """Glyph marking a group opened recently; the selection marker outranks it."""
+
+_DETAIL_TEXTS = DetailTexts(
+    no_match='No group matches this filter',
+    no_service=NO_PREVIEW_SERVICE,
+    loading='Sampling {name}...',
+    failure='Preview of {name} failed: {err}',
+    worker='preview_group',
+)
 
 _COLUMNS = (
     PickerColumn(key='marker', label=' ', width=2),
@@ -140,14 +148,21 @@ class GroupsScreen(ShellScreen):
         deterministic; the shell always takes the default.
         """
         super().__init__()
-        self._debounce_seconds = debounce_seconds
         self._groups: list[LogGroupInfo] = []
         self._visible: list[LogGroupInfo] = []
         self._selected: list[str] = []
         self._recent: tuple[str, ...] = ()
-        self._previews: dict[str, GroupPreview] = {}
-        self._sampling: str | None = None
-        self._preview_debounce: Debounce | None = None
+        self._detail = DetailLoader(
+            self,
+            texts=_DETAIL_TEXTS,
+            picker=lambda: self._picker,
+            highlighted=self.highlighted_group,
+            has_rows=lambda: bool(self._groups),
+            service=lambda: self.shell.services.preview_group,
+            key_of=lambda preview: preview.log_group,
+            render=render_preview,
+            debounce_seconds=debounce_seconds,
+        )
 
     def compose_content(self) -> ComposeResult:  # ruff: ignore[no-self-use]
         """Yield the list-and-preview picker.
@@ -160,7 +175,6 @@ class GroupsScreen(ShellScreen):
     def on_mount(self) -> None:
         """Draw the breadcrumb, adopt the session selection and recents, and load the list."""
         super().on_mount()
-        self._preview_debounce = Debounce(self, self._debounce_seconds)
         self._recent = self.shell.recent_groups()
         self._selected = list(self.shell.session.selected_groups)[:MAX_SELECTED_GROUPS]
         self._update_status()
@@ -205,10 +219,9 @@ class GroupsScreen(ShellScreen):
 
     def refresh_view(self) -> None:
         """Re-sample previews, since the preview window follows the session."""
-        self._previews.clear()
-        self._sampling = None
+        self._detail.clear()
         self._update_status()
-        self._request_preview()
+        self._detail.request()
 
     def restore_focus(self) -> None:
         """Put the cursor back on the table so the view's keys work."""
@@ -280,7 +293,7 @@ class GroupsScreen(ShellScreen):
     @on(DataTable.RowHighlighted, '#picker_table')
     def _on_row_highlighted(self, event: DataTable.RowHighlighted) -> None:
         event.stop()
-        self._request_preview()
+        self._detail.request()
 
     @on(DataTable.RowSelected, '#picker_table')
     def _on_row_selected(self, event: DataTable.RowSelected) -> None:
@@ -358,7 +371,7 @@ class GroupsScreen(ShellScreen):
         for info in self._visible:
             table.add_row(*self._row_cells(info), key=info.name)
         self._update_status()
-        self._request_preview()
+        self._detail.request()
 
     def _marker(self, name: str) -> str:
         if name in self._selected:
@@ -396,51 +409,3 @@ class GroupsScreen(ShellScreen):
         if any(not info.supports_live_tail for info in self._visible):
             status = f'{status}  ·  {_IA_MARKER} Infrequent Access, no live tail'
         self._picker.set_status(status)
-
-    def _request_preview(self) -> None:
-        name = self.highlighted_group()
-        if name is None:
-            if self._groups:
-                self._picker.show_detail('No group matches this filter')
-            return
-        if self.shell.services.preview_group is None:
-            self._picker.show_detail(NO_PREVIEW_SERVICE)
-            return
-        cached = self._previews.get(name)
-        if cached is not None:
-            self._picker.show_detail(render_preview(cached))
-            return
-        self._picker.show_detail(f'Sampling {name}...')
-        if self._preview_debounce is not None:
-            self._preview_debounce.schedule(lambda: self._start_preview(name))
-
-    def _start_preview(self, name: str) -> None:
-        # A relayout re-highlights the same row, and the worker is exclusive: a second
-        # start cancels the first mid-flight, or re-samples a group already cached.
-        if not should_fetch(name, cached=self._previews, in_flight=self._sampling):
-            return
-        self._sampling = name
-        self.run_worker(
-            self._fetch_preview(name),
-            name='preview_group',
-            group='preview_group',
-            exclusive=True,
-        )
-
-    async def _fetch_preview(self, name: str) -> None:
-        preview_group = self.shell.services.preview_group
-        if preview_group is None:  # pragma: no cover - guarded by the caller
-            return
-        try:
-            preview = await preview_group(name)
-        except Exception as err:
-            self.notify(f'Preview of {name} failed: {err}', severity='warning')
-            return
-        finally:
-            self._sampling = None
-        self._apply_preview(preview)
-
-    def _apply_preview(self, preview: GroupPreview) -> None:
-        self._previews[preview.log_group] = preview
-        if self.highlighted_group() == preview.log_group:
-            self._picker.show_detail(render_preview(preview))

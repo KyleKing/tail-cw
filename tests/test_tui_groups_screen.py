@@ -362,10 +362,9 @@ async def test_preview_debounces_a_burst_into_one_call() -> None:
         await pilot.press('down')
         await pilot.pause()
         assert requested == []
-        assert screen._preview_debounce is not None
-        assert screen._preview_debounce.pending
+        assert screen._detail.debounce.pending
 
-        screen._preview_debounce.flush()
+        screen._detail.debounce.flush()
         await _settle(app, pilot)
         assert requested == ['/ecs/web']
 
@@ -402,22 +401,21 @@ async def test_a_preview_that_arrives_while_pending_is_not_refetched() -> None:
     async with app.run_test(size=(140, 40)) as pilot:
         await _settle(app, pilot)
         screen = _screen(app)
-        assert screen._preview_debounce is not None
 
         await pilot.press('down')
         await pilot.pause()
-        screen._preview_debounce.flush()
+        screen._detail.debounce.flush()
         await pilot.pause()
         assert requested == ['/aws/lambda/api-worker']
 
         await pilot.press('up')
         await pilot.press('down')
         await pilot.pause()
-        assert screen._preview_debounce.pending
+        assert screen._detail.debounce.pending
 
         release.set()
         await _settle(app, pilot)
-        screen._preview_debounce.flush()
+        screen._detail.debounce.flush()
         await _settle(app, pilot)
         assert requested == ['/aws/lambda/api-worker']
 

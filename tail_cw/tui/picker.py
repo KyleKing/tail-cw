@@ -2,13 +2,13 @@
 
 The group browser and the dashboard browser are the same shape: a filterable
 table on the left, a pane on the right describing whatever row the cursor sits
-on. That pane costs an API call per row, so the debounce that guards it lives
-here too rather than being written twice.
+on. That pane costs an API call per row, so the debounce and fetch that guard
+it live here too rather than being written twice.
 """
 
 from __future__ import annotations
 
-from collections.abc import Callable, Collection, Sequence
+from collections.abc import Awaitable, Callable, Collection, Sequence
 from dataclasses import dataclass
 from datetime import datetime
 from typing import Any
@@ -104,6 +104,17 @@ def should_fetch(name: str, *, cached: Collection[str], in_flight: str | None) -
     time is what keeps a row highlighted twice from costing two API calls.
     """
     return name not in cached and in_flight != name
+
+
+@dataclass(frozen=True)
+class DetailTexts:
+    """The strings a detail pane shows around a fetch; ``{name}`` and ``{err}`` are filled in."""
+
+    no_match: str
+    no_service: str
+    loading: str
+    failure: str
+    worker: str
 
 
 class Debounce:
@@ -261,3 +272,94 @@ class Picker(Horizontal):
     def detail_text(self) -> str:
         """The detail pane's contents as plain text, for assertions and logs."""
         return self._detail.plain if isinstance(self._detail, Text) else self._detail
+
+
+class DetailLoader[T]:
+    """Fetch, cache, and show the detail of the highlighted row, once per row.
+
+    Both browsers hang a debounced, cached, cancel-on-rehighlight fetch off the
+    cursor; the screen supplies what to fetch and how to render it.
+    """
+
+    def __init__(
+        self,
+        owner: Widget,
+        *,
+        texts: DetailTexts,
+        picker: Callable[[], Picker],
+        highlighted: Callable[[], str | None],
+        has_rows: Callable[[], bool],
+        service: Callable[[], Callable[[str], Awaitable[T]] | None],
+        key_of: Callable[[T], str],
+        render: Callable[[T], Text],
+        debounce_seconds: float,
+    ) -> None:
+        """Wire the loader to its screen; nothing is fetched until ``request``."""
+        self._owner = owner
+        self._texts = texts
+        self._picker = picker
+        self._highlighted = highlighted
+        self._has_rows = has_rows
+        self._service = service
+        self._key_of = key_of
+        self._render = render
+        self._cache: dict[str, T] = {}
+        self._in_flight: str | None = None
+        self._debounce = Debounce(owner, debounce_seconds)
+
+    @property
+    def debounce(self) -> Debounce:
+        """The timer that delays a fetch until the cursor rests, so tests can flush it."""
+        return self._debounce
+
+    def clear(self) -> None:
+        """Forget every cached detail, so the next request fetches again."""
+        self._cache.clear()
+        self._in_flight = None
+
+    def request(self) -> None:
+        """Show the highlighted row's detail, scheduling a fetch when it is not cached."""
+        name = self._highlighted()
+        picker = self._picker()
+        if name is None:
+            if self._has_rows():
+                picker.show_detail(self._texts.no_match)
+            return
+        if self._service() is None:
+            picker.show_detail(self._texts.no_service)
+            return
+        cached = self._cache.get(name)
+        if cached is not None:
+            picker.show_detail(self._render(cached))
+            return
+        picker.show_detail(self._texts.loading.format(name=name))
+        self._debounce.schedule(lambda: self._start(name))
+
+    def _start(self, name: str) -> None:
+        # A relayout re-highlights the same row, and the worker is exclusive: a second
+        # start cancels the first mid-flight, or re-fetches a detail already cached.
+        if not should_fetch(name, cached=self._cache, in_flight=self._in_flight):
+            return
+        self._in_flight = name
+        self._owner.run_worker(
+            self._fetch(name),
+            name=self._texts.worker,
+            group=self._texts.worker,
+            exclusive=True,
+        )
+
+    async def _fetch(self, name: str) -> None:
+        service = self._service()
+        if service is None:  # pragma: no cover - guarded by the caller
+            return
+        try:
+            detail = await service(name)
+        except Exception as err:
+            self._owner.notify(self._texts.failure.format(name=name, err=err), severity='warning')
+            return
+        finally:
+            self._in_flight = None
+        key = self._key_of(detail)
+        self._cache[key] = detail
+        if self._highlighted() == key:
+            self._picker().show_detail(self._render(detail))

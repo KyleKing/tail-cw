@@ -28,13 +28,13 @@ from tail_cw.aws.dashboards import (
 from tail_cw.tui.navigation import NavTarget, ViewKind
 from tail_cw.tui.picker import (
     DEBOUNCE_SECONDS,
-    Debounce,
+    DetailLoader,
+    DetailTexts,
     FilterInput,
     Picker,
     PickerColumn,
     humanize_bytes,
     resolve_name_pattern,
-    should_fetch,
 )
 from tail_cw.tui.shell import ShellCommand, ShellScreen
 
@@ -43,6 +43,14 @@ NO_LIST_SERVICE = 'No dashboard listing available. Start tail-cw with AWS creden
 
 NO_DETAIL_SERVICE = 'No dashboard body available. Start tail-cw with AWS credentials to preview widgets.'
 """Shown in place of the detail pane when no loading service is wired."""
+
+_DETAIL_TEXTS = DetailTexts(
+    no_match='No dashboard matches this filter',
+    no_service=NO_DETAIL_SERVICE,
+    loading='Loading {name}...',
+    failure='Loading {name} failed: {err}',
+    worker='load_dashboard',
+)
 
 _COLUMNS = (
     PickerColumn(key='name', label='Dashboard'),
@@ -97,12 +105,19 @@ class DashboardsScreen(ShellScreen):
         deterministic; the shell always takes the default.
         """
         super().__init__()
-        self._debounce_seconds = debounce_seconds
         self._summaries: list[DashboardSummary] = []
         self._visible: list[DashboardSummary] = []
-        self._bodies: dict[str, Dashboard] = {}
-        self._loading: str | None = None
-        self._detail_debounce: Debounce | None = None
+        self._detail = DetailLoader(
+            self,
+            texts=_DETAIL_TEXTS,
+            picker=lambda: self._picker,
+            highlighted=self.highlighted_dashboard,
+            has_rows=lambda: bool(self._summaries),
+            service=lambda: self.shell.services.load_dashboard,
+            key_of=lambda dashboard: dashboard.name,
+            render=render_dashboard_detail,
+            debounce_seconds=debounce_seconds,
+        )
 
     def compose_content(self) -> ComposeResult:  # ruff: ignore[no-self-use]
         """Yield the list-and-detail picker.
@@ -115,7 +130,6 @@ class DashboardsScreen(ShellScreen):
     def on_mount(self) -> None:
         """Draw the breadcrumb, focus the table, and load the list."""
         super().on_mount()
-        self._detail_debounce = Debounce(self, self._debounce_seconds)
         self.restore_focus()
         self._load_dashboards()
 
@@ -140,7 +154,7 @@ class DashboardsScreen(ShellScreen):
 
     def refresh_view(self) -> None:
         """Nothing here follows the window, so only the detail pane is redrawn."""
-        self._request_detail()
+        self._detail.request()
 
     def restore_focus(self) -> None:
         """Put the cursor back on the table so the view's keys work."""
@@ -182,7 +196,7 @@ class DashboardsScreen(ShellScreen):
     @on(DataTable.RowHighlighted, '#picker_table')
     def _on_row_highlighted(self, event: DataTable.RowHighlighted) -> None:
         event.stop()
-        self._request_detail()
+        self._detail.request()
 
     @on(DataTable.RowSelected, '#picker_table')
     def _on_row_selected(self, event: DataTable.RowSelected) -> None:
@@ -242,52 +256,4 @@ class DashboardsScreen(ShellScreen):
         for summary in self._visible:
             table.add_row(summary.name, humanize_bytes(summary.size), key=summary.name)
         self._picker.set_status(f'{len(self._visible)} of {len(self._summaries)} dashboards')
-        self._request_detail()
-
-    def _request_detail(self) -> None:
-        name = self.highlighted_dashboard()
-        if name is None:
-            if self._summaries:
-                self._picker.show_detail('No dashboard matches this filter')
-            return
-        if self.shell.services.load_dashboard is None:
-            self._picker.show_detail(NO_DETAIL_SERVICE)
-            return
-        cached = self._bodies.get(name)
-        if cached is not None:
-            self._picker.show_detail(render_dashboard_detail(cached))
-            return
-        self._picker.show_detail(f'Loading {name}...')
-        if self._detail_debounce is not None:
-            self._detail_debounce.schedule(lambda: self._start_detail(name))
-
-    def _start_detail(self, name: str) -> None:
-        # A relayout re-highlights the same row, and the worker is exclusive: a second
-        # start cancels the first mid-flight, or re-fetches a body already cached.
-        if not should_fetch(name, cached=self._bodies, in_flight=self._loading):
-            return
-        self._loading = name
-        self.run_worker(
-            self._fetch_detail(name),
-            name='load_dashboard',
-            group='load_dashboard',
-            exclusive=True,
-        )
-
-    async def _fetch_detail(self, name: str) -> None:
-        load_dashboard = self.shell.services.load_dashboard
-        if load_dashboard is None:  # pragma: no cover - guarded by the caller
-            return
-        try:
-            dashboard = await load_dashboard(name)
-        except Exception as err:
-            self.notify(f'Loading {name} failed: {err}', severity='warning')
-            return
-        finally:
-            self._loading = None
-        self._apply_detail(dashboard)
-
-    def _apply_detail(self, dashboard: Dashboard) -> None:
-        self._bodies[dashboard.name] = dashboard
-        if self.highlighted_dashboard() == dashboard.name:
-            self._picker.show_detail(render_dashboard_detail(dashboard))
+        self._detail.request()
