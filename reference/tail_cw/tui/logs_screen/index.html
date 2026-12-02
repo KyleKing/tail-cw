@@ -4335,7 +4335,7 @@ a callable on <code>ShellServices</code>; the screen itself reads Parquet and re
 <span class="linenos" data-linenos=" 182 "></span><span class="s2">    }</span>
 <span class="linenos" data-linenos=" 183 "></span><span class="s2">    """</span>
 <span class="linenos" data-linenos=" 184 "></span>
-<span class="linenos" data-linenos=" 185 "></span>    <span class="n">BINDINGS</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="n">Sequence</span><span class="p">[</span><span class="n">Binding</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[</span>
+<span class="linenos" data-linenos=" 185 "></span>    <span class="n">BINDINGS</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="n">BindingType</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[</span>
 <span class="linenos" data-linenos=" 186 "></span>        <span class="n">Binding</span><span class="p">(</span><span class="s1">'/'</span><span class="p">,</span> <span class="s1">'focus_search'</span><span class="p">,</span> <span class="s1">'Search'</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
 <span class="linenos" data-linenos=" 187 "></span>        <span class="n">Binding</span><span class="p">(</span><span class="s1">'enter'</span><span class="p">,</span> <span class="s1">'show_detail'</span><span class="p">,</span> <span class="s1">'Detail'</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
 <span class="linenos" data-linenos=" 188 "></span>        <span class="n">Binding</span><span class="p">(</span><span class="s1">'r'</span><span class="p">,</span> <span class="s1">'refresh'</span><span class="p">,</span> <span class="s1">'Refresh'</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
@@ -4420,7 +4420,7 @@ a callable on <code>ShellServices</code>; the screen itself reads Parquet and re
 <span class="linenos" data-linenos=" 267 "></span>                    <span class="n">show_cursor</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
 <span class="linenos" data-linenos=" 268 "></span>                    <span class="n">cursor_type</span><span class="o">=</span><span class="s1">'row'</span><span class="p">,</span>
 <span class="linenos" data-linenos=" 269 "></span>                <span class="p">)</span>
-<span class="linenos" data-linenos=" 270 "></span>                <span class="k">yield</span> <span class="n">FacetsPanel</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s1">'facets'</span><span class="p">)</span>
+<span class="linenos" data-linenos=" 270 "></span>                <span class="k">yield</span> <span class="n">FacetsPanel</span><span class="p">(</span><span class="n">widget_id</span><span class="o">=</span><span class="s1">'facets'</span><span class="p">)</span>
 <span class="linenos" data-linenos=" 271 "></span>            <span class="k">yield</span> <span class="n">Label</span><span class="p">(</span><span class="s1">'No logs loaded'</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="s1">'status'</span><span class="p">)</span>
 <span class="linenos" data-linenos=" 272 "></span>
 <span class="linenos" data-linenos=" 273 "></span>    <span class="k">def</span><span class="w"> </span><span class="nf">on_mount</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
@@ -5973,7 +5973,7 @@ changes only where events come from.</p>
 <span class="linenos" data-linenos="267 "></span>                <span class="n">show_cursor</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
 <span class="linenos" data-linenos="268 "></span>                <span class="n">cursor_type</span><span class="o">=</span><span class="s1">'row'</span><span class="p">,</span>
 <span class="linenos" data-linenos="269 "></span>            <span class="p">)</span>
-<span class="linenos" data-linenos="270 "></span>            <span class="k">yield</span> <span class="n">FacetsPanel</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s1">'facets'</span><span class="p">)</span>
+<span class="linenos" data-linenos="270 "></span>            <span class="k">yield</span> <span class="n">FacetsPanel</span><span class="p">(</span><span class="n">widget_id</span><span class="o">=</span><span class="s1">'facets'</span><span class="p">)</span>
 <span class="linenos" data-linenos="271 "></span>        <span class="k">yield</span> <span class="n">Label</span><span class="p">(</span><span class="s1">'No logs loaded'</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="s1">'status'</span><span class="p">)</span>
 </code></pre></div>
             </details>

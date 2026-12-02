@@ -1333,17 +1333,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#tail_cw.cpu_budget.memory_ceiling_mb" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        memory_ceiling_mb
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#tail_cw.cpu_budget.native_write_gate" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3507,17 +3496,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#tail_cw.cpu_budget.memory_ceiling_mb" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        memory_ceiling_mb
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#tail_cw.cpu_budget.native_write_gate" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3962,10 +3940,10 @@ shell still wins.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>tail_cw/cpu_budget.py</code></summary>
-              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="247 "></span><span class="k">def</span><span class="w"> </span><span class="nf">duckdb_memory_limit</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="linenos" data-linenos="248 "></span><span class="w">    </span><span class="sd">"""The ``SET memory_limit`` value a DuckDB connection should adopt, if any."""</span>
-<span class="linenos" data-linenos="249 "></span>    <span class="n">mb</span> <span class="o">=</span> <span class="n">_MEMORY_CEILING</span><span class="p">[</span><span class="s1">'mb'</span><span class="p">]</span>
-<span class="linenos" data-linenos="250 "></span>    <span class="k">return</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="nb">max</span><span class="p">(</span><span class="mi">256</span><span class="p">,</span><span class="w"> </span><span class="n">mb</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="si">}</span><span class="s1">MB'</span> <span class="k">if</span> <span class="n">mb</span> <span class="k">else</span> <span class="kc">None</span>
+              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="242 "></span><span class="k">def</span><span class="w"> </span><span class="nf">duckdb_memory_limit</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos" data-linenos="243 "></span><span class="w">    </span><span class="sd">"""The ``SET memory_limit`` value a DuckDB connection should adopt, if any."""</span>
+<span class="linenos" data-linenos="244 "></span>    <span class="n">mb</span> <span class="o">=</span> <span class="n">_MEMORY_CEILING</span><span class="p">[</span><span class="s1">'mb'</span><span class="p">]</span>
+<span class="linenos" data-linenos="245 "></span>    <span class="k">return</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="nb">max</span><span class="p">(</span><span class="mi">256</span><span class="p">,</span><span class="w"> </span><span class="n">mb</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="si">}</span><span class="s1">MB'</span> <span class="k">if</span> <span class="n">mb</span> <span class="k">else</span> <span class="kc">None</span>
 </code></pre></div>
             </details>
     </div>
@@ -4124,33 +4102,6 @@ falls back to the default rather than failing a command over a environment typo.
 <span class="linenos" data-linenos="97 "></span>    <span class="n">budget</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">cpu_count</span><span class="p">()</span> <span class="o">*</span> <span class="nb">min</span><span class="p">(</span><span class="n">fraction</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)))</span>
 <span class="linenos" data-linenos="98 "></span>    <span class="n">headroom</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="n">cpu_count</span><span class="p">()</span> <span class="o">-</span> <span class="n">current_load</span><span class="p">()))</span>
 <span class="linenos" data-linenos="99 "></span>    <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">budget</span><span class="p">,</span> <span class="n">headroom</span><span class="p">))</span>
-</code></pre></div>
-            </details>
-    </div>
-
-</div>
-
-<div class="doc doc-object doc-function">
-
-
-<h3 id="tail_cw.cpu_budget.memory_ceiling_mb" class="doc doc-heading">
-            <span class="doc doc-object-name doc-function-name">memory_ceiling_mb</span>
-
-
-<a href="#tail_cw.cpu_budget.memory_ceiling_mb" class="headerlink" title="Permanent link">⚓︎</a></h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">memory_ceiling_mb</span><span class="p">()</span>
-</code></pre></div>
-
-    <div class="doc doc-contents ">
-
-        <p>The ceiling in force, for parts of the process that can honor it natively.</p>
-
-
-            <details class="mkdocstrings-source">
-              <summary>Source code in <code>tail_cw/cpu_budget.py</code></summary>
-              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="242 "></span><span class="k">def</span><span class="w"> </span><span class="nf">memory_ceiling_mb</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="linenos" data-linenos="243 "></span><span class="w">    </span><span class="sd">"""The ceiling in force, for parts of the process that can honor it natively."""</span>
-<span class="linenos" data-linenos="244 "></span>    <span class="k">return</span> <span class="n">_MEMORY_CEILING</span><span class="p">[</span><span class="s1">'mb'</span><span class="p">]</span>
 </code></pre></div>
             </details>
     </div>

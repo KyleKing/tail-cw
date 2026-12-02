@@ -3749,9 +3749,9 @@ rewritten by the runtime type checker in a way that breaks the widget.</p>
 <span class="linenos" data-linenos=" 64 "></span><span class="s2">    }</span>
 <span class="linenos" data-linenos=" 65 "></span><span class="s2">    """</span>
 <span class="linenos" data-linenos=" 66 "></span>
-<span class="linenos" data-linenos=" 67 "></span>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos" data-linenos=" 67 "></span>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">widget_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="linenos" data-linenos=" 68 "></span><span class="w">        </span><span class="sd">"""Build an empty panel; the counts arrive through :meth:`set_facets`."""</span>
-<span class="linenos" data-linenos=" 69 "></span>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>  <span class="c1"># type: ignore[arg-type]</span>
+<span class="linenos" data-linenos=" 69 "></span>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="n">widget_id</span><span class="p">)</span>
 <span class="linenos" data-linenos=" 70 "></span>        <span class="bp">self</span><span class="o">.</span><span class="n">_selectable</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
 <span class="linenos" data-linenos=" 71 "></span><span class="w">        </span><span class="sd">"""Option id to the field and value it stands for, replaced whole on every render."""</span>
 <span class="linenos" data-linenos=" 72 "></span>
@@ -3822,7 +3822,7 @@ rewritten by the runtime type checker in a way that breaks the widget.</p>
 
 
 <a href="#tail_cw.tui.facets_panel.FacetsPanel.__init__" class="headerlink" title="Permanent link">⚓︎</a></h5>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">__init__</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">__init__</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">widget_id</span><span class="p">)</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -3832,9 +3832,9 @@ rewritten by the runtime type checker in a way that breaks the widget.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>tail_cw/tui/facets_panel.py</code></summary>
-              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="67 "></span><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="67 "></span><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">widget_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="linenos" data-linenos="68 "></span><span class="w">    </span><span class="sd">"""Build an empty panel; the counts arrive through :meth:`set_facets`."""</span>
-<span class="linenos" data-linenos="69 "></span>    <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>  <span class="c1"># type: ignore[arg-type]</span>
+<span class="linenos" data-linenos="69 "></span>    <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="n">widget_id</span><span class="p">)</span>
 <span class="linenos" data-linenos="70 "></span>    <span class="bp">self</span><span class="o">.</span><span class="n">_selectable</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
 <span class="linenos" data-linenos="71 "></span><span class="w">    </span><span class="sd">"""Option id to the field and value it stands for, replaced whole on every render."""</span>
 </code></pre></div>

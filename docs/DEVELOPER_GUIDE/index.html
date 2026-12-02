@@ -3287,8 +3287,8 @@
 </code></pre></div>
 <p><code>-n auto</code> stays out of <code>addopts</code> so the default invocation is debuggable.
 Every fixture is per-test, so parallel runs are safe.</p>
-<p>The <code>./run</code> wrapper and <code>noxfile.py</code> are calcipy task runners this project has outgrown.
-Neither one currently works, so use the commands above.</p>
+<p>The <code>./run</code> wrapper is a calcipy task runner this project has outgrown.
+It does not currently work, so use the commands above.</p>
 <h3 id="documentation">Documentation<a class="headerlink" href="#documentation" title="Permanent link">⚓︎</a></h3>
 <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="1 "></span>uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>docs/gen_ref_nav.py<span class="w">   </span><span class="c1"># writes docs/reference/ stubs for mkdocstrings</span>
 <span class="linenos" data-linenos="2 "></span>uv<span class="w"> </span>run<span class="w"> </span>mkdocs<span class="w"> </span>build<span class="w"> </span>--strict

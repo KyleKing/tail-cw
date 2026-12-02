@@ -3488,84 +3488,84 @@ text in as the starting filter.</p>
 
               <details class="mkdocstrings-source">
                 <summary>Source code in <code>tail_cw/tui/dive_screen.py</code></summary>
-                <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos=" 63 "></span><span class="k">class</span><span class="w"> </span><span class="nc">DiveConfirmScreen</span><span class="p">(</span><span class="n">ModalScreen</span><span class="p">[</span><span class="kc">None</span><span class="p">]):</span>
-<span class="linenos" data-linenos=" 64 "></span><span class="w">    </span><span class="sd">"""Lists the ranked candidates and waits for ``enter``."""</span>
-<span class="linenos" data-linenos=" 65 "></span>
-<span class="linenos" data-linenos=" 66 "></span>    <span class="n">DEFAULT_CSS</span> <span class="o">=</span> <span class="s2">"""</span>
-<span class="linenos" data-linenos=" 67 "></span><span class="s2">    DiveConfirmScreen {</span>
-<span class="linenos" data-linenos=" 68 "></span><span class="s2">        align: center middle;</span>
-<span class="linenos" data-linenos=" 69 "></span><span class="s2">        background: $background 60%;</span>
-<span class="linenos" data-linenos=" 70 "></span><span class="s2">    }</span>
-<span class="linenos" data-linenos=" 71 "></span><span class="s2">    DiveConfirmScreen &gt; Vertical, DiveConfirmScreen &gt; OptionList {</span>
-<span class="linenos" data-linenos=" 72 "></span><span class="s2">        width: 80%;</span>
-<span class="linenos" data-linenos=" 73 "></span><span class="s2">        max-width: 100;</span>
-<span class="linenos" data-linenos=" 74 "></span><span class="s2">    }</span>
-<span class="linenos" data-linenos=" 75 "></span><span class="s2">    DiveConfirmScreen &gt; Label {</span>
-<span class="linenos" data-linenos=" 76 "></span><span class="s2">        width: 80%;</span>
-<span class="linenos" data-linenos=" 77 "></span><span class="s2">        max-width: 100;</span>
-<span class="linenos" data-linenos=" 78 "></span><span class="s2">        padding: 0 1;</span>
-<span class="linenos" data-linenos=" 79 "></span><span class="s2">        color: $text-muted;</span>
-<span class="linenos" data-linenos=" 80 "></span><span class="s2">    }</span>
-<span class="linenos" data-linenos=" 81 "></span><span class="s2">    DiveConfirmScreen &gt; OptionList {</span>
-<span class="linenos" data-linenos=" 82 "></span><span class="s2">        height: auto;</span>
-<span class="linenos" data-linenos=" 83 "></span><span class="s2">        max-height: 60%;</span>
-<span class="linenos" data-linenos=" 84 "></span><span class="s2">        border: round $accent;</span>
-<span class="linenos" data-linenos=" 85 "></span><span class="s2">        background: $panel;</span>
-<span class="linenos" data-linenos=" 86 "></span><span class="s2">    }</span>
-<span class="linenos" data-linenos=" 87 "></span><span class="s2">    """</span>
-<span class="linenos" data-linenos=" 88 "></span>
-<span class="linenos" data-linenos=" 89 "></span>    <span class="n">BINDINGS</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="n">Sequence</span><span class="p">[</span><span class="n">Binding</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[</span>  <span class="c1"># type: ignore[assignment]</span>
-<span class="linenos" data-linenos=" 90 "></span>        <span class="n">Binding</span><span class="p">(</span><span class="s1">'escape,q'</span><span class="p">,</span> <span class="s1">'dismiss'</span><span class="p">,</span> <span class="s1">'Cancel'</span><span class="p">),</span>
-<span class="linenos" data-linenos=" 91 "></span>        <span class="n">Binding</span><span class="p">(</span><span class="s1">'j'</span><span class="p">,</span> <span class="s1">'cursor_down'</span><span class="p">,</span> <span class="s1">'Down'</span><span class="p">),</span>
-<span class="linenos" data-linenos=" 92 "></span>        <span class="n">Binding</span><span class="p">(</span><span class="s1">'k'</span><span class="p">,</span> <span class="s1">'cursor_up'</span><span class="p">,</span> <span class="s1">'Up'</span><span class="p">),</span>
-<span class="linenos" data-linenos=" 93 "></span>    <span class="p">]</span>
-<span class="linenos" data-linenos=" 94 "></span>
-<span class="linenos" data-linenos=" 95 "></span>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">widget</span><span class="p">:</span> <span class="n">Widget</span><span class="p">,</span> <span class="n">candidates</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">DiveCandidate</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="linenos" data-linenos=" 96 "></span><span class="w">        </span><span class="sd">"""Show the widget's candidates in ranked order, the first pre-selected."""</span>
-<span class="linenos" data-linenos=" 97 "></span>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
-<span class="linenos" data-linenos=" 98 "></span>        <span class="bp">self</span><span class="o">.</span><span class="n">_widget</span> <span class="o">=</span> <span class="n">widget</span>
-<span class="linenos" data-linenos=" 99 "></span>        <span class="bp">self</span><span class="o">.</span><span class="n">_candidates</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">candidates</span><span class="p">)</span>
-<span class="linenos" data-linenos="100 "></span>
-<span class="linenos" data-linenos="101 "></span>    <span class="k">def</span><span class="w"> </span><span class="nf">compose</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ComposeResult</span><span class="p">:</span>
-<span class="linenos" data-linenos="102 "></span><span class="w">        </span><span class="sd">"""Render the candidate list.</span>
-<span class="linenos" data-linenos="103 "></span>
-<span class="linenos" data-linenos="104 "></span><span class="sd">        Yields:</span>
-<span class="linenos" data-linenos="105 "></span><span class="sd">            A heading, the selectable candidates, and a hint line.</span>
-<span class="linenos" data-linenos="106 "></span><span class="sd">        """</span>
-<span class="linenos" data-linenos="107 "></span>        <span class="n">title</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_widget</span><span class="p">,</span> <span class="s1">'title'</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span> <span class="ow">or</span> <span class="s1">'this widget'</span>
-<span class="linenos" data-linenos="108 "></span>        <span class="k">yield</span> <span class="n">Label</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Dive into which log group for </span><span class="si">{</span><span class="n">title</span><span class="si">}</span><span class="s1">?'</span><span class="p">)</span>
-<span class="linenos" data-linenos="109 "></span>        <span class="k">yield</span> <span class="n">OptionList</span><span class="p">(</span><span class="o">*</span><span class="p">[</span><span class="n">candidate_label</span><span class="p">(</span><span class="n">candidate</span><span class="p">)</span> <span class="k">for</span> <span class="n">candidate</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_candidates</span><span class="p">],</span> <span class="nb">id</span><span class="o">=</span><span class="s1">'dive_candidates'</span><span class="p">)</span>
-<span class="linenos" data-linenos="110 "></span>        <span class="k">yield</span> <span class="n">Label</span><span class="p">(</span><span class="s1">'[dim]enter opens the logs · esc cancels[/]'</span><span class="p">)</span>
-<span class="linenos" data-linenos="111 "></span>
-<span class="linenos" data-linenos="112 "></span>    <span class="k">def</span><span class="w"> </span><span class="nf">on_mount</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="linenos" data-linenos="113 "></span><span class="w">        </span><span class="sd">"""Pre-select the top-ranked candidate and take focus."""</span>
-<span class="linenos" data-linenos="114 "></span>        <span class="n">options</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">query_one</span><span class="p">(</span><span class="s1">'#dive_candidates'</span><span class="p">,</span> <span class="n">OptionList</span><span class="p">)</span>
-<span class="linenos" data-linenos="115 "></span>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_candidates</span><span class="p">:</span>
-<span class="linenos" data-linenos="116 "></span>            <span class="n">options</span><span class="o">.</span><span class="n">highlighted</span> <span class="o">=</span> <span class="mi">0</span>
-<span class="linenos" data-linenos="117 "></span>        <span class="n">options</span><span class="o">.</span><span class="n">focus</span><span class="p">()</span>
-<span class="linenos" data-linenos="118 "></span>
-<span class="linenos" data-linenos="119 "></span>    <span class="k">def</span><span class="w"> </span><span class="nf">action_cursor_down</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="linenos" data-linenos="120 "></span><span class="w">        </span><span class="sd">"""Move the highlight one candidate down."""</span>
-<span class="linenos" data-linenos="121 "></span>        <span class="bp">self</span><span class="o">.</span><span class="n">query_one</span><span class="p">(</span><span class="s1">'#dive_candidates'</span><span class="p">,</span> <span class="n">OptionList</span><span class="p">)</span><span class="o">.</span><span class="n">action_cursor_down</span><span class="p">()</span>
-<span class="linenos" data-linenos="122 "></span>
-<span class="linenos" data-linenos="123 "></span>    <span class="k">def</span><span class="w"> </span><span class="nf">action_cursor_up</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="linenos" data-linenos="124 "></span><span class="w">        </span><span class="sd">"""Move the highlight one candidate up."""</span>
-<span class="linenos" data-linenos="125 "></span>        <span class="bp">self</span><span class="o">.</span><span class="n">query_one</span><span class="p">(</span><span class="s1">'#dive_candidates'</span><span class="p">,</span> <span class="n">OptionList</span><span class="p">)</span><span class="o">.</span><span class="n">action_cursor_up</span><span class="p">()</span>
-<span class="linenos" data-linenos="126 "></span>
-<span class="linenos" data-linenos="127 "></span>    <span class="nd">@on</span><span class="p">(</span><span class="n">OptionList</span><span class="o">.</span><span class="n">OptionSelected</span><span class="p">,</span> <span class="s1">'#dive_candidates'</span><span class="p">)</span>
-<span class="linenos" data-linenos="128 "></span>    <span class="k">def</span><span class="w"> </span><span class="nf">_on_selected</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">event</span><span class="p">:</span> <span class="n">OptionList</span><span class="o">.</span><span class="n">OptionSelected</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="linenos" data-linenos="129 "></span>        <span class="n">event</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>
-<span class="linenos" data-linenos="130 "></span>        <span class="bp">self</span><span class="o">.</span><span class="n">open_candidate</span><span class="p">(</span><span class="n">event</span><span class="o">.</span><span class="n">option_index</span><span class="p">)</span>
-<span class="linenos" data-linenos="131 "></span>
-<span class="linenos" data-linenos="132 "></span>    <span class="k">def</span><span class="w"> </span><span class="nf">open_candidate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">index</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="linenos" data-linenos="133 "></span><span class="w">        </span><span class="sd">"""Open the log view for the candidate at the given rank."""</span>
-<span class="linenos" data-linenos="134 "></span>        <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">index</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_candidates</span><span class="p">):</span>
-<span class="linenos" data-linenos="135 "></span>            <span class="k">return</span>
-<span class="linenos" data-linenos="136 "></span>        <span class="n">shell</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span><span class="s1">'TailCWApp'</span><span class="p">,</span> <span class="n">_require_shell</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">app</span><span class="p">))</span>
-<span class="linenos" data-linenos="137 "></span>        <span class="k">if</span> <span class="n">pattern</span> <span class="o">:=</span> <span class="n">widget_filter_text</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_widget</span><span class="p">):</span>
-<span class="linenos" data-linenos="138 "></span>            <span class="n">shell</span><span class="o">.</span><span class="n">session</span><span class="o">.</span><span class="n">filter_pattern</span> <span class="o">=</span> <span class="n">pattern</span>
-<span class="linenos" data-linenos="139 "></span>        <span class="bp">self</span><span class="o">.</span><span class="n">dismiss</span><span class="p">()</span>
-<span class="linenos" data-linenos="140 "></span>        <span class="n">shell</span><span class="o">.</span><span class="n">open_logs</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">_candidates</span><span class="p">[</span><span class="n">index</span><span class="p">]</span><span class="o">.</span><span class="n">log_group</span><span class="p">])</span>
+                <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos=" 62 "></span><span class="k">class</span><span class="w"> </span><span class="nc">DiveConfirmScreen</span><span class="p">(</span><span class="n">ModalScreen</span><span class="p">[</span><span class="kc">None</span><span class="p">]):</span>
+<span class="linenos" data-linenos=" 63 "></span><span class="w">    </span><span class="sd">"""Lists the ranked candidates and waits for ``enter``."""</span>
+<span class="linenos" data-linenos=" 64 "></span>
+<span class="linenos" data-linenos=" 65 "></span>    <span class="n">DEFAULT_CSS</span> <span class="o">=</span> <span class="s2">"""</span>
+<span class="linenos" data-linenos=" 66 "></span><span class="s2">    DiveConfirmScreen {</span>
+<span class="linenos" data-linenos=" 67 "></span><span class="s2">        align: center middle;</span>
+<span class="linenos" data-linenos=" 68 "></span><span class="s2">        background: $background 60%;</span>
+<span class="linenos" data-linenos=" 69 "></span><span class="s2">    }</span>
+<span class="linenos" data-linenos=" 70 "></span><span class="s2">    DiveConfirmScreen &gt; Vertical, DiveConfirmScreen &gt; OptionList {</span>
+<span class="linenos" data-linenos=" 71 "></span><span class="s2">        width: 80%;</span>
+<span class="linenos" data-linenos=" 72 "></span><span class="s2">        max-width: 100;</span>
+<span class="linenos" data-linenos=" 73 "></span><span class="s2">    }</span>
+<span class="linenos" data-linenos=" 74 "></span><span class="s2">    DiveConfirmScreen &gt; Label {</span>
+<span class="linenos" data-linenos=" 75 "></span><span class="s2">        width: 80%;</span>
+<span class="linenos" data-linenos=" 76 "></span><span class="s2">        max-width: 100;</span>
+<span class="linenos" data-linenos=" 77 "></span><span class="s2">        padding: 0 1;</span>
+<span class="linenos" data-linenos=" 78 "></span><span class="s2">        color: $text-muted;</span>
+<span class="linenos" data-linenos=" 79 "></span><span class="s2">    }</span>
+<span class="linenos" data-linenos=" 80 "></span><span class="s2">    DiveConfirmScreen &gt; OptionList {</span>
+<span class="linenos" data-linenos=" 81 "></span><span class="s2">        height: auto;</span>
+<span class="linenos" data-linenos=" 82 "></span><span class="s2">        max-height: 60%;</span>
+<span class="linenos" data-linenos=" 83 "></span><span class="s2">        border: round $accent;</span>
+<span class="linenos" data-linenos=" 84 "></span><span class="s2">        background: $panel;</span>
+<span class="linenos" data-linenos=" 85 "></span><span class="s2">    }</span>
+<span class="linenos" data-linenos=" 86 "></span><span class="s2">    """</span>
+<span class="linenos" data-linenos=" 87 "></span>
+<span class="linenos" data-linenos=" 88 "></span>    <span class="n">BINDINGS</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="n">BindingType</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[</span>
+<span class="linenos" data-linenos=" 89 "></span>        <span class="n">Binding</span><span class="p">(</span><span class="s1">'escape,q'</span><span class="p">,</span> <span class="s1">'dismiss'</span><span class="p">,</span> <span class="s1">'Cancel'</span><span class="p">),</span>
+<span class="linenos" data-linenos=" 90 "></span>        <span class="n">Binding</span><span class="p">(</span><span class="s1">'j'</span><span class="p">,</span> <span class="s1">'cursor_down'</span><span class="p">,</span> <span class="s1">'Down'</span><span class="p">),</span>
+<span class="linenos" data-linenos=" 91 "></span>        <span class="n">Binding</span><span class="p">(</span><span class="s1">'k'</span><span class="p">,</span> <span class="s1">'cursor_up'</span><span class="p">,</span> <span class="s1">'Up'</span><span class="p">),</span>
+<span class="linenos" data-linenos=" 92 "></span>    <span class="p">]</span>
+<span class="linenos" data-linenos=" 93 "></span>
+<span class="linenos" data-linenos=" 94 "></span>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">widget</span><span class="p">:</span> <span class="n">Widget</span><span class="p">,</span> <span class="n">candidates</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">DiveCandidate</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos" data-linenos=" 95 "></span><span class="w">        </span><span class="sd">"""Show the widget's candidates in ranked order, the first pre-selected."""</span>
+<span class="linenos" data-linenos=" 96 "></span>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+<span class="linenos" data-linenos=" 97 "></span>        <span class="bp">self</span><span class="o">.</span><span class="n">_widget</span> <span class="o">=</span> <span class="n">widget</span>
+<span class="linenos" data-linenos=" 98 "></span>        <span class="bp">self</span><span class="o">.</span><span class="n">_candidates</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">candidates</span><span class="p">)</span>
+<span class="linenos" data-linenos=" 99 "></span>
+<span class="linenos" data-linenos="100 "></span>    <span class="k">def</span><span class="w"> </span><span class="nf">compose</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ComposeResult</span><span class="p">:</span>
+<span class="linenos" data-linenos="101 "></span><span class="w">        </span><span class="sd">"""Render the candidate list.</span>
+<span class="linenos" data-linenos="102 "></span>
+<span class="linenos" data-linenos="103 "></span><span class="sd">        Yields:</span>
+<span class="linenos" data-linenos="104 "></span><span class="sd">            A heading, the selectable candidates, and a hint line.</span>
+<span class="linenos" data-linenos="105 "></span><span class="sd">        """</span>
+<span class="linenos" data-linenos="106 "></span>        <span class="n">title</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_widget</span><span class="p">,</span> <span class="s1">'title'</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span> <span class="ow">or</span> <span class="s1">'this widget'</span>
+<span class="linenos" data-linenos="107 "></span>        <span class="k">yield</span> <span class="n">Label</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Dive into which log group for </span><span class="si">{</span><span class="n">title</span><span class="si">}</span><span class="s1">?'</span><span class="p">)</span>
+<span class="linenos" data-linenos="108 "></span>        <span class="k">yield</span> <span class="n">OptionList</span><span class="p">(</span><span class="o">*</span><span class="p">[</span><span class="n">candidate_label</span><span class="p">(</span><span class="n">candidate</span><span class="p">)</span> <span class="k">for</span> <span class="n">candidate</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_candidates</span><span class="p">],</span> <span class="nb">id</span><span class="o">=</span><span class="s1">'dive_candidates'</span><span class="p">)</span>
+<span class="linenos" data-linenos="109 "></span>        <span class="k">yield</span> <span class="n">Label</span><span class="p">(</span><span class="s1">'[dim]enter opens the logs · esc cancels[/]'</span><span class="p">)</span>
+<span class="linenos" data-linenos="110 "></span>
+<span class="linenos" data-linenos="111 "></span>    <span class="k">def</span><span class="w"> </span><span class="nf">on_mount</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos" data-linenos="112 "></span><span class="w">        </span><span class="sd">"""Pre-select the top-ranked candidate and take focus."""</span>
+<span class="linenos" data-linenos="113 "></span>        <span class="n">options</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">query_one</span><span class="p">(</span><span class="s1">'#dive_candidates'</span><span class="p">,</span> <span class="n">OptionList</span><span class="p">)</span>
+<span class="linenos" data-linenos="114 "></span>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_candidates</span><span class="p">:</span>
+<span class="linenos" data-linenos="115 "></span>            <span class="n">options</span><span class="o">.</span><span class="n">highlighted</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="linenos" data-linenos="116 "></span>        <span class="n">options</span><span class="o">.</span><span class="n">focus</span><span class="p">()</span>
+<span class="linenos" data-linenos="117 "></span>
+<span class="linenos" data-linenos="118 "></span>    <span class="k">def</span><span class="w"> </span><span class="nf">action_cursor_down</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos" data-linenos="119 "></span><span class="w">        </span><span class="sd">"""Move the highlight one candidate down."""</span>
+<span class="linenos" data-linenos="120 "></span>        <span class="bp">self</span><span class="o">.</span><span class="n">query_one</span><span class="p">(</span><span class="s1">'#dive_candidates'</span><span class="p">,</span> <span class="n">OptionList</span><span class="p">)</span><span class="o">.</span><span class="n">action_cursor_down</span><span class="p">()</span>
+<span class="linenos" data-linenos="121 "></span>
+<span class="linenos" data-linenos="122 "></span>    <span class="k">def</span><span class="w"> </span><span class="nf">action_cursor_up</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos" data-linenos="123 "></span><span class="w">        </span><span class="sd">"""Move the highlight one candidate up."""</span>
+<span class="linenos" data-linenos="124 "></span>        <span class="bp">self</span><span class="o">.</span><span class="n">query_one</span><span class="p">(</span><span class="s1">'#dive_candidates'</span><span class="p">,</span> <span class="n">OptionList</span><span class="p">)</span><span class="o">.</span><span class="n">action_cursor_up</span><span class="p">()</span>
+<span class="linenos" data-linenos="125 "></span>
+<span class="linenos" data-linenos="126 "></span>    <span class="nd">@on</span><span class="p">(</span><span class="n">OptionList</span><span class="o">.</span><span class="n">OptionSelected</span><span class="p">,</span> <span class="s1">'#dive_candidates'</span><span class="p">)</span>
+<span class="linenos" data-linenos="127 "></span>    <span class="k">def</span><span class="w"> </span><span class="nf">_on_selected</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">event</span><span class="p">:</span> <span class="n">OptionList</span><span class="o">.</span><span class="n">OptionSelected</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos" data-linenos="128 "></span>        <span class="n">event</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>
+<span class="linenos" data-linenos="129 "></span>        <span class="bp">self</span><span class="o">.</span><span class="n">open_candidate</span><span class="p">(</span><span class="n">event</span><span class="o">.</span><span class="n">option_index</span><span class="p">)</span>
+<span class="linenos" data-linenos="130 "></span>
+<span class="linenos" data-linenos="131 "></span>    <span class="k">def</span><span class="w"> </span><span class="nf">open_candidate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">index</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos" data-linenos="132 "></span><span class="w">        </span><span class="sd">"""Open the log view for the candidate at the given rank."""</span>
+<span class="linenos" data-linenos="133 "></span>        <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">index</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_candidates</span><span class="p">):</span>
+<span class="linenos" data-linenos="134 "></span>            <span class="k">return</span>
+<span class="linenos" data-linenos="135 "></span>        <span class="n">shell</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span><span class="s1">'TailCWApp'</span><span class="p">,</span> <span class="n">_require_shell</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">app</span><span class="p">))</span>
+<span class="linenos" data-linenos="136 "></span>        <span class="k">if</span> <span class="n">pattern</span> <span class="o">:=</span> <span class="n">widget_filter_text</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_widget</span><span class="p">):</span>
+<span class="linenos" data-linenos="137 "></span>            <span class="n">shell</span><span class="o">.</span><span class="n">session</span><span class="o">.</span><span class="n">filter_pattern</span> <span class="o">=</span> <span class="n">pattern</span>
+<span class="linenos" data-linenos="138 "></span>        <span class="bp">self</span><span class="o">.</span><span class="n">dismiss</span><span class="p">()</span>
+<span class="linenos" data-linenos="139 "></span>        <span class="n">shell</span><span class="o">.</span><span class="n">open_logs</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">_candidates</span><span class="p">[</span><span class="n">index</span><span class="p">]</span><span class="o">.</span><span class="n">log_group</span><span class="p">])</span>
 </code></pre></div>
               </details>
 
@@ -3600,11 +3600,11 @@ text in as the starting filter.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>tail_cw/tui/dive_screen.py</code></summary>
-              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="95 "></span><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">widget</span><span class="p">:</span> <span class="n">Widget</span><span class="p">,</span> <span class="n">candidates</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">DiveCandidate</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="linenos" data-linenos="96 "></span><span class="w">    </span><span class="sd">"""Show the widget's candidates in ranked order, the first pre-selected."""</span>
-<span class="linenos" data-linenos="97 "></span>    <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
-<span class="linenos" data-linenos="98 "></span>    <span class="bp">self</span><span class="o">.</span><span class="n">_widget</span> <span class="o">=</span> <span class="n">widget</span>
-<span class="linenos" data-linenos="99 "></span>    <span class="bp">self</span><span class="o">.</span><span class="n">_candidates</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">candidates</span><span class="p">)</span>
+              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="94 "></span><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">widget</span><span class="p">:</span> <span class="n">Widget</span><span class="p">,</span> <span class="n">candidates</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">DiveCandidate</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos" data-linenos="95 "></span><span class="w">    </span><span class="sd">"""Show the widget's candidates in ranked order, the first pre-selected."""</span>
+<span class="linenos" data-linenos="96 "></span>    <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+<span class="linenos" data-linenos="97 "></span>    <span class="bp">self</span><span class="o">.</span><span class="n">_widget</span> <span class="o">=</span> <span class="n">widget</span>
+<span class="linenos" data-linenos="98 "></span>    <span class="bp">self</span><span class="o">.</span><span class="n">_candidates</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">candidates</span><span class="p">)</span>
 </code></pre></div>
             </details>
     </div>
@@ -3629,9 +3629,9 @@ text in as the starting filter.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>tail_cw/tui/dive_screen.py</code></summary>
-              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="119 "></span><span class="k">def</span><span class="w"> </span><span class="nf">action_cursor_down</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="linenos" data-linenos="120 "></span><span class="w">    </span><span class="sd">"""Move the highlight one candidate down."""</span>
-<span class="linenos" data-linenos="121 "></span>    <span class="bp">self</span><span class="o">.</span><span class="n">query_one</span><span class="p">(</span><span class="s1">'#dive_candidates'</span><span class="p">,</span> <span class="n">OptionList</span><span class="p">)</span><span class="o">.</span><span class="n">action_cursor_down</span><span class="p">()</span>
+              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="118 "></span><span class="k">def</span><span class="w"> </span><span class="nf">action_cursor_down</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos" data-linenos="119 "></span><span class="w">    </span><span class="sd">"""Move the highlight one candidate down."""</span>
+<span class="linenos" data-linenos="120 "></span>    <span class="bp">self</span><span class="o">.</span><span class="n">query_one</span><span class="p">(</span><span class="s1">'#dive_candidates'</span><span class="p">,</span> <span class="n">OptionList</span><span class="p">)</span><span class="o">.</span><span class="n">action_cursor_down</span><span class="p">()</span>
 </code></pre></div>
             </details>
     </div>
@@ -3656,9 +3656,9 @@ text in as the starting filter.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>tail_cw/tui/dive_screen.py</code></summary>
-              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="123 "></span><span class="k">def</span><span class="w"> </span><span class="nf">action_cursor_up</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="linenos" data-linenos="124 "></span><span class="w">    </span><span class="sd">"""Move the highlight one candidate up."""</span>
-<span class="linenos" data-linenos="125 "></span>    <span class="bp">self</span><span class="o">.</span><span class="n">query_one</span><span class="p">(</span><span class="s1">'#dive_candidates'</span><span class="p">,</span> <span class="n">OptionList</span><span class="p">)</span><span class="o">.</span><span class="n">action_cursor_up</span><span class="p">()</span>
+              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="122 "></span><span class="k">def</span><span class="w"> </span><span class="nf">action_cursor_up</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos" data-linenos="123 "></span><span class="w">    </span><span class="sd">"""Move the highlight one candidate up."""</span>
+<span class="linenos" data-linenos="124 "></span>    <span class="bp">self</span><span class="o">.</span><span class="n">query_one</span><span class="p">(</span><span class="s1">'#dive_candidates'</span><span class="p">,</span> <span class="n">OptionList</span><span class="p">)</span><span class="o">.</span><span class="n">action_cursor_up</span><span class="p">()</span>
 </code></pre></div>
             </details>
     </div>
@@ -3707,16 +3707,16 @@ text in as the starting filter.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>tail_cw/tui/dive_screen.py</code></summary>
-              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="101 "></span><span class="k">def</span><span class="w"> </span><span class="nf">compose</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ComposeResult</span><span class="p">:</span>
-<span class="linenos" data-linenos="102 "></span><span class="w">    </span><span class="sd">"""Render the candidate list.</span>
-<span class="linenos" data-linenos="103 "></span>
-<span class="linenos" data-linenos="104 "></span><span class="sd">    Yields:</span>
-<span class="linenos" data-linenos="105 "></span><span class="sd">        A heading, the selectable candidates, and a hint line.</span>
-<span class="linenos" data-linenos="106 "></span><span class="sd">    """</span>
-<span class="linenos" data-linenos="107 "></span>    <span class="n">title</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_widget</span><span class="p">,</span> <span class="s1">'title'</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span> <span class="ow">or</span> <span class="s1">'this widget'</span>
-<span class="linenos" data-linenos="108 "></span>    <span class="k">yield</span> <span class="n">Label</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Dive into which log group for </span><span class="si">{</span><span class="n">title</span><span class="si">}</span><span class="s1">?'</span><span class="p">)</span>
-<span class="linenos" data-linenos="109 "></span>    <span class="k">yield</span> <span class="n">OptionList</span><span class="p">(</span><span class="o">*</span><span class="p">[</span><span class="n">candidate_label</span><span class="p">(</span><span class="n">candidate</span><span class="p">)</span> <span class="k">for</span> <span class="n">candidate</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_candidates</span><span class="p">],</span> <span class="nb">id</span><span class="o">=</span><span class="s1">'dive_candidates'</span><span class="p">)</span>
-<span class="linenos" data-linenos="110 "></span>    <span class="k">yield</span> <span class="n">Label</span><span class="p">(</span><span class="s1">'[dim]enter opens the logs · esc cancels[/]'</span><span class="p">)</span>
+              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="100 "></span><span class="k">def</span><span class="w"> </span><span class="nf">compose</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ComposeResult</span><span class="p">:</span>
+<span class="linenos" data-linenos="101 "></span><span class="w">    </span><span class="sd">"""Render the candidate list.</span>
+<span class="linenos" data-linenos="102 "></span>
+<span class="linenos" data-linenos="103 "></span><span class="sd">    Yields:</span>
+<span class="linenos" data-linenos="104 "></span><span class="sd">        A heading, the selectable candidates, and a hint line.</span>
+<span class="linenos" data-linenos="105 "></span><span class="sd">    """</span>
+<span class="linenos" data-linenos="106 "></span>    <span class="n">title</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_widget</span><span class="p">,</span> <span class="s1">'title'</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span> <span class="ow">or</span> <span class="s1">'this widget'</span>
+<span class="linenos" data-linenos="107 "></span>    <span class="k">yield</span> <span class="n">Label</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Dive into which log group for </span><span class="si">{</span><span class="n">title</span><span class="si">}</span><span class="s1">?'</span><span class="p">)</span>
+<span class="linenos" data-linenos="108 "></span>    <span class="k">yield</span> <span class="n">OptionList</span><span class="p">(</span><span class="o">*</span><span class="p">[</span><span class="n">candidate_label</span><span class="p">(</span><span class="n">candidate</span><span class="p">)</span> <span class="k">for</span> <span class="n">candidate</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_candidates</span><span class="p">],</span> <span class="nb">id</span><span class="o">=</span><span class="s1">'dive_candidates'</span><span class="p">)</span>
+<span class="linenos" data-linenos="109 "></span>    <span class="k">yield</span> <span class="n">Label</span><span class="p">(</span><span class="s1">'[dim]enter opens the logs · esc cancels[/]'</span><span class="p">)</span>
 </code></pre></div>
             </details>
     </div>
@@ -3741,12 +3741,12 @@ text in as the starting filter.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>tail_cw/tui/dive_screen.py</code></summary>
-              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="112 "></span><span class="k">def</span><span class="w"> </span><span class="nf">on_mount</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="linenos" data-linenos="113 "></span><span class="w">    </span><span class="sd">"""Pre-select the top-ranked candidate and take focus."""</span>
-<span class="linenos" data-linenos="114 "></span>    <span class="n">options</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">query_one</span><span class="p">(</span><span class="s1">'#dive_candidates'</span><span class="p">,</span> <span class="n">OptionList</span><span class="p">)</span>
-<span class="linenos" data-linenos="115 "></span>    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_candidates</span><span class="p">:</span>
-<span class="linenos" data-linenos="116 "></span>        <span class="n">options</span><span class="o">.</span><span class="n">highlighted</span> <span class="o">=</span> <span class="mi">0</span>
-<span class="linenos" data-linenos="117 "></span>    <span class="n">options</span><span class="o">.</span><span class="n">focus</span><span class="p">()</span>
+              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="111 "></span><span class="k">def</span><span class="w"> </span><span class="nf">on_mount</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos" data-linenos="112 "></span><span class="w">    </span><span class="sd">"""Pre-select the top-ranked candidate and take focus."""</span>
+<span class="linenos" data-linenos="113 "></span>    <span class="n">options</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">query_one</span><span class="p">(</span><span class="s1">'#dive_candidates'</span><span class="p">,</span> <span class="n">OptionList</span><span class="p">)</span>
+<span class="linenos" data-linenos="114 "></span>    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_candidates</span><span class="p">:</span>
+<span class="linenos" data-linenos="115 "></span>        <span class="n">options</span><span class="o">.</span><span class="n">highlighted</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="linenos" data-linenos="116 "></span>    <span class="n">options</span><span class="o">.</span><span class="n">focus</span><span class="p">()</span>
 </code></pre></div>
             </details>
     </div>
@@ -3771,15 +3771,15 @@ text in as the starting filter.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>tail_cw/tui/dive_screen.py</code></summary>
-              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="132 "></span><span class="k">def</span><span class="w"> </span><span class="nf">open_candidate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">index</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="linenos" data-linenos="133 "></span><span class="w">    </span><span class="sd">"""Open the log view for the candidate at the given rank."""</span>
-<span class="linenos" data-linenos="134 "></span>    <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">index</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_candidates</span><span class="p">):</span>
-<span class="linenos" data-linenos="135 "></span>        <span class="k">return</span>
-<span class="linenos" data-linenos="136 "></span>    <span class="n">shell</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span><span class="s1">'TailCWApp'</span><span class="p">,</span> <span class="n">_require_shell</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">app</span><span class="p">))</span>
-<span class="linenos" data-linenos="137 "></span>    <span class="k">if</span> <span class="n">pattern</span> <span class="o">:=</span> <span class="n">widget_filter_text</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_widget</span><span class="p">):</span>
-<span class="linenos" data-linenos="138 "></span>        <span class="n">shell</span><span class="o">.</span><span class="n">session</span><span class="o">.</span><span class="n">filter_pattern</span> <span class="o">=</span> <span class="n">pattern</span>
-<span class="linenos" data-linenos="139 "></span>    <span class="bp">self</span><span class="o">.</span><span class="n">dismiss</span><span class="p">()</span>
-<span class="linenos" data-linenos="140 "></span>    <span class="n">shell</span><span class="o">.</span><span class="n">open_logs</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">_candidates</span><span class="p">[</span><span class="n">index</span><span class="p">]</span><span class="o">.</span><span class="n">log_group</span><span class="p">])</span>
+              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="131 "></span><span class="k">def</span><span class="w"> </span><span class="nf">open_candidate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">index</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos" data-linenos="132 "></span><span class="w">    </span><span class="sd">"""Open the log view for the candidate at the given rank."""</span>
+<span class="linenos" data-linenos="133 "></span>    <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">index</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_candidates</span><span class="p">):</span>
+<span class="linenos" data-linenos="134 "></span>        <span class="k">return</span>
+<span class="linenos" data-linenos="135 "></span>    <span class="n">shell</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span><span class="s1">'TailCWApp'</span><span class="p">,</span> <span class="n">_require_shell</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">app</span><span class="p">))</span>
+<span class="linenos" data-linenos="136 "></span>    <span class="k">if</span> <span class="n">pattern</span> <span class="o">:=</span> <span class="n">widget_filter_text</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_widget</span><span class="p">):</span>
+<span class="linenos" data-linenos="137 "></span>        <span class="n">shell</span><span class="o">.</span><span class="n">session</span><span class="o">.</span><span class="n">filter_pattern</span> <span class="o">=</span> <span class="n">pattern</span>
+<span class="linenos" data-linenos="138 "></span>    <span class="bp">self</span><span class="o">.</span><span class="n">dismiss</span><span class="p">()</span>
+<span class="linenos" data-linenos="139 "></span>    <span class="n">shell</span><span class="o">.</span><span class="n">open_logs</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">_candidates</span><span class="p">[</span><span class="n">index</span><span class="p">]</span><span class="o">.</span><span class="n">log_group</span><span class="p">])</span>
 </code></pre></div>
             </details>
     </div>
@@ -3813,16 +3813,16 @@ text in as the starting filter.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>tail_cw/tui/dive_screen.py</code></summary>
-              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="51 "></span><span class="k">def</span><span class="w"> </span><span class="nf">candidate_label</span><span class="p">(</span><span class="n">candidate</span><span class="p">:</span> <span class="n">DiveCandidate</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="linenos" data-linenos="52 "></span><span class="w">    </span><span class="sd">"""Render one candidate as a single row: group, evidence, and event count."""</span>
-<span class="linenos" data-linenos="53 "></span>    <span class="k">match</span> <span class="n">candidate</span><span class="p">:</span>
-<span class="linenos" data-linenos="54 "></span>        <span class="k">case</span> <span class="n">DiveCandidate</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<span class="linenos" data-linenos="55 "></span>            <span class="n">evidence</span> <span class="o">=</span> <span class="s1">'not found in this account'</span>
-<span class="linenos" data-linenos="56 "></span>        <span class="k">case</span> <span class="n">DiveCandidate</span><span class="p">(</span><span class="n">event_count</span><span class="o">=</span><span class="nb">int</span><span class="p">()</span> <span class="k">as</span> <span class="n">count</span><span class="p">):</span>
-<span class="linenos" data-linenos="57 "></span>            <span class="n">evidence</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">count</span><span class="si">}</span><span class="s1"> events in window'</span>
-<span class="linenos" data-linenos="58 "></span>        <span class="k">case</span><span class="w"> </span><span class="k">_</span><span class="p">:</span>
-<span class="linenos" data-linenos="59 "></span>            <span class="n">evidence</span> <span class="o">=</span> <span class="s1">'exists'</span>
-<span class="linenos" data-linenos="60 "></span>    <span class="k">return</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">candidate</span><span class="o">.</span><span class="n">log_group</span><span class="si">}</span><span class="s1">  ·  </span><span class="si">{</span><span class="n">candidate</span><span class="o">.</span><span class="n">reason</span><span class="si">}</span><span class="s1">  ·  </span><span class="si">{</span><span class="n">evidence</span><span class="si">}</span><span class="s1">'</span>
+              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="50 "></span><span class="k">def</span><span class="w"> </span><span class="nf">candidate_label</span><span class="p">(</span><span class="n">candidate</span><span class="p">:</span> <span class="n">DiveCandidate</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="linenos" data-linenos="51 "></span><span class="w">    </span><span class="sd">"""Render one candidate as a single row: group, evidence, and event count."""</span>
+<span class="linenos" data-linenos="52 "></span>    <span class="k">match</span> <span class="n">candidate</span><span class="p">:</span>
+<span class="linenos" data-linenos="53 "></span>        <span class="k">case</span> <span class="n">DiveCandidate</span><span class="p">(</span><span class="n">exists</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="linenos" data-linenos="54 "></span>            <span class="n">evidence</span> <span class="o">=</span> <span class="s1">'not found in this account'</span>
+<span class="linenos" data-linenos="55 "></span>        <span class="k">case</span> <span class="n">DiveCandidate</span><span class="p">(</span><span class="n">event_count</span><span class="o">=</span><span class="nb">int</span><span class="p">()</span> <span class="k">as</span> <span class="n">count</span><span class="p">):</span>
+<span class="linenos" data-linenos="56 "></span>            <span class="n">evidence</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">count</span><span class="si">}</span><span class="s1"> events in window'</span>
+<span class="linenos" data-linenos="57 "></span>        <span class="k">case</span><span class="w"> </span><span class="k">_</span><span class="p">:</span>
+<span class="linenos" data-linenos="58 "></span>            <span class="n">evidence</span> <span class="o">=</span> <span class="s1">'exists'</span>
+<span class="linenos" data-linenos="59 "></span>    <span class="k">return</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">candidate</span><span class="o">.</span><span class="n">log_group</span><span class="si">}</span><span class="s1">  ·  </span><span class="si">{</span><span class="n">candidate</span><span class="o">.</span><span class="n">reason</span><span class="si">}</span><span class="s1">  ·  </span><span class="si">{</span><span class="n">evidence</span><span class="si">}</span><span class="s1">'</span>
 </code></pre></div>
             </details>
     </div>
@@ -3849,18 +3849,18 @@ closest thing a widget has to the log view&rsquo;s filter pattern.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>tail_cw/tui/dive_screen.py</code></summary>
-              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="30 "></span><span class="k">def</span><span class="w"> </span><span class="nf">widget_filter_text</span><span class="p">(</span><span class="n">widget</span><span class="p">:</span> <span class="n">Widget</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="linenos" data-linenos="31 "></span><span class="w">    </span><span class="sd">"""Return the widget's own filter expression, or None when it has none.</span>
-<span class="linenos" data-linenos="32 "></span>
-<span class="linenos" data-linenos="33 "></span><span class="sd">    Only Insights log widgets carry query text; a ``filter`` clause in one is the</span>
-<span class="linenos" data-linenos="34 "></span><span class="sd">    closest thing a widget has to the log view's filter pattern.</span>
-<span class="linenos" data-linenos="35 "></span><span class="sd">    """</span>
-<span class="linenos" data-linenos="36 "></span>    <span class="k">match</span> <span class="n">widget</span><span class="p">:</span>
-<span class="linenos" data-linenos="37 "></span>        <span class="k">case</span> <span class="n">LogWidget</span><span class="p">():</span>
-<span class="linenos" data-linenos="38 "></span>            <span class="n">found</span> <span class="o">=</span> <span class="n">_FILTER_RE</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">widget</span><span class="o">.</span><span class="n">query</span><span class="p">)</span>
-<span class="linenos" data-linenos="39 "></span>            <span class="k">return</span> <span class="n">found</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="s1">'expression'</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">if</span> <span class="n">found</span> <span class="k">else</span> <span class="kc">None</span>
-<span class="linenos" data-linenos="40 "></span>        <span class="k">case</span><span class="w"> </span><span class="k">_</span><span class="p">:</span>
-<span class="linenos" data-linenos="41 "></span>            <span class="k">return</span> <span class="kc">None</span>
+              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="29 "></span><span class="k">def</span><span class="w"> </span><span class="nf">widget_filter_text</span><span class="p">(</span><span class="n">widget</span><span class="p">:</span> <span class="n">Widget</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos" data-linenos="30 "></span><span class="w">    </span><span class="sd">"""Return the widget's own filter expression, or None when it has none.</span>
+<span class="linenos" data-linenos="31 "></span>
+<span class="linenos" data-linenos="32 "></span><span class="sd">    Only Insights log widgets carry query text; a ``filter`` clause in one is the</span>
+<span class="linenos" data-linenos="33 "></span><span class="sd">    closest thing a widget has to the log view's filter pattern.</span>
+<span class="linenos" data-linenos="34 "></span><span class="sd">    """</span>
+<span class="linenos" data-linenos="35 "></span>    <span class="k">match</span> <span class="n">widget</span><span class="p">:</span>
+<span class="linenos" data-linenos="36 "></span>        <span class="k">case</span> <span class="n">LogWidget</span><span class="p">():</span>
+<span class="linenos" data-linenos="37 "></span>            <span class="n">found</span> <span class="o">=</span> <span class="n">_FILTER_RE</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">widget</span><span class="o">.</span><span class="n">query</span><span class="p">)</span>
+<span class="linenos" data-linenos="38 "></span>            <span class="k">return</span> <span class="n">found</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="s1">'expression'</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">if</span> <span class="n">found</span> <span class="k">else</span> <span class="kc">None</span>
+<span class="linenos" data-linenos="39 "></span>        <span class="k">case</span><span class="w"> </span><span class="k">_</span><span class="p">:</span>
+<span class="linenos" data-linenos="40 "></span>            <span class="k">return</span> <span class="kc">None</span>
 </code></pre></div>
             </details>
     </div>
