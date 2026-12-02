@@ -74,6 +74,69 @@ def _make_test_parquet_file(
     return events
 
 
+def _make_test_parquet_file_with_nested_json(
+    output_path: Path,
+    count: int = 10,
+) -> list[LogEvent]:
+    """Create a test Parquet file with nested JSON data.
+
+    Args:
+        output_path: Where to write Parquet file
+        count: Number of events to create
+
+    Returns:
+        List of events written to file
+    """
+    events = []
+    base_time = datetime(2025, 1, 1, 12, 0, 0, tzinfo=UTC)
+
+    for i in range(count):
+        # Create nested JSON messages
+        if i % 3 == 0:
+            nested_data = {
+                'level': 'ERROR',
+                'context': {
+                    'user': {
+                        'id': f'user-{i}',
+                        'name': f'User {i}',
+                    },
+                    'request_id': f'req-{i}',
+                },
+                'status': 500,
+            }
+        elif i % 3 == 1:
+            nested_data = {
+                'level': 'INFO',
+                'context': {
+                    'user': {
+                        'id': f'user-{i}',
+                        'name': f'User {i}',
+                    },
+                    'request_id': f'req-{i}',
+                },
+                'status': 200,
+            }
+        else:
+            nested_data = {
+                'level': 'WARN',
+                'message': f'Warning {i}',
+                'status': 404,
+            }
+
+        message = json.dumps(nested_data)
+        event = make_event(
+            message,
+            log_group='/aws/lambda/test',
+            log_stream='2025/01/01/stream',
+            timestamp=base_time + timedelta(seconds=i),
+        )
+        events.append(event)
+
+    # Write to Parquet
+    write_log_events_to_parquet(events, output_path)
+    return events
+
+
 # ============================================================================
 # Parser Tests
 # ============================================================================
@@ -244,191 +307,58 @@ def test_parse_filter_pattern_multiple_text_terms():
 
 
 # ============================================================================
-# Engine Tests - DuckDB Backend
+# Engine Tests
 # ============================================================================
 
-
-def test_query_parquet_file_duckdb_no_filter(fix_test_cache):
-    """Test querying without filter using DuckDB."""
-    parquet_path = fix_test_cache / 'test_no_filter.parquet'
-    events = _make_test_parquet_file(parquet_path, count=10)
-
-    results = list(
-        query_parquet_file(
-            parquet_path,
-            None,
-            backend=QueryBackend.DUCKDB,
-        ),
-    )
-
-    assert len(results) == len(events)
+_BACKENDS = [QueryBackend.DUCKDB, QueryBackend.POLARS]
 
 
-def test_query_parquet_file_duckdb_text_search(fix_test_cache):
-    """Test text search with DuckDB."""
-    parquet_path = fix_test_cache / 'test_text_search.parquet'
-    _make_test_parquet_file(parquet_path, count=10)
-
-    filter_node = parse_filter_pattern('ERROR')
-    results = list(
-        query_parquet_file(
-            parquet_path,
-            filter_node,
-            backend=QueryBackend.DUCKDB,
-        ),
-    )
-
-    # Should only return events containing 'ERROR'
-    assert len(results) > 0
-    for row in results:
-        assert 'ERROR' in row['message'].upper()
+def _decoded(message: str) -> object:
+    """A JSON message reads back re-encoded from its parsed struct, so compare it as data."""
+    return json.loads(message) if message.startswith('{') else message
 
 
-def test_query_parquet_file_duckdb_json_field(fix_test_cache):
-    """Test JSON field filter with DuckDB."""
-    parquet_path = fix_test_cache / 'test_json_field.parquet'
-    _make_test_parquet_file(parquet_path, include_jsonl=True, count=10)
+@pytest.mark.parametrize('backend', _BACKENDS)
+@pytest.mark.parametrize(
+    ('make_file', 'pattern', 'expected'),
+    [
+        (_make_test_parquet_file, None, list(range(10))),
+        (_make_test_parquet_file, 'ERROR', [0, 3, 4, 8, 9]),
+        (_make_test_parquet_file, '{ $.level = "ERROR" }', [0, 4, 8]),
+        (_make_test_parquet_file, '{ $.status >= 500 }', [0, 4, 8]),
+        (_make_test_parquet_file_with_nested_json, '{ $.context.user.id = "user-3" }', [3]),
+        (_make_test_parquet_file_with_nested_json, '{ $.context.user.name = "User 6" }', [6]),
+    ],
+)
+def test_query_parquet_file_matches_the_same_events_on_both_backends(
+    fix_test_cache, backend, make_file, pattern, expected
+):
+    parquet_path = fix_test_cache / 'events.parquet'
+    events = make_file(parquet_path, count=10)
+    filter_node = parse_filter_pattern(pattern) if pattern else None
 
-    filter_node = parse_filter_pattern('{ $.level = "ERROR" }')
-    results = list(
-        query_parquet_file(
-            parquet_path,
-            filter_node,
-            backend=QueryBackend.DUCKDB,
-        ),
-    )
+    rows = list(query_parquet_file(parquet_path, filter_node, backend=backend))
 
-    # Should only return JSONL events with level=ERROR
-    assert len(results) > 0
-    for row in results:
-        # Verify message contains level:ERROR
-        assert 'level":"ERROR"' in row['message'] or '"level":"ERROR"' in row['message']
-
-
-def test_query_parquet_file_duckdb_numeric_comparison(fix_test_cache):
-    """Test numeric comparison with DuckDB."""
-    parquet_path = fix_test_cache / 'test_numeric.parquet'
-    _make_test_parquet_file(parquet_path, include_jsonl=True, count=10)
-
-    filter_node = parse_filter_pattern('{ $.status >= 500 }')
-    results = list(
-        query_parquet_file(
-            parquet_path,
-            filter_node,
-            backend=QueryBackend.DUCKDB,
-        ),
-    )
-
-    # Should return events with status >= 500
-    assert len(results) > 0
+    assert [_decoded(row['message']) for row in rows] == [_decoded(events[index].message) for index in expected]
 
 
-def test_query_parquet_file_duckdb_limit(fix_test_cache):
-    """Test result limit with DuckDB."""
-    parquet_path = fix_test_cache / 'test_limit.parquet'
+@pytest.mark.parametrize('backend', _BACKENDS)
+def test_query_parquet_file_limit(fix_test_cache, backend):
+    parquet_path = fix_test_cache / 'limit.parquet'
     _make_test_parquet_file(parquet_path, count=100)
 
-    results = list(
-        query_parquet_file(
-            parquet_path,
-            None,
-            backend=QueryBackend.DUCKDB,
-            limit=10,
-        ),
-    )
-
-    assert len(results) == 10
+    assert len(list(query_parquet_file(parquet_path, None, backend=backend, limit=10))) == 10
 
 
-# ============================================================================
-# Engine Tests - Polars Backend
-# ============================================================================
+@pytest.mark.parametrize('backend', _BACKENDS)
+def test_query_parquet_file_regex_is_case_sensitive(fix_test_cache, backend):
+    parquet_path = fix_test_cache / 'regex.parquet'
+    messages = ['Error occurred in system', 'WARNING: Connection failed', 'Info: fine', 'error: went wrong']
+    write_log_events_to_parquet([make_event(message) for message in messages], parquet_path)
 
+    rows = list(query_parquet_file(parquet_path, parse_filter_pattern('%[Ee]rror%'), backend=backend))
 
-def test_query_parquet_file_polars_no_filter(fix_test_cache):
-    """Test querying without filter using Polars."""
-    parquet_path = fix_test_cache / 'test_polars_no_filter.parquet'
-    events = _make_test_parquet_file(parquet_path, count=10)
-
-    results = list(
-        query_parquet_file(
-            parquet_path,
-            None,
-            backend=QueryBackend.POLARS,
-        ),
-    )
-
-    assert len(results) == len(events)
-
-
-def test_query_parquet_file_polars_text_search(fix_test_cache):
-    """Test text search with Polars."""
-    parquet_path = fix_test_cache / 'test_polars_text.parquet'
-    _make_test_parquet_file(parquet_path, count=10)
-
-    filter_node = parse_filter_pattern('ERROR')
-    results = list(
-        query_parquet_file(
-            parquet_path,
-            filter_node,
-            backend=QueryBackend.POLARS,
-        ),
-    )
-
-    assert len(results) > 0
-    for row in results:
-        assert 'ERROR' in row['message'].upper()
-
-
-def test_query_parquet_file_polars_json_field(fix_test_cache):
-    """Test JSON field filter with Polars."""
-    parquet_path = fix_test_cache / 'test_polars_json.parquet'
-    _make_test_parquet_file(parquet_path, include_jsonl=True, count=10)
-
-    filter_node = parse_filter_pattern('{ $.level = "ERROR" }')
-    results = list(
-        query_parquet_file(
-            parquet_path,
-            filter_node,
-            backend=QueryBackend.POLARS,
-        ),
-    )
-
-    assert len(results) > 0
-
-
-def test_query_parquet_file_polars_numeric_comparison(fix_test_cache):
-    """Test numeric comparison with Polars."""
-    parquet_path = fix_test_cache / 'test_polars_numeric.parquet'
-    _make_test_parquet_file(parquet_path, include_jsonl=True, count=10)
-
-    filter_node = parse_filter_pattern('{ $.status >= 500 }')
-    results = list(
-        query_parquet_file(
-            parquet_path,
-            filter_node,
-            backend=QueryBackend.POLARS,
-        ),
-    )
-
-    assert len(results) > 0
-
-
-def test_query_parquet_file_polars_limit(fix_test_cache):
-    """Test result limit with Polars."""
-    parquet_path = fix_test_cache / 'test_polars_limit.parquet'
-    _make_test_parquet_file(parquet_path, count=100)
-
-    results = list(
-        query_parquet_file(
-            parquet_path,
-            None,
-            backend=QueryBackend.POLARS,
-            limit=10,
-        ),
-    )
-
-    assert len(results) == 10
+    assert [row['message'] for row in rows] == ['Error occurred in system', 'error: went wrong']
 
 
 # ============================================================================
@@ -645,194 +575,6 @@ def test_query_parquet_file_special_characters(fix_test_cache):
     results = list(query_parquet_file(parquet_path, filter_node))
 
     assert len(results) >= 1
-
-
-# ============================================================================
-# Regex and Nested JSON Tests
-# ============================================================================
-
-
-def test_query_parquet_file_duckdb_regex_execution(fix_test_cache):
-    """Test executing regex filters with DuckDB backend."""
-    parquet_path = fix_test_cache / 'test_regex_execution.parquet'
-
-    # Create events with mixed case error messages
-    events = [
-        make_event('Error occurred in system'),
-        make_event('WARNING: Connection failed'),
-        make_event('Info: everything is fine'),
-        make_event('error: something went wrong'),
-    ]
-    write_log_events_to_parquet(events, parquet_path)
-
-    # Test regex pattern for [Ee]rror (case-sensitive)
-    filter_node = parse_filter_pattern('%[Ee]rror%')
-    results = list(
-        query_parquet_file(
-            parquet_path,
-            filter_node,
-            backend=QueryBackend.DUCKDB,
-        ),
-    )
-
-    # Should match messages with "Error" or "error" (but not "WARNING")
-    assert len(results) == 2
-    for row in results:
-        assert 'error' in row['message'].lower()
-        assert 'warning' not in row['message'].lower()
-
-
-def test_query_parquet_file_polars_regex_execution(fix_test_cache):
-    """Test executing regex filters with Polars backend."""
-    parquet_path = fix_test_cache / 'test_polars_regex_execution.parquet'
-
-    # Create events with mixed case error messages
-    events = [
-        make_event('Error occurred in system'),
-        make_event('WARNING: Connection failed'),
-        make_event('Info: everything is fine'),
-        make_event('error: something went wrong'),
-    ]
-    write_log_events_to_parquet(events, parquet_path)
-
-    # Test regex pattern for [Ee]rror (case-sensitive)
-    filter_node = parse_filter_pattern('%[Ee]rror%')
-    results = list(
-        query_parquet_file(
-            parquet_path,
-            filter_node,
-            backend=QueryBackend.POLARS,
-        ),
-    )
-
-    # Should match messages with "Error" or "error" (but not "WARNING")
-    assert len(results) == 2
-    for row in results:
-        assert 'error' in row['message'].lower()
-        assert 'warning' not in row['message'].lower()
-
-
-def _make_test_parquet_file_with_nested_json(
-    output_path: Path,
-    count: int = 10,
-) -> list[LogEvent]:
-    """Create a test Parquet file with nested JSON data.
-
-    Args:
-        output_path: Where to write Parquet file
-        count: Number of events to create
-
-    Returns:
-        List of events written to file
-    """
-    events = []
-    base_time = datetime(2025, 1, 1, 12, 0, 0, tzinfo=UTC)
-
-    for i in range(count):
-        # Create nested JSON messages
-        if i % 3 == 0:
-            nested_data = {
-                'level': 'ERROR',
-                'context': {
-                    'user': {
-                        'id': f'user-{i}',
-                        'name': f'User {i}',
-                    },
-                    'request_id': f'req-{i}',
-                },
-                'status': 500,
-            }
-        elif i % 3 == 1:
-            nested_data = {
-                'level': 'INFO',
-                'context': {
-                    'user': {
-                        'id': f'user-{i}',
-                        'name': f'User {i}',
-                    },
-                    'request_id': f'req-{i}',
-                },
-                'status': 200,
-            }
-        else:
-            nested_data = {
-                'level': 'WARN',
-                'message': f'Warning {i}',
-                'status': 404,
-            }
-
-        message = json.dumps(nested_data)
-        event = make_event(
-            message,
-            log_group='/aws/lambda/test',
-            log_stream='2025/01/01/stream',
-            timestamp=base_time + timedelta(seconds=i),
-        )
-        events.append(event)
-
-    # Write to Parquet
-    write_log_events_to_parquet(events, output_path)
-    return events
-
-
-def test_query_parquet_file_nested_json_duckdb(fix_test_cache):
-    """Test nested JSON field filter execution with DuckDB."""
-    parquet_path = fix_test_cache / 'test_nested_json_duckdb.parquet'
-    _make_test_parquet_file_with_nested_json(parquet_path, count=9)
-
-    # Test nested field access: $.context.user.id = "user-0"
-    filter_node = parse_filter_pattern('{ $.context.user.id = "user-0" }')
-    results = list(
-        query_parquet_file(
-            parquet_path,
-            filter_node,
-            backend=QueryBackend.DUCKDB,
-        ),
-    )
-
-    # Should find the event with user-0
-    assert len(results) == 1
-    assert 'user-0' in results[0]['message']
-
-
-def test_query_parquet_file_nested_json_polars(fix_test_cache):
-    """Test nested JSON field filter execution with Polars."""
-    parquet_path = fix_test_cache / 'test_nested_json_polars.parquet'
-    _make_test_parquet_file_with_nested_json(parquet_path, count=9)
-
-    # Test nested field access: $.context.user.id = "user-3"
-    filter_node = parse_filter_pattern('{ $.context.user.id = "user-3" }')
-    results = list(
-        query_parquet_file(
-            parquet_path,
-            filter_node,
-            backend=QueryBackend.POLARS,
-        ),
-    )
-
-    # Should find the event with user-3
-    assert len(results) == 1
-    assert 'user-3' in results[0]['message']
-
-
-def test_query_parquet_file_nested_json_multiple_levels(fix_test_cache):
-    """Test deeply nested JSON field filter execution."""
-    parquet_path = fix_test_cache / 'test_nested_json_deep.parquet'
-    _make_test_parquet_file_with_nested_json(parquet_path, count=9)
-
-    # Test multiple nested levels with DuckDB
-    filter_node = parse_filter_pattern('{ $.context.user.name = "User 6" }')
-    results = list(
-        query_parquet_file(
-            parquet_path,
-            filter_node,
-            backend=QueryBackend.DUCKDB,
-        ),
-    )
-
-    # Should find events with "User 6"
-    assert len(results) == 1
-    assert 'User 6' in results[0]['message']
 
 
 @pytest.mark.parametrize('backend', [QueryBackend.DUCKDB, QueryBackend.POLARS])
