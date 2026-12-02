@@ -3,6 +3,7 @@
 from collections.abc import Sequence
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from typing import Any
 
 import pytest
 from textual.widgets import Label, Markdown
@@ -66,8 +67,8 @@ def _rollup(_groups: Sequence[str], start: datetime, end: datetime) -> RollupRep
     return roll_up(events, window=(start, end), granularity=Granularity.HOUR)
 
 
-def _services(**overrides) -> ShellServices:
-    defaults = {
+def _services(**overrides: Any) -> ShellServices:
+    defaults: dict[str, Any] = {
         'roll_up_logs': calls(_rollup),
         'list_alarms': returns(
             ([_alarm('quiet-alarm'), _alarm('flapping-alarm')], {'flapping-alarm': 52, 'quiet-alarm': 1})

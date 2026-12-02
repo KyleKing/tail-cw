@@ -6,6 +6,7 @@ screens are covered by their own modules.
 
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from typing import Any
 
 import pytest
 from textual.app import App, ComposeResult
@@ -85,9 +86,9 @@ def _build_screen(target: NavTarget) -> ShellScreen:
     return StubScreen(target)
 
 
-def _session(**overrides: object) -> Session:
-    defaults: dict[str, object] = {'start': NOW - timedelta(hours=1), 'end': NOW}
-    return Session(**{**defaults, **overrides})  # type: ignore[arg-type]
+def _session(**overrides: Any) -> Session:
+    defaults: dict[str, Any] = {'start': NOW - timedelta(hours=1), 'end': NOW}
+    return Session(**{**defaults, **overrides})
 
 
 def _app(
@@ -121,7 +122,8 @@ async def test_opens_on_the_requested_target():
     target = NavTarget(kind=ViewKind.DASHBOARD, label='prod', payload=('prod',))
     app = _app(target=target)
     async with running(app) as _pilot:
-        assert app.screen.target.kind is ViewKind.DASHBOARD  # type: ignore[attr-defined]
+        assert isinstance(app.screen, StubScreen)
+        assert app.screen.target.kind is ViewKind.DASHBOARD
 
 
 async def test_breadcrumb_shows_the_path_and_window():
@@ -187,7 +189,8 @@ async def test_sibling_cycles_within_the_level():
     app = _app(session=session, target=NavTarget(kind=ViewKind.DASHBOARD, label='a', payload=('a',)))
     async with running(app) as _pilot:
         depth = len(app.nav.stack)
-        app.nav_sibling(app.screen.nav_siblings(), offset=1)  # type: ignore[attr-defined]
+        assert isinstance(app.screen, ShellScreen)
+        app.nav_sibling(app.screen.nav_siblings(), offset=1)
         assert app.nav.stack[-1].label == 'b'
         assert len(app.nav.stack) == depth
 
@@ -596,7 +599,8 @@ async def test_the_filter_command_expands_a_named_filter_and_records_it(monkeypa
         app.run_command(screen, 'filter @errors')
         await pilot.pause()
 
-        assert app.session.filter_pattern == 'level:error OR level:critical'
+        chosen = app.session.filter_pattern
+        assert chosen == 'level:error OR level:critical'
         assert len(recorded) == 1
 
         app.run_command(screen, 'filter @typo')
@@ -606,7 +610,7 @@ async def test_the_filter_command_expands_a_named_filter_and_records_it(monkeypa
 
         app.run_command(screen, 'filter')
         await pilot.pause()
-        assert not app.session.filter_pattern
+        assert app.session.filter_pattern is None
         assert len(recorded) == 1, 'clearing the filter is not a question worth recording'
 
 

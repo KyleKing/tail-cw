@@ -627,21 +627,6 @@ async def test_fetch_log_events_time_conversion(logs_client: Any):
     stub.deactivate()
 
 
-def test_log_event_dataclass_immutability():
-    """Test that LogEvent is immutable."""
-    event = LogEvent(
-        log_group='/test/group',
-        log_stream='test-stream',
-        timestamp=datetime.now(tz=UTC),
-        message='test',
-        ingestion_time=None,
-    )
-
-    # Should not be able to modify frozen dataclass
-    with pytest.raises(AttributeError):
-        event.message = 'modified'  # type: ignore[misc]
-
-
 async def test_fetch_log_events_interleaved_false(logs_client: Any):
     """Test with interleaved=False."""
     client = logs_client

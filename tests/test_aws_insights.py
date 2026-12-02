@@ -57,7 +57,7 @@ class _FakeInsightsClient:
         return {'success': True}
 
 
-async def _run(client: _FakeInsightsClient, **kwargs: object):
+async def _run(client: _FakeInsightsClient, **kwargs: Any):
     return await run_insights_query(
         client,
         log_groups=['/g'],
@@ -65,7 +65,7 @@ async def _run(client: _FakeInsightsClient, **kwargs: object):
         start_time=START,
         end_time=END,
         poll_seconds=_NO_POLL_DELAY,
-        **kwargs,  # type: ignore[arg-type]
+        **kwargs,
     )
 
 

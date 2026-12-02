@@ -11,7 +11,7 @@ from __future__ import annotations
 import ast
 import asyncio
 import threading
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Iterable
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
@@ -240,14 +240,14 @@ async def test_segment_writes_stay_inside_the_cpu_budget(tmp_path: Path, monkeyp
     barrier = threading.Barrier(budget, timeout=_BARRIER_TIMEOUT)
 
     def fake_write(
-        log_events: object,
+        log_events: Iterable[object],
         output_path: Path,
         progress_callback: object = None,
         *,
         staging_dir: Path | None = None,
     ) -> dict[str, object]:
         nonlocal active, peak
-        list(log_events)  # type: ignore[call-overload]
+        list(log_events)
         with lock:
             active += 1
             peak = max(peak, active)
