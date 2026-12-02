@@ -152,6 +152,8 @@ unfixable = [
 inline-quotes = 'single'
 
 [tool.ruff.lint.flake8-tidy-imports.banned-api]
+'asyncio.gather'.msg = 'Use asyncio.TaskGroup, which cancels siblings when one fails.'
+'boto3'.msg = 'boto3 is not a dependency; AWS I/O goes through aiobotocore.'
 'invoke.collection.Collection'.msg = 'Use calcipy.collection.Collection instead.'
 'invoke.tasks.task'.msg = 'Use calcipy.cli.task instead.'
 'typing.Callable'.msg = 'Use "from collections.abc" instead.'

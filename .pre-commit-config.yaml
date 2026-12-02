@@ -96,6 +96,14 @@ repos:
         require_serial: true
         stages: ["pre-commit"]
         types: [python]
+      - id: async-rules
+        description: "Enforce the async rules of ADR 0011 that ruff cannot express"
+        entry: uv run python scripts/check_async_rules.py
+        language: system
+        name: Async Rules
+        pass_filenames: false
+        stages: ["pre-commit"]
+        types: [python]
       - id: tags
         description: "Create a `CODE_TAG_SUMMARY.md` with a table for TODO- and FIXME-style code comments"
         entry: uv run calcipy-tags tags

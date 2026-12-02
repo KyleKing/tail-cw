@@ -1,14 +1,12 @@
 """Guards for the async properties of ADR 0011 that ordinary tests would not catch.
 
 These assert *how* the code runs concurrently, not just what it returns, because the
-migration's whole value is in the how. A serialized fan-out or a reintroduced
-thread worker still passes every functional test while giving back the latency and
-the uncancellable requests the migration removed.
+migration's whole value is in the how. A serialized fan-out still passes every
+functional test while giving back the latency the migration removed.
 """
 
 from __future__ import annotations
 
-import ast
 import asyncio
 import threading
 from collections.abc import AsyncIterator, Iterable
@@ -24,99 +22,8 @@ from tail_cw.cli import FetchRequest, resolve_parquet_paths
 from tail_cw.concurrency import DEFAULT_BLOCKING_WORKERS, blocking_pool
 from tail_cw.config import CacheConfig, FetchConfig, TailCWConfig
 
-PACKAGE = Path(__file__).resolve().parent.parent / 'tail_cw'
 NOW = datetime(2026, 7, 25, 12, 0, tzinfo=UTC)
 _BARRIER_TIMEOUT = 5.0
-
-
-def _python_files() -> list[Path]:
-    return sorted(PACKAGE.rglob('*.py'))
-
-
-def _module_name(path: Path) -> str:
-    return '.'.join(path.relative_to(PACKAGE.parent).with_suffix('').parts)
-
-
-def _called_name(node: ast.Call) -> str:
-    return node.func.attr if isinstance(node.func, ast.Attribute) else getattr(node.func, 'id', '')
-
-
-def _asks_for_a_thread(node: ast.Call) -> bool:
-    if _called_name(node) not in {'run_worker', 'work'}:
-        return False
-    return any(
-        keyword.arg == 'thread' and not (isinstance(keyword.value, ast.Constant) and keyword.value.value is False)
-        for keyword in node.keywords
-    )
-
-
-def test_no_textual_thread_workers() -> None:
-    """A thread worker cannot be cancelled mid-request, so the AWS paths must not use one."""
-    offenders = [
-        f'{_module_name(path)}:{node.lineno}'
-        for path in _python_files()
-        for node in ast.walk(ast.parse(path.read_text(encoding='utf-8')))
-        if isinstance(node, ast.Call) and _asks_for_a_thread(node)
-    ]
-    assert offenders == [], f'thread workers reintroduced: {offenders}'
-
-
-def test_no_call_from_thread() -> None:
-    """An async worker already runs on the message loop, so this hop should never be needed again."""
-    offenders = [
-        f'{_module_name(path)}:{node.lineno}'
-        for path in _python_files()
-        for node in ast.walk(ast.parse(path.read_text(encoding='utf-8')))
-        if isinstance(node, ast.Attribute) and node.attr == 'call_from_thread'
-    ]
-    assert offenders == [], f'call_from_thread reintroduced: {offenders}'
-
-
-def test_boto3_is_not_imported() -> None:
-    """boto3 is not a dependency; importing it would work locally and fail on a clean install."""
-    offenders = []
-    for path in _python_files():
-        for node in ast.walk(ast.parse(path.read_text(encoding='utf-8'))):
-            if isinstance(node, ast.Import):
-                names = [alias.name for alias in node.names]
-            elif isinstance(node, ast.ImportFrom):
-                names = [node.module or '']
-            else:
-                continue
-            if any(name == 'boto3' or name.startswith('boto3.') for name in names):
-                offenders.append(f'{_module_name(path)}:{node.lineno}')
-    assert offenders == [], f'boto3 imported: {offenders}'
-
-
-def test_no_asyncio_gather() -> None:
-    """TaskGroup cancels siblings on failure; gather leaves them running."""
-    offenders = [
-        f'{_module_name(path)}:{node.lineno}'
-        for path in _python_files()
-        for node in ast.walk(ast.parse(path.read_text(encoding='utf-8')))
-        if isinstance(node, ast.Attribute) and node.attr == 'gather'
-    ]
-    assert offenders == [], f'use asyncio.TaskGroup instead of gather: {offenders}'
-
-
-def test_no_module_level_asyncio_primitives() -> None:
-    """These bind to the first event loop that touches them, so they cannot be module state."""
-    bound_to_a_loop = {'Semaphore', 'Lock', 'Event', 'Condition', 'BoundedSemaphore', 'Queue'}
-    offenders = []
-    for path in _python_files():
-        for node in ast.parse(path.read_text(encoding='utf-8')).body:
-            if not isinstance(node, ast.Assign):
-                continue
-            value = node.value
-            if (
-                isinstance(value, ast.Call)
-                and isinstance(value.func, ast.Attribute)
-                and value.func.attr in bound_to_a_loop
-                and isinstance(value.func.value, ast.Name)
-                and value.func.value.id == 'asyncio'
-            ):
-                offenders.append(f'{_module_name(path)}:{node.lineno}')
-    assert offenders == [], f'module-level asyncio primitives are loop-bound: {offenders}'
 
 
 def test_blocking_pool_does_not_borrow_the_default_executor() -> None:

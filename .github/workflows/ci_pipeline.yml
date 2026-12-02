@@ -8,6 +8,7 @@ name: CI Pipeline
     paths:
       - .github/workflows/ci_pipeline.yml
       - tail_cw/**
+      - scripts/**
       - tests/**
       - uv.lock
       - pyproject.toml
@@ -33,6 +34,9 @@ jobs:
 
       - name: Run static linters
         run: uv run calcipy-lint lint.check
+
+      - name: Check async rules
+        run: uv run python scripts/check_async_rules.py
 
   test:
     runs-on: ${{ matrix.os }}

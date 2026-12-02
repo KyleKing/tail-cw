@@ -79,13 +79,14 @@ failures.
     - Every fixture must be per-test (`tmp_path`).
         A fixture writing to a shared path breaks parallel runs and lets tests delete each
         other's data.
-    - `tests/test_async_invariants.py` guards the properties of
-        [ADR 0011](docs/docs/adr/0011-async-aws-io-and-blocking-work.md) that a functional test
-        cannot see: no thread workers or `call_from_thread`, no `boto3` import, no
-        `asyncio.gather`, no module-level asyncio primitives, and fan-out that genuinely
-        overlaps.
-        Add to it when you add a concurrency rule, and check a new guard actually fails when the
-        invariant is broken.
+    - `tests/test_async_invariants.py` holds the ADR 0011 properties only a run can show:
+        fan-out that genuinely overlaps, and the pool and CPU ceilings.
+        The static rules (no thread workers or `call_from_thread`, no `boto3`, no
+        `asyncio.gather`, no module-level asyncio primitives) are lint:
+        `banned-api` in `pyproject.toml` and `scripts/check_async_rules.py`, run by CI and the
+        pre-commit hook.
+        Never write a test that reads source files; add a lint rule instead, and plant a
+        violation to check it fails
     - Assert concurrency with a barrier that times out (see `_Barrier` there), not with
         wall-clock thresholds, so a serialized regression fails with a clear message instead of
         flaking.
