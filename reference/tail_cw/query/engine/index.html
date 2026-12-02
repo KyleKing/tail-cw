@@ -1,4 +1,6 @@
 
+
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -15,6 +17,8 @@
         <link rel="canonical" href="https://tail-cw.kyleking.me/reference/tail_cw/query/engine/">
       
       
+      
+      
         <link rel="prev" href="../../config/config/">
       
       
@@ -25,7 +29,7 @@
       
       
       <link rel="icon" href="../../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="zensical-0.1.4">
     
     
       
@@ -33,10 +37,16 @@
       
     
     
-      <link rel="stylesheet" href="../../../../assets/stylesheets/main.ec1eaa64.min.css">
       
         
-        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      <link rel="stylesheet" href="../../../../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
       
       
 
@@ -50,16 +60,14 @@
         
         
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
-        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
       
     
     
-      <link rel="stylesheet" href="../../../../assets/_mkdocstrings.css">
-    
       <link rel="stylesheet" href="../../../../_styles/mkdocstrings.css">
     
-    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
@@ -80,14 +88,11 @@
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
-    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
     <div data-md-component="skip">
-      
-        
-        <a href="#tail_cw.query.engine" class="md-skip">
-          Skip to content
-        </a>
-      
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
     </div>
     <div data-md-component="announce">
       
@@ -103,12 +108,13 @@
     <a href="../../../.." title="tail_cw" class="md-header__button md-logo" aria-label="tail_cw" data-md-component="logo">
       
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
       
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -133,7 +139,7 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="green"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="None" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="green"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
     
   
 </form>
@@ -148,55 +154,29 @@
       
         <label class="md-header__button md-icon" for="__search">
           
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
         </label>
-        <div class="md-search" data-md-component="search" role="dialog">
-  <label class="md-search__overlay" for="__search"></label>
-  <div class="md-search__inner" role="search">
-    <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
-      <label class="md-search__icon md-icon" for="__search">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
-      </label>
-      <nav class="md-search__options" aria-label="Search">
-        
-        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-        </button>
-      </nav>
-      
-    </form>
-    <div class="md-search__output">
-      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
-        <div class="md-search-result" data-md-component="search-result">
-          <div class="md-search-result__meta">
-            Initializing search
-          </div>
-          <ol class="md-search-result__list" role="presentation"></ol>
-        </div>
-      </div>
-    </div>
-  </div>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
 </div>
       
     
-    
-      <div class="md-header__source">
+    <div class="md-header__source">
+      
         <a href="https://github.com/kyleking/tail-cw" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
   </div>
   <div class="md-source__repository">
     kyleking/tail-cw
   </div>
 </a>
-      </div>
-    
+      
+    </div>
   </nav>
   
 </header>
@@ -225,7 +205,7 @@
     <a href="../../../.." title="tail_cw" class="md-nav__button md-logo" aria-label="tail_cw" data-md-component="logo">
       
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
 
     </a>
     tail_cw
@@ -235,7 +215,7 @@
       <a href="https://github.com/kyleking/tail-cw" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
   </div>
   <div class="md-source__repository">
     kyleking/tail-cw
@@ -259,8 +239,7 @@
   <span class="md-ellipsis">
     
   
-    tail-cw
-  
+  tail-cw
 
     
   </span>
@@ -297,8 +276,7 @@
   <span class="md-ellipsis">
     
   
-    Docs
-  
+  Docs
 
     
   </span>
@@ -308,19 +286,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Docs
-  
+  Docs
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -333,8 +311,7 @@
   <span class="md-ellipsis">
     
   
-    CHANGELOG
-  
+  CHANGELOG
 
     
   </span>
@@ -345,10 +322,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -361,8 +338,7 @@
   <span class="md-ellipsis">
     
   
-    Configuration Guide
-  
+  Configuration Guide
 
     
   </span>
@@ -373,10 +349,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -389,8 +365,7 @@
   <span class="md-ellipsis">
     
   
-    Developer Notes
-  
+  Developer Notes
 
     
   </span>
@@ -401,10 +376,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -417,8 +392,7 @@
   <span class="md-ellipsis">
     
   
-    Filter syntax
-  
+  Filter syntax
 
     
   </span>
@@ -429,10 +403,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -445,8 +419,7 @@
   <span class="md-ellipsis">
     
   
-    Personal Style Guides
-  
+  Style Guide
 
     
   </span>
@@ -457,10 +430,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -484,8 +457,7 @@
   <span class="md-ellipsis">
     
   
-    Adr
-  
+  Adr
 
     
   </span>
@@ -495,19 +467,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_6">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_6">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Adr
-  
+  Adr
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -520,8 +492,7 @@
   <span class="md-ellipsis">
     
   
-    Architecture Decision Records
-  
+  Architecture Decision Records
 
     
   </span>
@@ -532,10 +503,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -548,8 +519,7 @@
   <span class="md-ellipsis">
     
   
-    ADR 0001: Product scope and milestone sequencing
-  
+  ADR 0001: Product scope and milestone sequencing
 
     
   </span>
@@ -560,10 +530,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -576,8 +546,7 @@
   <span class="md-ellipsis">
     
   
-    ADR 0002: CLI-first layered architecture with an injected TUI runner
-  
+  ADR 0002: CLI-first layered architecture with an injected TUI runner
 
     
   </span>
@@ -588,10 +557,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -604,8 +573,7 @@
   <span class="md-ellipsis">
     
   
-    ADR 0003: Local Parquet cache with a dual DuckDB/Polars query engine
-  
+  ADR 0003: Local Parquet cache with a dual DuckDB/Polars query engine
 
     
   </span>
@@ -616,10 +584,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -632,8 +600,7 @@
   <span class="md-ellipsis">
     
   
-    ADR 0004: Live tail via StartLiveTail with a ring-buffered TUI
-  
+  ADR 0004: Live tail via StartLiveTail with a ring-buffered TUI
 
     
   </span>
@@ -644,10 +611,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -660,8 +627,7 @@
   <span class="md-ellipsis">
     
   
-    ADR 0005: Dashboards, metrics, and terminal charts
-  
+  ADR 0005: Dashboards, metrics, and terminal charts
 
     
   </span>
@@ -672,10 +638,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -688,8 +654,7 @@
   <span class="md-ellipsis">
     
   
-    ADR 0006: Dashboard rendering and interaction
-  
+  ADR 0006: Dashboard rendering and interaction
 
     
   </span>
@@ -700,10 +665,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -716,8 +681,7 @@
   <span class="md-ellipsis">
     
   
-    ADR 0007: VictoriaLogs and Grafana as a replacement candidate
-  
+  ADR 0007: VictoriaLogs and Grafana as a replacement candidate
 
     
   </span>
@@ -728,10 +692,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -744,8 +708,7 @@
   <span class="md-ellipsis">
     
   
-    ADR 0008: One interactive TUI instead of four subcommands
-  
+  ADR 0008: One interactive TUI instead of four subcommands
 
     
   </span>
@@ -756,10 +719,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -772,8 +735,7 @@
   <span class="md-ellipsis">
     
   
-    ADR 0009: No in-app profile switching
-  
+  ADR 0009: No in-app profile switching
 
     
   </span>
@@ -784,10 +746,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -800,8 +762,7 @@
   <span class="md-ellipsis">
     
   
-    ADR 0010: Keep tail-cw, and narrow what it builds
-  
+  ADR 0010: Keep tail-cw, and narrow what it builds
 
     
   </span>
@@ -812,10 +773,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -828,8 +789,7 @@
   <span class="md-ellipsis">
     
   
-    ADR 0011: Async AWS I/O, and where blocking work goes
-  
+  ADR 0011: Async AWS I/O, and where blocking work goes
 
     
   </span>
@@ -840,10 +800,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -856,8 +816,7 @@
   <span class="md-ellipsis">
     
   
-    ADR 0012: Export traces instead of drawing them
-  
+  ADR 0012: Export traces instead of drawing them
 
     
   </span>
@@ -868,10 +827,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -884,8 +843,7 @@
   <span class="md-ellipsis">
     
   
-    ADR 0013: Read X-Ray directly for spans, and cap what a scan costs
-  
+  ADR 0013: Read X-Ray directly for spans, and cap what a scan costs
 
     
   </span>
@@ -896,10 +854,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -912,8 +870,7 @@
   <span class="md-ellipsis">
     
   
-    ADR 0014: Bound disk use with a degrade ladder
-  
+  ADR 0014: Bound disk use with a degrade ladder
 
     
   </span>
@@ -924,18 +881,20 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -968,8 +927,7 @@
   <span class="md-ellipsis">
     
   
-    Reference
-  
+  Reference
 
     
   </span>
@@ -979,19 +937,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Reference
-  
+  Reference
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
     
@@ -1017,8 +975,7 @@
   <span class="md-ellipsis">
     
   
-    Tail cw
-  
+  Tail cw
 
     
   </span>
@@ -1028,19 +985,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_3_1">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_3_1">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Tail cw
-  
+  Tail cw
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1053,8 +1010,7 @@
   <span class="md-ellipsis">
     
   
-    Cli
-  
+  Cli
 
     
   </span>
@@ -1065,10 +1021,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1081,8 +1037,7 @@
   <span class="md-ellipsis">
     
   
-    Completion
-  
+  Completion
 
     
   </span>
@@ -1093,10 +1048,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1109,8 +1064,7 @@
   <span class="md-ellipsis">
     
   
-    Concurrency
-  
+  Concurrency
 
     
   </span>
@@ -1121,10 +1075,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1137,8 +1091,7 @@
   <span class="md-ellipsis">
     
   
-    Cpu budget
-  
+  Cpu budget
 
     
   </span>
@@ -1149,10 +1102,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1165,8 +1118,7 @@
   <span class="md-ellipsis">
     
   
-    Demo
-  
+  Demo
 
     
   </span>
@@ -1177,10 +1129,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1193,8 +1145,7 @@
   <span class="md-ellipsis">
     
   
-    Histogram
-  
+  Histogram
 
     
   </span>
@@ -1205,10 +1156,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1221,8 +1172,7 @@
   <span class="md-ellipsis">
     
   
-    History
-  
+  History
 
     
   </span>
@@ -1233,10 +1183,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1249,8 +1199,7 @@
   <span class="md-ellipsis">
     
   
-    Parser
-  
+  Parser
 
     
   </span>
@@ -1261,10 +1210,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1277,8 +1226,7 @@
   <span class="md-ellipsis">
     
   
-    Preview
-  
+  Preview
 
     
   </span>
@@ -1289,10 +1237,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1305,8 +1253,7 @@
   <span class="md-ellipsis">
     
   
-    Recents
-  
+  Recents
 
     
   </span>
@@ -1317,10 +1264,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1333,8 +1280,7 @@
   <span class="md-ellipsis">
     
   
-    Services
-  
+  Services
 
     
   </span>
@@ -1345,10 +1291,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1361,8 +1307,7 @@
   <span class="md-ellipsis">
     
   
-    Text
-  
+  Text
 
     
   </span>
@@ -1373,10 +1318,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1389,8 +1334,7 @@
   <span class="md-ellipsis">
     
   
-    Warm
-  
+  Warm
 
     
   </span>
@@ -1401,10 +1345,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1417,8 +1361,7 @@
   <span class="md-ellipsis">
     
   
-    Waterfall
-  
+  Waterfall
 
     
   </span>
@@ -1429,10 +1372,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1456,8 +1399,7 @@
   <span class="md-ellipsis">
     
   
-    Aws
-  
+  Aws
 
     
   </span>
@@ -1467,19 +1409,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_1_15_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_1_15">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_1_15_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_1_15">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Aws
-  
+  Aws
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1492,8 +1434,7 @@
   <span class="md-ellipsis">
     
   
-    Alarms
-  
+  Alarms
 
     
   </span>
@@ -1504,10 +1445,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1520,8 +1461,7 @@
   <span class="md-ellipsis">
     
   
-    Client
-  
+  Client
 
     
   </span>
@@ -1532,10 +1472,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1548,8 +1488,7 @@
   <span class="md-ellipsis">
     
   
-    Dashboards
-  
+  Dashboards
 
     
   </span>
@@ -1560,10 +1499,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1576,8 +1515,7 @@
   <span class="md-ellipsis">
     
   
-    Events
-  
+  Events
 
     
   </span>
@@ -1588,10 +1526,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1604,8 +1542,7 @@
   <span class="md-ellipsis">
     
   
-    Insights
-  
+  Insights
 
     
   </span>
@@ -1616,10 +1553,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1632,8 +1569,7 @@
   <span class="md-ellipsis">
     
   
-    Live tail
-  
+  Live tail
 
     
   </span>
@@ -1644,10 +1580,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1660,8 +1596,7 @@
   <span class="md-ellipsis">
     
   
-    Log groups
-  
+  Log groups
 
     
   </span>
@@ -1672,10 +1607,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1688,8 +1623,7 @@
   <span class="md-ellipsis">
     
   
-    Metrics
-  
+  Metrics
 
     
   </span>
@@ -1700,10 +1634,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1716,8 +1650,7 @@
   <span class="md-ellipsis">
     
   
-    Xray
-  
+  Xray
 
     
   </span>
@@ -1728,18 +1661,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1763,8 +1697,7 @@
   <span class="md-ellipsis">
     
   
-    Cache
-  
+  Cache
 
     
   </span>
@@ -1774,19 +1707,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_1_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_1_16">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_1_16_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_1_16">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Cache
-  
+  Cache
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1799,8 +1732,7 @@
   <span class="md-ellipsis">
     
   
-    Reads
-  
+  Reads
 
     
   </span>
@@ -1811,10 +1743,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1827,8 +1759,7 @@
   <span class="md-ellipsis">
     
   
-    Records
-  
+  Records
 
     
   </span>
@@ -1839,10 +1770,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1855,8 +1786,7 @@
   <span class="md-ellipsis">
     
   
-    Storage
-  
+  Storage
 
     
   </span>
@@ -1867,10 +1797,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1883,8 +1813,7 @@
   <span class="md-ellipsis">
     
   
-    Window
-  
+  Window
 
     
   </span>
@@ -1895,18 +1824,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1930,8 +1860,7 @@
   <span class="md-ellipsis">
     
   
-    Charts
-  
+  Charts
 
     
   </span>
@@ -1941,19 +1870,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_1_17_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_1_17">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_1_17_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_1_17">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Charts
-  
+  Charts
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1966,8 +1895,7 @@
   <span class="md-ellipsis">
     
   
-    Index
-  
+  Index
 
     
   </span>
@@ -1978,10 +1906,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1994,8 +1922,7 @@
   <span class="md-ellipsis">
     
   
-    Palette
-  
+  Palette
 
     
   </span>
@@ -2006,10 +1933,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2022,8 +1949,7 @@
   <span class="md-ellipsis">
     
   
-    Sparkline
-  
+  Sparkline
 
     
   </span>
@@ -2034,18 +1960,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2069,8 +1996,7 @@
   <span class="md-ellipsis">
     
   
-    Config
-  
+  Config
 
     
   </span>
@@ -2080,19 +2006,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_1_18_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_1_18">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_1_18_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_1_18">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Config
-  
+  Config
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -2105,8 +2031,7 @@
   <span class="md-ellipsis">
     
   
-    Config
-  
+  Config
 
     
   </span>
@@ -2117,18 +2042,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
     
@@ -2154,8 +2080,7 @@
   <span class="md-ellipsis">
     
   
-    Query
-  
+  Query
 
     
   </span>
@@ -2165,19 +2090,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_1_19_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_3_1_19">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_1_19_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_3_1_19">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Query
-  
+  Query
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
     
@@ -2186,7 +2111,7 @@
   
     <li class="md-nav__item md-nav__item--active">
       
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
       
       
       
@@ -2197,8 +2122,7 @@
   <span class="md-ellipsis">
     
   
-    Engine
-  
+  Engine
 
     
   </span>
@@ -2208,15 +2132,14 @@
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="./" class="md-nav__link md-nav__link--active">
+      <a href="././" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    Engine
-  
+  Engine
 
     
   </span>
@@ -2227,23 +2150,24 @@
       
         
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
   <a href="#tail_cw.query.engine" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         engine
-      
+      </span>
     </span>
   </a>
   
@@ -2252,9 +2176,9 @@
         <li class="md-nav__item">
   <a href="#tail_cw.query.engine-attributes" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Attributes
-      
+      </span>
     </span>
   </a>
   
@@ -2264,9 +2188,9 @@
           <li class="md-nav__item">
   <a href="#tail_cw.query.engine.SEARCH_TEXT" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         SEARCH_TEXT
-      
+      </span>
     </span>
   </a>
   
@@ -2280,9 +2204,9 @@
         <li class="md-nav__item">
   <a href="#tail_cw.query.engine-classes" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Classes
-      
+      </span>
     </span>
   </a>
   
@@ -2292,9 +2216,9 @@
           <li class="md-nav__item">
   <a href="#tail_cw.query.engine.EnginePanicError" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         EnginePanicError
-      
+      </span>
     </span>
   </a>
   
@@ -2304,9 +2228,9 @@
           <li class="md-nav__item">
   <a href="#tail_cw.query.engine.EnginePanicError-functions" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Methods:
-      
+      </span>
     </span>
   </a>
   
@@ -2316,9 +2240,9 @@
           <li class="md-nav__item">
   <a href="#tail_cw.query.engine.EnginePanicError.__init__" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         __init__
-      
+      </span>
     </span>
   </a>
   
@@ -2337,9 +2261,9 @@
           <li class="md-nav__item">
   <a href="#tail_cw.query.engine.QueryBackend" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         QueryBackend
-      
+      </span>
     </span>
   </a>
   
@@ -2353,9 +2277,9 @@
         <li class="md-nav__item">
   <a href="#tail_cw.query.engine-functions" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Functions:
-      
+      </span>
     </span>
   </a>
   
@@ -2365,9 +2289,9 @@
           <li class="md-nav__item">
   <a href="#tail_cw.query.engine.benchmark_backends" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         benchmark_backends
-      
+      </span>
     </span>
   </a>
   
@@ -2376,9 +2300,9 @@
           <li class="md-nav__item">
   <a href="#tail_cw.query.engine.build_duckdb_where_clause" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         build_duckdb_where_clause
-      
+      </span>
     </span>
   </a>
   
@@ -2387,9 +2311,9 @@
           <li class="md-nav__item">
   <a href="#tail_cw.query.engine.build_field_reference" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         build_field_reference
-      
+      </span>
     </span>
   </a>
   
@@ -2398,9 +2322,9 @@
           <li class="md-nav__item">
   <a href="#tail_cw.query.engine.duckdb_source_and_where" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         duckdb_source_and_where
-      
+      </span>
     </span>
   </a>
   
@@ -2409,9 +2333,9 @@
           <li class="md-nav__item">
   <a href="#tail_cw.query.engine.query_parquet_file" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         query_parquet_file
-      
+      </span>
     </span>
   </a>
   
@@ -2420,9 +2344,9 @@
           <li class="md-nav__item">
   <a href="#tail_cw.query.engine.query_parquet_file_to_log_events" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         query_parquet_file_to_log_events
-      
+      </span>
     </span>
   </a>
   
@@ -2431,9 +2355,9 @@
           <li class="md-nav__item">
   <a href="#tail_cw.query.engine.query_parquet_files_to_log_events" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         query_parquet_files_to_log_events
-      
+      </span>
     </span>
   </a>
   
@@ -2442,9 +2366,9 @@
           <li class="md-nav__item">
   <a href="#tail_cw.query.engine.query_parquet_files_to_records" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         query_parquet_files_to_records
-      
+      </span>
     </span>
   </a>
   
@@ -2462,10 +2386,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2478,8 +2402,7 @@
   <span class="md-ellipsis">
     
   
-    Expression
-  
+  Expression
 
     
   </span>
@@ -2490,10 +2413,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2506,8 +2429,7 @@
   <span class="md-ellipsis">
     
   
-    Facets
-  
+  Facets
 
     
   </span>
@@ -2518,10 +2440,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2534,8 +2456,7 @@
   <span class="md-ellipsis">
     
   
-    Fuzzy
-  
+  Fuzzy
 
     
   </span>
@@ -2546,10 +2467,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2562,8 +2483,7 @@
   <span class="md-ellipsis">
     
   
-    Otlp
-  
+  Otlp
 
     
   </span>
@@ -2574,10 +2494,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2590,8 +2510,7 @@
   <span class="md-ellipsis">
     
   
-    Parser
-  
+  Parser
 
     
   </span>
@@ -2602,10 +2521,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2618,8 +2537,7 @@
   <span class="md-ellipsis">
     
   
-    Patterns
-  
+  Patterns
 
     
   </span>
@@ -2630,10 +2548,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2646,8 +2564,7 @@
   <span class="md-ellipsis">
     
   
-    Report
-  
+  Report
 
     
   </span>
@@ -2658,10 +2575,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2674,8 +2591,7 @@
   <span class="md-ellipsis">
     
   
-    Rollup
-  
+  Rollup
 
     
   </span>
@@ -2686,10 +2602,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2702,8 +2618,7 @@
   <span class="md-ellipsis">
     
   
-    Severity
-  
+  Severity
 
     
   </span>
@@ -2714,10 +2629,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2730,8 +2645,7 @@
   <span class="md-ellipsis">
     
   
-    Trace
-  
+  Trace
 
     
   </span>
@@ -2742,18 +2656,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2777,8 +2692,7 @@
   <span class="md-ellipsis">
     
   
-    Tui
-  
+  Tui
 
     
   </span>
@@ -2788,19 +2702,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_1_20_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_1_20">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_1_20_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_1_20">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Tui
-  
+  Tui
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -2813,8 +2727,7 @@
   <span class="md-ellipsis">
     
   
-    Command bar
-  
+  Command bar
 
     
   </span>
@@ -2825,10 +2738,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2841,8 +2754,7 @@
   <span class="md-ellipsis">
     
   
-    Dashboard screen
-  
+  Dashboard screen
 
     
   </span>
@@ -2853,10 +2765,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2869,8 +2781,7 @@
   <span class="md-ellipsis">
     
   
-    Dashboards screen
-  
+  Dashboards screen
 
     
   </span>
@@ -2881,10 +2792,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2897,8 +2808,7 @@
   <span class="md-ellipsis">
     
   
-    Dive screen
-  
+  Dive screen
 
     
   </span>
@@ -2909,10 +2819,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2925,8 +2835,7 @@
   <span class="md-ellipsis">
     
   
-    Facets panel
-  
+  Facets panel
 
     
   </span>
@@ -2937,10 +2846,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2953,8 +2862,7 @@
   <span class="md-ellipsis">
     
   
-    Groups screen
-  
+  Groups screen
 
     
   </span>
@@ -2965,10 +2873,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2981,8 +2889,7 @@
   <span class="md-ellipsis">
     
   
-    Log viewer
-  
+  Log viewer
 
     
   </span>
@@ -2993,10 +2900,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3009,8 +2916,7 @@
   <span class="md-ellipsis">
     
   
-    Logs screen
-  
+  Logs screen
 
     
   </span>
@@ -3021,10 +2927,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3037,8 +2943,7 @@
   <span class="md-ellipsis">
     
   
-    Navigation
-  
+  Navigation
 
     
   </span>
@@ -3049,10 +2954,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3065,8 +2970,7 @@
   <span class="md-ellipsis">
     
   
-    Picker
-  
+  Picker
 
     
   </span>
@@ -3077,10 +2981,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3093,8 +2997,7 @@
   <span class="md-ellipsis">
     
   
-    Plot widget
-  
+  Plot widget
 
     
   </span>
@@ -3105,10 +3008,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3121,8 +3024,7 @@
   <span class="md-ellipsis">
     
   
-    Record detail
-  
+  Record detail
 
     
   </span>
@@ -3133,10 +3035,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3149,8 +3051,7 @@
   <span class="md-ellipsis">
     
   
-    Report screen
-  
+  Report screen
 
     
   </span>
@@ -3161,10 +3062,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3177,8 +3078,7 @@
   <span class="md-ellipsis">
     
   
-    Shell
-  
+  Shell
 
     
   </span>
@@ -3189,10 +3089,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3205,8 +3105,7 @@
   <span class="md-ellipsis">
     
   
-    Span detail
-  
+  Span detail
 
     
   </span>
@@ -3217,10 +3116,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3233,8 +3132,7 @@
   <span class="md-ellipsis">
     
   
-    Trace viewer
-  
+  Trace viewer
 
     
   </span>
@@ -3245,10 +3143,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3261,8 +3159,7 @@
   <span class="md-ellipsis">
     
   
-    Views
-  
+  Views
 
     
   </span>
@@ -3273,10 +3170,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3289,8 +3186,7 @@
   <span class="md-ellipsis">
     
   
-    Waterfall screen
-  
+  Waterfall screen
 
     
   </span>
@@ -3301,10 +3197,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3317,8 +3213,7 @@
   <span class="md-ellipsis">
     
   
-    Which key
-  
+  Which key
 
     
   </span>
@@ -3329,26 +3224,29 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -3364,26 +3262,38 @@
               
               <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
                 <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
                   <div class="md-sidebar__inner">
                     
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
   <a href="#tail_cw.query.engine" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         engine
-      
+      </span>
     </span>
   </a>
   
@@ -3392,9 +3302,9 @@
         <li class="md-nav__item">
   <a href="#tail_cw.query.engine-attributes" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Attributes
-      
+      </span>
     </span>
   </a>
   
@@ -3404,9 +3314,9 @@
           <li class="md-nav__item">
   <a href="#tail_cw.query.engine.SEARCH_TEXT" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         SEARCH_TEXT
-      
+      </span>
     </span>
   </a>
   
@@ -3420,9 +3330,9 @@
         <li class="md-nav__item">
   <a href="#tail_cw.query.engine-classes" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Classes
-      
+      </span>
     </span>
   </a>
   
@@ -3432,9 +3342,9 @@
           <li class="md-nav__item">
   <a href="#tail_cw.query.engine.EnginePanicError" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         EnginePanicError
-      
+      </span>
     </span>
   </a>
   
@@ -3444,9 +3354,9 @@
           <li class="md-nav__item">
   <a href="#tail_cw.query.engine.EnginePanicError-functions" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Methods:
-      
+      </span>
     </span>
   </a>
   
@@ -3456,9 +3366,9 @@
           <li class="md-nav__item">
   <a href="#tail_cw.query.engine.EnginePanicError.__init__" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         __init__
-      
+      </span>
     </span>
   </a>
   
@@ -3477,9 +3387,9 @@
           <li class="md-nav__item">
   <a href="#tail_cw.query.engine.QueryBackend" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         QueryBackend
-      
+      </span>
     </span>
   </a>
   
@@ -3493,9 +3403,9 @@
         <li class="md-nav__item">
   <a href="#tail_cw.query.engine-functions" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Functions:
-      
+      </span>
     </span>
   </a>
   
@@ -3505,9 +3415,9 @@
           <li class="md-nav__item">
   <a href="#tail_cw.query.engine.benchmark_backends" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         benchmark_backends
-      
+      </span>
     </span>
   </a>
   
@@ -3516,9 +3426,9 @@
           <li class="md-nav__item">
   <a href="#tail_cw.query.engine.build_duckdb_where_clause" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         build_duckdb_where_clause
-      
+      </span>
     </span>
   </a>
   
@@ -3527,9 +3437,9 @@
           <li class="md-nav__item">
   <a href="#tail_cw.query.engine.build_field_reference" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         build_field_reference
-      
+      </span>
     </span>
   </a>
   
@@ -3538,9 +3448,9 @@
           <li class="md-nav__item">
   <a href="#tail_cw.query.engine.duckdb_source_and_where" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         duckdb_source_and_where
-      
+      </span>
     </span>
   </a>
   
@@ -3549,9 +3459,9 @@
           <li class="md-nav__item">
   <a href="#tail_cw.query.engine.query_parquet_file" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         query_parquet_file
-      
+      </span>
     </span>
   </a>
   
@@ -3560,9 +3470,9 @@
           <li class="md-nav__item">
   <a href="#tail_cw.query.engine.query_parquet_file_to_log_events" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         query_parquet_file_to_log_events
-      
+      </span>
     </span>
   </a>
   
@@ -3571,9 +3481,9 @@
           <li class="md-nav__item">
   <a href="#tail_cw.query.engine.query_parquet_files_to_log_events" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         query_parquet_files_to_log_events
-      
+      </span>
     </span>
   </a>
   
@@ -3582,9 +3492,9 @@
           <li class="md-nav__item">
   <a href="#tail_cw.query.engine.query_parquet_files_to_records" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         query_parquet_files_to_records
-      
+      </span>
     </span>
   </a>
   
@@ -3607,9 +3517,9 @@
             <div class="md-content" data-md-component="content">
               
               <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
                 
                   
-
 
   
   
@@ -3968,50 +3878,50 @@ is optimal for specific query patterns.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>tail_cw/query/engine.py</code></summary>
-              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="840 "></span><span class="k">def</span><span class="w"> </span><span class="nf">benchmark_backends</span><span class="p">(</span>
-<span class="linenos" data-linenos="841 "></span>    <span class="n">parquet_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
-<span class="linenos" data-linenos="842 "></span>    <span class="n">filter_node</span><span class="p">:</span> <span class="n">FilterNode</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-<span class="linenos" data-linenos="843 "></span>    <span class="n">iterations</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span>
-<span class="linenos" data-linenos="844 "></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
-<span class="linenos" data-linenos="845 "></span><span class="w">    </span><span class="sd">"""Benchmark query performance across backends.</span>
-<span class="linenos" data-linenos="846 "></span>
-<span class="linenos" data-linenos="847 "></span><span class="sd">    Useful for performance tuning and understanding which backend</span>
-<span class="linenos" data-linenos="848 "></span><span class="sd">    is optimal for specific query patterns.</span>
-<span class="linenos" data-linenos="849 "></span>
-<span class="linenos" data-linenos="850 "></span><span class="sd">    Args:</span>
-<span class="linenos" data-linenos="851 "></span><span class="sd">        parquet_path: Parquet file to benchmark</span>
-<span class="linenos" data-linenos="852 "></span><span class="sd">        filter_node: Filter to test (None = full scan)</span>
-<span class="linenos" data-linenos="853 "></span><span class="sd">        iterations: Number of iterations for averaging</span>
-<span class="linenos" data-linenos="854 "></span>
-<span class="linenos" data-linenos="855 "></span><span class="sd">    Returns:</span>
-<span class="linenos" data-linenos="856 "></span><span class="sd">        Dict mapping backend name to average query time in seconds</span>
-<span class="linenos" data-linenos="857 "></span><span class="sd">        Example: {'duckdb': 0.123, 'polars': 0.098}</span>
-<span class="linenos" data-linenos="858 "></span>
-<span class="linenos" data-linenos="859 "></span><span class="sd">    Examples:</span>
-<span class="linenos" data-linenos="860 "></span><span class="sd">        &gt;&gt;&gt; from tail_cw.query.parser import parse_filter_pattern</span>
-<span class="linenos" data-linenos="861 "></span><span class="sd">        &gt;&gt;&gt; filter_node = parse_filter_pattern('ERROR')</span>
-<span class="linenos" data-linenos="862 "></span><span class="sd">        &gt;&gt;&gt; times = benchmark_backends(Path('logs.parquet'), filter_node, iterations=5)</span>
-<span class="linenos" data-linenos="863 "></span><span class="sd">        &gt;&gt;&gt; print(f"DuckDB: {times['duckdb']:.3f}s, Polars: {times['polars']:.3f}s")</span>
-<span class="linenos" data-linenos="864 "></span><span class="sd">    """</span>
-<span class="linenos" data-linenos="865 "></span>    <span class="n">results</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
-<span class="linenos" data-linenos="866 "></span>
-<span class="linenos" data-linenos="867 "></span>    <span class="k">for</span> <span class="n">backend</span> <span class="ow">in</span> <span class="p">[</span><span class="n">QueryBackend</span><span class="o">.</span><span class="n">DUCKDB</span><span class="p">,</span> <span class="n">QueryBackend</span><span class="o">.</span><span class="n">POLARS</span><span class="p">]:</span>
-<span class="linenos" data-linenos="868 "></span>        <span class="n">total_time</span> <span class="o">=</span> <span class="mf">0.0</span>
-<span class="linenos" data-linenos="869 "></span>
-<span class="linenos" data-linenos="870 "></span>        <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">iterations</span><span class="p">):</span>
-<span class="linenos" data-linenos="871 "></span>            <span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
-<span class="linenos" data-linenos="872 "></span>
-<span class="linenos" data-linenos="873 "></span>            <span class="c1"># Execute query and consume iterator to ensure full execution</span>
-<span class="linenos" data-linenos="874 "></span>            <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">query_parquet_file</span><span class="p">(</span><span class="n">parquet_path</span><span class="p">,</span> <span class="n">filter_node</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="n">backend</span><span class="p">):</span>
-<span class="linenos" data-linenos="875 "></span>                <span class="k">pass</span>
-<span class="linenos" data-linenos="876 "></span>
-<span class="linenos" data-linenos="877 "></span>            <span class="n">end</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
-<span class="linenos" data-linenos="878 "></span>            <span class="n">total_time</span> <span class="o">+=</span> <span class="n">end</span> <span class="o">-</span> <span class="n">start</span>
-<span class="linenos" data-linenos="879 "></span>
-<span class="linenos" data-linenos="880 "></span>        <span class="n">avg_time</span> <span class="o">=</span> <span class="n">total_time</span> <span class="o">/</span> <span class="n">iterations</span>
-<span class="linenos" data-linenos="881 "></span>        <span class="n">results</span><span class="p">[</span><span class="n">backend</span><span class="o">.</span><span class="n">value</span><span class="p">]</span> <span class="o">=</span> <span class="n">avg_time</span>
-<span class="linenos" data-linenos="882 "></span>
-<span class="linenos" data-linenos="883 "></span>    <span class="k">return</span> <span class="n">results</span>
+              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos=" 961 "></span><span class="k">def</span><span class="w"> </span><span class="nf">benchmark_backends</span><span class="p">(</span>
+<span class="linenos" data-linenos=" 962 "></span>    <span class="n">parquet_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+<span class="linenos" data-linenos=" 963 "></span>    <span class="n">filter_node</span><span class="p">:</span> <span class="n">FilterNode</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="linenos" data-linenos=" 964 "></span>    <span class="n">iterations</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span>
+<span class="linenos" data-linenos=" 965 "></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="linenos" data-linenos=" 966 "></span><span class="w">    </span><span class="sd">"""Benchmark query performance across backends.</span>
+<span class="linenos" data-linenos=" 967 "></span>
+<span class="linenos" data-linenos=" 968 "></span><span class="sd">    Useful for performance tuning and understanding which backend</span>
+<span class="linenos" data-linenos=" 969 "></span><span class="sd">    is optimal for specific query patterns.</span>
+<span class="linenos" data-linenos=" 970 "></span>
+<span class="linenos" data-linenos=" 971 "></span><span class="sd">    Args:</span>
+<span class="linenos" data-linenos=" 972 "></span><span class="sd">        parquet_path: Parquet file to benchmark</span>
+<span class="linenos" data-linenos=" 973 "></span><span class="sd">        filter_node: Filter to test (None = full scan)</span>
+<span class="linenos" data-linenos=" 974 "></span><span class="sd">        iterations: Number of iterations for averaging</span>
+<span class="linenos" data-linenos=" 975 "></span>
+<span class="linenos" data-linenos=" 976 "></span><span class="sd">    Returns:</span>
+<span class="linenos" data-linenos=" 977 "></span><span class="sd">        Dict mapping backend name to average query time in seconds</span>
+<span class="linenos" data-linenos=" 978 "></span><span class="sd">        Example: {'duckdb': 0.123, 'polars': 0.098}</span>
+<span class="linenos" data-linenos=" 979 "></span>
+<span class="linenos" data-linenos=" 980 "></span><span class="sd">    Examples:</span>
+<span class="linenos" data-linenos=" 981 "></span><span class="sd">        &gt;&gt;&gt; from tail_cw.query.parser import parse_filter_pattern</span>
+<span class="linenos" data-linenos=" 982 "></span><span class="sd">        &gt;&gt;&gt; filter_node = parse_filter_pattern('ERROR')</span>
+<span class="linenos" data-linenos=" 983 "></span><span class="sd">        &gt;&gt;&gt; times = benchmark_backends(Path('logs.parquet'), filter_node, iterations=5)</span>
+<span class="linenos" data-linenos=" 984 "></span><span class="sd">        &gt;&gt;&gt; print(f"DuckDB: {times['duckdb']:.3f}s, Polars: {times['polars']:.3f}s")</span>
+<span class="linenos" data-linenos=" 985 "></span><span class="sd">    """</span>
+<span class="linenos" data-linenos=" 986 "></span>    <span class="n">results</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="linenos" data-linenos=" 987 "></span>
+<span class="linenos" data-linenos=" 988 "></span>    <span class="k">for</span> <span class="n">backend</span> <span class="ow">in</span> <span class="p">[</span><span class="n">QueryBackend</span><span class="o">.</span><span class="n">DUCKDB</span><span class="p">,</span> <span class="n">QueryBackend</span><span class="o">.</span><span class="n">POLARS</span><span class="p">]:</span>
+<span class="linenos" data-linenos=" 989 "></span>        <span class="n">total_time</span> <span class="o">=</span> <span class="mf">0.0</span>
+<span class="linenos" data-linenos=" 990 "></span>
+<span class="linenos" data-linenos=" 991 "></span>        <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">iterations</span><span class="p">):</span>
+<span class="linenos" data-linenos=" 992 "></span>            <span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+<span class="linenos" data-linenos=" 993 "></span>
+<span class="linenos" data-linenos=" 994 "></span>            <span class="c1"># Execute query and consume iterator to ensure full execution</span>
+<span class="linenos" data-linenos=" 995 "></span>            <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">query_parquet_file</span><span class="p">(</span><span class="n">parquet_path</span><span class="p">,</span> <span class="n">filter_node</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="n">backend</span><span class="p">):</span>
+<span class="linenos" data-linenos=" 996 "></span>                <span class="k">pass</span>
+<span class="linenos" data-linenos=" 997 "></span>
+<span class="linenos" data-linenos=" 998 "></span>            <span class="n">end</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+<span class="linenos" data-linenos=" 999 "></span>            <span class="n">total_time</span> <span class="o">+=</span> <span class="n">end</span> <span class="o">-</span> <span class="n">start</span>
+<span class="linenos" data-linenos="1000 "></span>
+<span class="linenos" data-linenos="1001 "></span>        <span class="n">avg_time</span> <span class="o">=</span> <span class="n">total_time</span> <span class="o">/</span> <span class="n">iterations</span>
+<span class="linenos" data-linenos="1002 "></span>        <span class="n">results</span><span class="p">[</span><span class="n">backend</span><span class="o">.</span><span class="n">value</span><span class="p">]</span> <span class="o">=</span> <span class="n">avg_time</span>
+<span class="linenos" data-linenos="1003 "></span>
+<span class="linenos" data-linenos="1004 "></span>    <span class="k">return</span> <span class="n">results</span>
 </code></pre></div>
             </details>
     </div>
@@ -4084,22 +3994,22 @@ is optimal for specific query patterns.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>tail_cw/query/engine.py</code></summary>
-              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="360 "></span><span class="k">def</span><span class="w"> </span><span class="nf">build_duckdb_where_clause</span><span class="p">(</span><span class="n">node</span><span class="p">:</span> <span class="n">FilterNode</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="linenos" data-linenos="361 "></span><span class="w">    </span><span class="sd">"""Translate FilterNode to a DuckDB SQL WHERE clause snippet.</span>
-<span class="linenos" data-linenos="362 "></span>
-<span class="linenos" data-linenos="363 "></span><span class="sd">    Returns:</span>
-<span class="linenos" data-linenos="364 "></span><span class="sd">        SQL WHERE clause without the leading `WHERE`.</span>
-<span class="linenos" data-linenos="365 "></span>
-<span class="linenos" data-linenos="366 "></span><span class="sd">    Raises:</span>
-<span class="linenos" data-linenos="367 "></span><span class="sd">        ValueError: If the node type is unsupported or malformed.</span>
-<span class="linenos" data-linenos="368 "></span><span class="sd">    """</span>
-<span class="linenos" data-linenos="369 "></span>    <span class="k">try</span><span class="p">:</span>
-<span class="linenos" data-linenos="370 "></span>        <span class="n">builder</span> <span class="o">=</span> <span class="n">_DUCKDB_BUILDERS</span><span class="p">[</span><span class="n">node</span><span class="o">.</span><span class="n">node_type</span><span class="p">]</span>
-<span class="linenos" data-linenos="371 "></span>    <span class="k">except</span> <span class="ne">KeyError</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
-<span class="linenos" data-linenos="372 "></span>        <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'Unsupported filter node type: </span><span class="si">{</span><span class="n">node</span><span class="o">.</span><span class="n">node_type</span><span class="si">}</span><span class="s1">'</span>
-<span class="linenos" data-linenos="373 "></span>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">err</span>
-<span class="linenos" data-linenos="374 "></span>
-<span class="linenos" data-linenos="375 "></span>    <span class="k">return</span> <span class="n">builder</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="393 "></span><span class="k">def</span><span class="w"> </span><span class="nf">build_duckdb_where_clause</span><span class="p">(</span><span class="n">node</span><span class="p">:</span> <span class="n">FilterNode</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="linenos" data-linenos="394 "></span><span class="w">    </span><span class="sd">"""Translate FilterNode to a DuckDB SQL WHERE clause snippet.</span>
+<span class="linenos" data-linenos="395 "></span>
+<span class="linenos" data-linenos="396 "></span><span class="sd">    Returns:</span>
+<span class="linenos" data-linenos="397 "></span><span class="sd">        SQL WHERE clause without the leading `WHERE`.</span>
+<span class="linenos" data-linenos="398 "></span>
+<span class="linenos" data-linenos="399 "></span><span class="sd">    Raises:</span>
+<span class="linenos" data-linenos="400 "></span><span class="sd">        ValueError: If the node type is unsupported or malformed.</span>
+<span class="linenos" data-linenos="401 "></span><span class="sd">    """</span>
+<span class="linenos" data-linenos="402 "></span>    <span class="k">try</span><span class="p">:</span>
+<span class="linenos" data-linenos="403 "></span>        <span class="n">builder</span> <span class="o">=</span> <span class="n">_DUCKDB_BUILDERS</span><span class="p">[</span><span class="n">node</span><span class="o">.</span><span class="n">node_type</span><span class="p">]</span>
+<span class="linenos" data-linenos="404 "></span>    <span class="k">except</span> <span class="ne">KeyError</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+<span class="linenos" data-linenos="405 "></span>        <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'Unsupported filter node type: </span><span class="si">{</span><span class="n">node</span><span class="o">.</span><span class="n">node_type</span><span class="si">}</span><span class="s1">'</span>
+<span class="linenos" data-linenos="406 "></span>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">err</span>
+<span class="linenos" data-linenos="407 "></span>
+<span class="linenos" data-linenos="408 "></span>    <span class="k">return</span> <span class="n">builder</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
 </code></pre></div>
             </details>
     </div>
@@ -4188,44 +4098,44 @@ is optimal for specific query patterns.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>tail_cw/query/engine.py</code></summary>
-              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="466 "></span><span class="k">def</span><span class="w"> </span><span class="nf">build_field_reference</span><span class="p">(</span><span class="n">field_path</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="linenos" data-linenos="467 "></span><span class="w">    </span><span class="sd">"""Build DuckDB struct field reference from field path.</span>
-<span class="linenos" data-linenos="468 "></span>
-<span class="linenos" data-linenos="469 "></span><span class="sd">    Args:</span>
-<span class="linenos" data-linenos="470 "></span><span class="sd">        field_path: List of field components (e.g., ['level'] or ['context', 'user', 'id'])</span>
-<span class="linenos" data-linenos="471 "></span>
-<span class="linenos" data-linenos="472 "></span><span class="sd">    Returns:</span>
-<span class="linenos" data-linenos="473 "></span><span class="sd">        DuckDB field reference (e.g., "parsed.level" or "parsed['key-with-hyphen']")</span>
-<span class="linenos" data-linenos="474 "></span>
-<span class="linenos" data-linenos="475 "></span><span class="sd">    Examples:</span>
-<span class="linenos" data-linenos="476 "></span><span class="sd">        &gt;&gt;&gt; build_field_reference(['level'])</span>
-<span class="linenos" data-linenos="477 "></span><span class="sd">        'parsed.level'</span>
-<span class="linenos" data-linenos="478 "></span>
-<span class="linenos" data-linenos="479 "></span><span class="sd">        &gt;&gt;&gt; build_field_reference(['context', 'user', 'id'])</span>
-<span class="linenos" data-linenos="480 "></span><span class="sd">        'parsed.context.user.id'</span>
-<span class="linenos" data-linenos="481 "></span>
-<span class="linenos" data-linenos="482 "></span><span class="sd">        &gt;&gt;&gt; build_field_reference(['key-with-hyphen'])</span>
-<span class="linenos" data-linenos="483 "></span><span class="sd">        "parsed['key-with-hyphen']"</span>
-<span class="linenos" data-linenos="484 "></span><span class="sd">    """</span>
-<span class="linenos" data-linenos="485 "></span>    <span class="k">if</span> <span class="ow">not</span> <span class="n">field_path</span><span class="p">:</span>
-<span class="linenos" data-linenos="486 "></span>        <span class="k">return</span> <span class="s1">'parsed'</span>
-<span class="linenos" data-linenos="487 "></span>
-<span class="linenos" data-linenos="488 "></span>    <span class="c1"># Regex for valid SQL identifiers (alphanumeric and underscore, starting with letter or underscore)</span>
-<span class="linenos" data-linenos="489 "></span>    <span class="n">identifier_pattern</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s1">'^[a-zA-Z_][a-zA-Z0-9_]*$'</span><span class="p">)</span>
-<span class="linenos" data-linenos="490 "></span>
-<span class="linenos" data-linenos="491 "></span>    <span class="c1"># Build field reference, using brackets for non-identifiers</span>
-<span class="linenos" data-linenos="492 "></span>    <span class="n">result</span> <span class="o">=</span> <span class="s1">'parsed'</span>
-<span class="linenos" data-linenos="493 "></span>    <span class="k">for</span> <span class="n">component</span> <span class="ow">in</span> <span class="n">field_path</span><span class="p">:</span>
-<span class="linenos" data-linenos="494 "></span>        <span class="k">if</span> <span class="n">identifier_pattern</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">component</span><span class="p">):</span>
-<span class="linenos" data-linenos="495 "></span>            <span class="c1"># Valid identifier - use dot notation</span>
-<span class="linenos" data-linenos="496 "></span>            <span class="n">result</span> <span class="o">+=</span> <span class="sa">f</span><span class="s1">'.</span><span class="si">{</span><span class="n">component</span><span class="si">}</span><span class="s1">'</span>
-<span class="linenos" data-linenos="497 "></span>        <span class="k">else</span><span class="p">:</span>
-<span class="linenos" data-linenos="498 "></span>            <span class="c1"># Invalid identifier (e.g., contains hyphen) - use bracket notation</span>
-<span class="linenos" data-linenos="499 "></span>            <span class="c1"># Escape single quotes in component</span>
-<span class="linenos" data-linenos="500 "></span>            <span class="n">component_escaped</span> <span class="o">=</span> <span class="n">component</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"'"</span><span class="p">,</span> <span class="s2">"''"</span><span class="p">)</span>
-<span class="linenos" data-linenos="501 "></span>            <span class="n">result</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">"['</span><span class="si">{</span><span class="n">component_escaped</span><span class="si">}</span><span class="s2">']"</span>
-<span class="linenos" data-linenos="502 "></span>
-<span class="linenos" data-linenos="503 "></span>    <span class="k">return</span> <span class="n">result</span>
+              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="499 "></span><span class="k">def</span><span class="w"> </span><span class="nf">build_field_reference</span><span class="p">(</span><span class="n">field_path</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="linenos" data-linenos="500 "></span><span class="w">    </span><span class="sd">"""Build DuckDB struct field reference from field path.</span>
+<span class="linenos" data-linenos="501 "></span>
+<span class="linenos" data-linenos="502 "></span><span class="sd">    Args:</span>
+<span class="linenos" data-linenos="503 "></span><span class="sd">        field_path: List of field components (e.g., ['level'] or ['context', 'user', 'id'])</span>
+<span class="linenos" data-linenos="504 "></span>
+<span class="linenos" data-linenos="505 "></span><span class="sd">    Returns:</span>
+<span class="linenos" data-linenos="506 "></span><span class="sd">        DuckDB field reference (e.g., "parsed.level" or "parsed['key-with-hyphen']")</span>
+<span class="linenos" data-linenos="507 "></span>
+<span class="linenos" data-linenos="508 "></span><span class="sd">    Examples:</span>
+<span class="linenos" data-linenos="509 "></span><span class="sd">        &gt;&gt;&gt; build_field_reference(['level'])</span>
+<span class="linenos" data-linenos="510 "></span><span class="sd">        'parsed.level'</span>
+<span class="linenos" data-linenos="511 "></span>
+<span class="linenos" data-linenos="512 "></span><span class="sd">        &gt;&gt;&gt; build_field_reference(['context', 'user', 'id'])</span>
+<span class="linenos" data-linenos="513 "></span><span class="sd">        'parsed.context.user.id'</span>
+<span class="linenos" data-linenos="514 "></span>
+<span class="linenos" data-linenos="515 "></span><span class="sd">        &gt;&gt;&gt; build_field_reference(['key-with-hyphen'])</span>
+<span class="linenos" data-linenos="516 "></span><span class="sd">        "parsed['key-with-hyphen']"</span>
+<span class="linenos" data-linenos="517 "></span><span class="sd">    """</span>
+<span class="linenos" data-linenos="518 "></span>    <span class="k">if</span> <span class="ow">not</span> <span class="n">field_path</span><span class="p">:</span>
+<span class="linenos" data-linenos="519 "></span>        <span class="k">return</span> <span class="s1">'parsed'</span>
+<span class="linenos" data-linenos="520 "></span>
+<span class="linenos" data-linenos="521 "></span>    <span class="c1"># Regex for valid SQL identifiers (alphanumeric and underscore, starting with letter or underscore)</span>
+<span class="linenos" data-linenos="522 "></span>    <span class="n">identifier_pattern</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s1">'^[a-zA-Z_][a-zA-Z0-9_]*$'</span><span class="p">)</span>
+<span class="linenos" data-linenos="523 "></span>
+<span class="linenos" data-linenos="524 "></span>    <span class="c1"># Build field reference, using brackets for non-identifiers</span>
+<span class="linenos" data-linenos="525 "></span>    <span class="n">result</span> <span class="o">=</span> <span class="s1">'parsed'</span>
+<span class="linenos" data-linenos="526 "></span>    <span class="k">for</span> <span class="n">component</span> <span class="ow">in</span> <span class="n">field_path</span><span class="p">:</span>
+<span class="linenos" data-linenos="527 "></span>        <span class="k">if</span> <span class="n">identifier_pattern</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">component</span><span class="p">):</span>
+<span class="linenos" data-linenos="528 "></span>            <span class="c1"># Valid identifier - use dot notation</span>
+<span class="linenos" data-linenos="529 "></span>            <span class="n">result</span> <span class="o">+=</span> <span class="sa">f</span><span class="s1">'.</span><span class="si">{</span><span class="n">component</span><span class="si">}</span><span class="s1">'</span>
+<span class="linenos" data-linenos="530 "></span>        <span class="k">else</span><span class="p">:</span>
+<span class="linenos" data-linenos="531 "></span>            <span class="c1"># Invalid identifier (e.g., contains hyphen) - use bracket notation</span>
+<span class="linenos" data-linenos="532 "></span>            <span class="c1"># Escape single quotes in component</span>
+<span class="linenos" data-linenos="533 "></span>            <span class="n">component_escaped</span> <span class="o">=</span> <span class="n">component</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"'"</span><span class="p">,</span> <span class="s2">"''"</span><span class="p">)</span>
+<span class="linenos" data-linenos="534 "></span>            <span class="n">result</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">"['</span><span class="si">{</span><span class="n">component_escaped</span><span class="si">}</span><span class="s2">']"</span>
+<span class="linenos" data-linenos="535 "></span>
+<span class="linenos" data-linenos="536 "></span>    <span class="k">return</span> <span class="n">result</span>
 </code></pre></div>
             </details>
     </div>
@@ -4240,7 +4150,7 @@ is optimal for specific query patterns.</p>
 
 
 <a href="#tail_cw.query.engine.duckdb_source_and_where" class="headerlink" title="Permanent link">⚓︎</a></h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">duckdb_source_and_where</span><span class="p">(</span><span class="n">columns</span><span class="p">,</span> <span class="n">filter_node</span><span class="p">)</span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">duckdb_source_and_where</span><span class="p">(</span><span class="n">columns</span><span class="p">,</span> <span class="n">filter_node</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">union_by_name</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -4296,6 +4206,26 @@ their own SQL over the cache go through here rather than rebuilding that.</p>
               </p>
             </td>
           </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>union_by_name</code>
+            </td>
+            <td class="doc-param-details">
+              <div class="doc-md-description">
+                <p>The parameter is a list of paths rather than one path.</p>
+              </div>
+              <p>
+                  <span class="doc-param-annotation">
+                    <b>TYPE:</b>
+                      <code><span title="bool">bool</span></code>
+                  </span>
+                  <span class="doc-param-default">
+                    <b>DEFAULT:</b>
+                      <code>False</code>
+                  </span>
+              </p>
+            </td>
+          </tr>
       </tbody>
     </table>
 
@@ -4316,7 +4246,7 @@ their own SQL over the cache go through here rather than rebuilding that.</p>
             </td>
             <td class="doc-returns-details">
               <div class="doc-md-description">
-                <p>The source expression, which takes the file path as its one parameter,</p>
+                <p>The source expression, which takes the file path(s) as its one parameter,</p>
               </div>
             </td>
           </tr>
@@ -4350,29 +4280,33 @@ their own SQL over the cache go through here rather than rebuilding that.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>tail_cw/query/engine.py</code></summary>
-              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="331 "></span><span class="k">def</span><span class="w"> </span><span class="nf">duckdb_source_and_where</span><span class="p">(</span><span class="n">columns</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">filter_node</span><span class="p">:</span> <span class="n">FilterNode</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
-<span class="linenos" data-linenos="332 "></span><span class="w">    </span><span class="sd">"""Build the ``FROM`` source and ``WHERE`` clause one filtered Parquet read needs.</span>
-<span class="linenos" data-linenos="333 "></span>
-<span class="linenos" data-linenos="334 "></span><span class="sd">    A text search reads a column that does not exist in the file, so the filter</span>
-<span class="linenos" data-linenos="335 "></span><span class="sd">    only means what it says against a source that derives it. Callers that build</span>
-<span class="linenos" data-linenos="336 "></span><span class="sd">    their own SQL over the cache go through here rather than rebuilding that.</span>
-<span class="linenos" data-linenos="337 "></span>
-<span class="linenos" data-linenos="338 "></span><span class="sd">    Args:</span>
-<span class="linenos" data-linenos="339 "></span><span class="sd">        columns: Column names the file actually has.</span>
-<span class="linenos" data-linenos="340 "></span><span class="sd">        filter_node: Parsed filter, or None for an unfiltered read.</span>
-<span class="linenos" data-linenos="341 "></span>
-<span class="linenos" data-linenos="342 "></span><span class="sd">    Returns:</span>
-<span class="linenos" data-linenos="343 "></span><span class="sd">        The source expression, which takes the file path as its one parameter,</span>
-<span class="linenos" data-linenos="344 "></span><span class="sd">        and the ``WHERE`` clause including its leading space (empty when</span>
-<span class="linenos" data-linenos="345 "></span><span class="sd">        unfiltered).</span>
-<span class="linenos" data-linenos="346 "></span><span class="sd">    """</span>
-<span class="linenos" data-linenos="347 "></span>    <span class="k">if</span> <span class="n">filter_node</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">filter_node</span><span class="o">.</span><span class="n">node_type</span> <span class="o">==</span> <span class="n">FilterNodeType</span><span class="o">.</span><span class="n">MATCH_ALL</span><span class="p">:</span>
-<span class="linenos" data-linenos="348 "></span>        <span class="k">return</span> <span class="s1">'read_parquet(?)'</span><span class="p">,</span> <span class="s1">''</span>
-<span class="linenos" data-linenos="349 "></span>    <span class="n">text_sql</span> <span class="o">=</span> <span class="n">_search_text_sql</span><span class="p">(</span><span class="n">has_parsed</span><span class="o">=</span><span class="s1">'parsed'</span> <span class="ow">in</span> <span class="n">columns</span><span class="p">)</span>
-<span class="linenos" data-linenos="350 "></span>    <span class="n">source</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'(SELECT *, </span><span class="si">{</span><span class="n">text_sql</span><span class="si">}</span><span class="s1"> AS </span><span class="si">{</span><span class="n">SEARCH_TEXT</span><span class="si">}</span><span class="s1"> FROM read_parquet(?))'</span>  <span class="c1"># noqa: S608</span>
-<span class="linenos" data-linenos="351 "></span>    <span class="c1"># Values reaching the clause are escaped by _escape_sql_string; the identifiers are</span>
-<span class="linenos" data-linenos="352 "></span>    <span class="c1"># module constants.</span>
-<span class="linenos" data-linenos="353 "></span>    <span class="k">return</span> <span class="n">source</span><span class="p">,</span> <span class="sa">f</span><span class="s1">' WHERE </span><span class="si">{</span><span class="n">build_duckdb_where_clause</span><span class="p">(</span><span class="n">filter_node</span><span class="p">)</span><span class="si">}</span><span class="s1">'</span>
+              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="360 "></span><span class="k">def</span><span class="w"> </span><span class="nf">duckdb_source_and_where</span><span class="p">(</span>
+<span class="linenos" data-linenos="361 "></span>    <span class="n">columns</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">filter_node</span><span class="p">:</span> <span class="n">FilterNode</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">union_by_name</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="linenos" data-linenos="362 "></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="linenos" data-linenos="363 "></span><span class="w">    </span><span class="sd">"""Build the ``FROM`` source and ``WHERE`` clause one filtered Parquet read needs.</span>
+<span class="linenos" data-linenos="364 "></span>
+<span class="linenos" data-linenos="365 "></span><span class="sd">    A text search reads a column that does not exist in the file, so the filter</span>
+<span class="linenos" data-linenos="366 "></span><span class="sd">    only means what it says against a source that derives it. Callers that build</span>
+<span class="linenos" data-linenos="367 "></span><span class="sd">    their own SQL over the cache go through here rather than rebuilding that.</span>
+<span class="linenos" data-linenos="368 "></span>
+<span class="linenos" data-linenos="369 "></span><span class="sd">    Args:</span>
+<span class="linenos" data-linenos="370 "></span><span class="sd">        columns: Column names the file actually has.</span>
+<span class="linenos" data-linenos="371 "></span><span class="sd">        filter_node: Parsed filter, or None for an unfiltered read.</span>
+<span class="linenos" data-linenos="372 "></span><span class="sd">        union_by_name: The parameter is a list of paths rather than one path.</span>
+<span class="linenos" data-linenos="373 "></span>
+<span class="linenos" data-linenos="374 "></span><span class="sd">    Returns:</span>
+<span class="linenos" data-linenos="375 "></span><span class="sd">        The source expression, which takes the file path(s) as its one parameter,</span>
+<span class="linenos" data-linenos="376 "></span><span class="sd">        and the ``WHERE`` clause including its leading space (empty when</span>
+<span class="linenos" data-linenos="377 "></span><span class="sd">        unfiltered).</span>
+<span class="linenos" data-linenos="378 "></span><span class="sd">    """</span>
+<span class="linenos" data-linenos="379 "></span>    <span class="n">read</span> <span class="o">=</span> <span class="s1">'read_parquet(?, union_by_name=true)'</span> <span class="k">if</span> <span class="n">union_by_name</span> <span class="k">else</span> <span class="s1">'read_parquet(?)'</span>
+<span class="linenos" data-linenos="380 "></span>    <span class="k">if</span> <span class="n">filter_node</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">filter_node</span><span class="o">.</span><span class="n">node_type</span> <span class="o">==</span> <span class="n">FilterNodeType</span><span class="o">.</span><span class="n">MATCH_ALL</span><span class="p">:</span>
+<span class="linenos" data-linenos="381 "></span>        <span class="k">return</span> <span class="n">read</span><span class="p">,</span> <span class="s1">''</span>
+<span class="linenos" data-linenos="382 "></span>    <span class="n">text_sql</span> <span class="o">=</span> <span class="n">_search_text_sql</span><span class="p">(</span><span class="n">has_parsed</span><span class="o">=</span><span class="s1">'parsed'</span> <span class="ow">in</span> <span class="n">columns</span><span class="p">)</span>
+<span class="linenos" data-linenos="383 "></span>    <span class="n">source</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'(SELECT *, </span><span class="si">{</span><span class="n">text_sql</span><span class="si">}</span><span class="s1"> AS </span><span class="si">{</span><span class="n">SEARCH_TEXT</span><span class="si">}</span><span class="s1"> FROM </span><span class="si">{</span><span class="n">read</span><span class="si">}</span><span class="s1">)'</span>  <span class="c1"># noqa: S608</span>
+<span class="linenos" data-linenos="384 "></span>    <span class="c1"># Values reaching the clause are escaped by _escape_sql_string; the identifiers are</span>
+<span class="linenos" data-linenos="385 "></span>    <span class="c1"># module constants.</span>
+<span class="linenos" data-linenos="386 "></span>    <span class="k">return</span> <span class="n">source</span><span class="p">,</span> <span class="sa">f</span><span class="s1">' WHERE </span><span class="si">{</span><span class="n">build_duckdb_where_clause</span><span class="p">(</span><span class="n">filter_node</span><span class="p">)</span><span class="si">}</span><span class="s1">'</span>
 </code></pre></div>
             </details>
     </div>
@@ -4455,7 +4389,7 @@ their own SQL over the cache go through here rather than rebuilding that.</p>
               <p>
                   <span class="doc-param-annotation">
                     <b>TYPE:</b>
-                      <code><a class="autorefs autorefs-internal" title="QueryBackend (tail_cw.query.engine.QueryBackend)" href="#tail_cw.query.engine.QueryBackend">QueryBackend</a></code>
+                      <code><a class="autorefs autorefs-internal" title="QueryBackend (tail_cw.query.engine.QueryBackend)" href="./#tail_cw.query.engine.QueryBackend">QueryBackend</a></code>
                   </span>
                   <span class="doc-param-default">
                     <b>DEFAULT:</b>
@@ -4535,7 +4469,7 @@ their own SQL over the cache go through here rather than rebuilding that.</p>
           <tr class="doc-section-item">
             <td>
               <span class="doc-raises-annotation">
-                  <code><a class="autorefs autorefs-internal" title="EnginePanicError (tail_cw.query.engine.EnginePanicError)" href="#tail_cw.query.engine.EnginePanicError">EnginePanicError</a></code>
+                  <code><a class="autorefs autorefs-internal" title="EnginePanicError (tail_cw.query.engine.EnginePanicError)" href="./#tail_cw.query.engine.EnginePanicError">EnginePanicError</a></code>
               </span>
             </td>
             <td class="doc-raises-details">
@@ -4697,7 +4631,7 @@ result dicts to LogEvent instances.</p>
               <p>
                   <span class="doc-param-annotation">
                     <b>TYPE:</b>
-                      <code><a class="autorefs autorefs-internal" title="QueryBackend (tail_cw.query.engine.QueryBackend)" href="#tail_cw.query.engine.QueryBackend">QueryBackend</a></code>
+                      <code><a class="autorefs autorefs-internal" title="QueryBackend (tail_cw.query.engine.QueryBackend)" href="./#tail_cw.query.engine.QueryBackend">QueryBackend</a></code>
                   </span>
                   <span class="doc-param-default">
                     <b>DEFAULT:</b>
@@ -4769,40 +4703,40 @@ result dicts to LogEvent instances.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>tail_cw/query/engine.py</code></summary>
-              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="760 "></span><span class="k">def</span><span class="w"> </span><span class="nf">query_parquet_file_to_log_events</span><span class="p">(</span>
-<span class="linenos" data-linenos="761 "></span>    <span class="n">parquet_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
-<span class="linenos" data-linenos="762 "></span>    <span class="n">filter_node</span><span class="p">:</span> <span class="n">FilterNode</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-<span class="linenos" data-linenos="763 "></span>    <span class="o">*</span><span class="p">,</span>
-<span class="linenos" data-linenos="764 "></span>    <span class="n">backend</span><span class="p">:</span> <span class="n">QueryBackend</span> <span class="o">=</span> <span class="n">QueryBackend</span><span class="o">.</span><span class="n">AUTO</span><span class="p">,</span>
-<span class="linenos" data-linenos="765 "></span>    <span class="n">limit</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-<span class="linenos" data-linenos="766 "></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">LogEvent</span><span class="p">]:</span>
-<span class="linenos" data-linenos="767 "></span><span class="w">    </span><span class="sd">"""Query Parquet file and return LogEvent instances.</span>
-<span class="linenos" data-linenos="768 "></span>
-<span class="linenos" data-linenos="769 "></span><span class="sd">    Convenience wrapper around query_parquet_file that converts</span>
-<span class="linenos" data-linenos="770 "></span><span class="sd">    result dicts to LogEvent instances.</span>
-<span class="linenos" data-linenos="771 "></span>
-<span class="linenos" data-linenos="772 "></span><span class="sd">    Args:</span>
-<span class="linenos" data-linenos="773 "></span><span class="sd">        parquet_path: Path to Parquet file to query</span>
-<span class="linenos" data-linenos="774 "></span><span class="sd">        filter_node: Parsed filter AST (None = return all records)</span>
-<span class="linenos" data-linenos="775 "></span><span class="sd">        backend: Backend to use (DUCKDB, POLARS, or AUTO)</span>
-<span class="linenos" data-linenos="776 "></span><span class="sd">        limit: Maximum number of results to return (None = no limit)</span>
-<span class="linenos" data-linenos="777 "></span>
-<span class="linenos" data-linenos="778 "></span><span class="sd">    Yields:</span>
-<span class="linenos" data-linenos="779 "></span><span class="sd">        LogEvent instances for matching records</span>
-<span class="linenos" data-linenos="780 "></span>
-<span class="linenos" data-linenos="781 "></span><span class="sd">    Examples:</span>
-<span class="linenos" data-linenos="782 "></span><span class="sd">        &gt;&gt;&gt; from tail_cw.query.parser import parse_filter_pattern</span>
-<span class="linenos" data-linenos="783 "></span><span class="sd">        &gt;&gt;&gt; filter_node = parse_filter_pattern('{ $.level = "ERROR" }')</span>
-<span class="linenos" data-linenos="784 "></span><span class="sd">        &gt;&gt;&gt; for event in query_parquet_file_to_log_events(Path('logs.parquet'), filter_node):</span>
-<span class="linenos" data-linenos="785 "></span><span class="sd">        ...     print(f"{event.timestamp}: {event.message}")</span>
-<span class="linenos" data-linenos="786 "></span><span class="sd">    """</span>
-<span class="linenos" data-linenos="787 "></span>    <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">query_parquet_file</span><span class="p">(</span>
-<span class="linenos" data-linenos="788 "></span>        <span class="n">parquet_path</span><span class="p">,</span>
-<span class="linenos" data-linenos="789 "></span>        <span class="n">filter_node</span><span class="p">,</span>
-<span class="linenos" data-linenos="790 "></span>        <span class="n">backend</span><span class="o">=</span><span class="n">backend</span><span class="p">,</span>
-<span class="linenos" data-linenos="791 "></span>        <span class="n">limit</span><span class="o">=</span><span class="n">limit</span><span class="p">,</span>
-<span class="linenos" data-linenos="792 "></span>    <span class="p">):</span>
-<span class="linenos" data-linenos="793 "></span>        <span class="k">yield</span> <span class="n">_dict_to_log_event</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="850 "></span><span class="k">def</span><span class="w"> </span><span class="nf">query_parquet_file_to_log_events</span><span class="p">(</span>
+<span class="linenos" data-linenos="851 "></span>    <span class="n">parquet_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+<span class="linenos" data-linenos="852 "></span>    <span class="n">filter_node</span><span class="p">:</span> <span class="n">FilterNode</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="linenos" data-linenos="853 "></span>    <span class="o">*</span><span class="p">,</span>
+<span class="linenos" data-linenos="854 "></span>    <span class="n">backend</span><span class="p">:</span> <span class="n">QueryBackend</span> <span class="o">=</span> <span class="n">QueryBackend</span><span class="o">.</span><span class="n">AUTO</span><span class="p">,</span>
+<span class="linenos" data-linenos="855 "></span>    <span class="n">limit</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="linenos" data-linenos="856 "></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">LogEvent</span><span class="p">]:</span>
+<span class="linenos" data-linenos="857 "></span><span class="w">    </span><span class="sd">"""Query Parquet file and return LogEvent instances.</span>
+<span class="linenos" data-linenos="858 "></span>
+<span class="linenos" data-linenos="859 "></span><span class="sd">    Convenience wrapper around query_parquet_file that converts</span>
+<span class="linenos" data-linenos="860 "></span><span class="sd">    result dicts to LogEvent instances.</span>
+<span class="linenos" data-linenos="861 "></span>
+<span class="linenos" data-linenos="862 "></span><span class="sd">    Args:</span>
+<span class="linenos" data-linenos="863 "></span><span class="sd">        parquet_path: Path to Parquet file to query</span>
+<span class="linenos" data-linenos="864 "></span><span class="sd">        filter_node: Parsed filter AST (None = return all records)</span>
+<span class="linenos" data-linenos="865 "></span><span class="sd">        backend: Backend to use (DUCKDB, POLARS, or AUTO)</span>
+<span class="linenos" data-linenos="866 "></span><span class="sd">        limit: Maximum number of results to return (None = no limit)</span>
+<span class="linenos" data-linenos="867 "></span>
+<span class="linenos" data-linenos="868 "></span><span class="sd">    Yields:</span>
+<span class="linenos" data-linenos="869 "></span><span class="sd">        LogEvent instances for matching records</span>
+<span class="linenos" data-linenos="870 "></span>
+<span class="linenos" data-linenos="871 "></span><span class="sd">    Examples:</span>
+<span class="linenos" data-linenos="872 "></span><span class="sd">        &gt;&gt;&gt; from tail_cw.query.parser import parse_filter_pattern</span>
+<span class="linenos" data-linenos="873 "></span><span class="sd">        &gt;&gt;&gt; filter_node = parse_filter_pattern('{ $.level = "ERROR" }')</span>
+<span class="linenos" data-linenos="874 "></span><span class="sd">        &gt;&gt;&gt; for event in query_parquet_file_to_log_events(Path('logs.parquet'), filter_node):</span>
+<span class="linenos" data-linenos="875 "></span><span class="sd">        ...     print(f"{event.timestamp}: {event.message}")</span>
+<span class="linenos" data-linenos="876 "></span><span class="sd">    """</span>
+<span class="linenos" data-linenos="877 "></span>    <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">query_parquet_file</span><span class="p">(</span>
+<span class="linenos" data-linenos="878 "></span>        <span class="n">parquet_path</span><span class="p">,</span>
+<span class="linenos" data-linenos="879 "></span>        <span class="n">filter_node</span><span class="p">,</span>
+<span class="linenos" data-linenos="880 "></span>        <span class="n">backend</span><span class="o">=</span><span class="n">backend</span><span class="p">,</span>
+<span class="linenos" data-linenos="881 "></span>        <span class="n">limit</span><span class="o">=</span><span class="n">limit</span><span class="p">,</span>
+<span class="linenos" data-linenos="882 "></span>    <span class="p">):</span>
+<span class="linenos" data-linenos="883 "></span>        <span class="k">yield</span> <span class="n">_dict_to_log_event</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
 </code></pre></div>
             </details>
     </div>
@@ -4823,10 +4757,8 @@ result dicts to LogEvent instances.</p>
     <div class="doc doc-contents ">
 
         <p>Query several Parquet files and yield their events merged by timestamp.</p>
-<p>Each file holds one log group, so a multi-group search reads them
-independently and interleaves the results. <code>limit</code> caps the merged
-output rather than each file, and is also applied per file so a single
-busy group cannot exhaust memory before the merge.</p>
+<p>Each file holds one log group, so a multi-group search reads them together
+and interleaves the results; <code>limit</code> caps the merged output.</p>
 
 
 <table>
@@ -4860,28 +4792,23 @@ busy group cannot exhaust memory before the merge.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>tail_cw/query/engine.py</code></summary>
-              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="816 "></span><span class="k">def</span><span class="w"> </span><span class="nf">query_parquet_files_to_log_events</span><span class="p">(</span>
-<span class="linenos" data-linenos="817 "></span>    <span class="n">parquet_paths</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Path</span><span class="p">],</span>
-<span class="linenos" data-linenos="818 "></span>    <span class="n">filter_node</span><span class="p">:</span> <span class="n">FilterNode</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-<span class="linenos" data-linenos="819 "></span>    <span class="o">*</span><span class="p">,</span>
-<span class="linenos" data-linenos="820 "></span>    <span class="n">backend</span><span class="p">:</span> <span class="n">QueryBackend</span> <span class="o">=</span> <span class="n">QueryBackend</span><span class="o">.</span><span class="n">AUTO</span><span class="p">,</span>
-<span class="linenos" data-linenos="821 "></span>    <span class="n">limit</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-<span class="linenos" data-linenos="822 "></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">LogEvent</span><span class="p">]:</span>
-<span class="linenos" data-linenos="823 "></span><span class="w">    </span><span class="sd">"""Query several Parquet files and yield their events merged by timestamp.</span>
-<span class="linenos" data-linenos="824 "></span>
-<span class="linenos" data-linenos="825 "></span><span class="sd">    Each file holds one log group, so a multi-group search reads them</span>
-<span class="linenos" data-linenos="826 "></span><span class="sd">    independently and interleaves the results. ``limit`` caps the merged</span>
-<span class="linenos" data-linenos="827 "></span><span class="sd">    output rather than each file, and is also applied per file so a single</span>
-<span class="linenos" data-linenos="828 "></span><span class="sd">    busy group cannot exhaust memory before the merge.</span>
-<span class="linenos" data-linenos="829 "></span>
-<span class="linenos" data-linenos="830 "></span><span class="sd">    Yields:</span>
-<span class="linenos" data-linenos="831 "></span><span class="sd">        LogEvent instances in ascending timestamp order across all files</span>
-<span class="linenos" data-linenos="832 "></span><span class="sd">    """</span>
-<span class="linenos" data-linenos="833 "></span>    <span class="n">streams</span> <span class="o">=</span> <span class="p">[</span>
-<span class="linenos" data-linenos="834 "></span>        <span class="n">query_parquet_file_to_log_events</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">filter_node</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="n">backend</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="n">limit</span><span class="p">)</span> <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">parquet_paths</span>
-<span class="linenos" data-linenos="835 "></span>    <span class="p">]</span>
-<span class="linenos" data-linenos="836 "></span>    <span class="n">merged</span> <span class="o">=</span> <span class="n">heapq</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="o">*</span><span class="n">streams</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">event</span><span class="p">:</span> <span class="n">event</span><span class="o">.</span><span class="n">timestamp</span><span class="p">)</span>
-<span class="linenos" data-linenos="837 "></span>    <span class="k">yield from</span> <span class="n">islice</span><span class="p">(</span><span class="n">merged</span><span class="p">,</span> <span class="n">limit</span><span class="p">)</span> <span class="k">if</span> <span class="n">limit</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">merged</span>
+              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="942 "></span><span class="k">def</span><span class="w"> </span><span class="nf">query_parquet_files_to_log_events</span><span class="p">(</span>
+<span class="linenos" data-linenos="943 "></span>    <span class="n">parquet_paths</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Path</span><span class="p">],</span>
+<span class="linenos" data-linenos="944 "></span>    <span class="n">filter_node</span><span class="p">:</span> <span class="n">FilterNode</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="linenos" data-linenos="945 "></span>    <span class="o">*</span><span class="p">,</span>
+<span class="linenos" data-linenos="946 "></span>    <span class="n">backend</span><span class="p">:</span> <span class="n">QueryBackend</span> <span class="o">=</span> <span class="n">QueryBackend</span><span class="o">.</span><span class="n">AUTO</span><span class="p">,</span>
+<span class="linenos" data-linenos="947 "></span>    <span class="n">limit</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="linenos" data-linenos="948 "></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">LogEvent</span><span class="p">]:</span>
+<span class="linenos" data-linenos="949 "></span><span class="w">    </span><span class="sd">"""Query several Parquet files and yield their events merged by timestamp.</span>
+<span class="linenos" data-linenos="950 "></span>
+<span class="linenos" data-linenos="951 "></span><span class="sd">    Each file holds one log group, so a multi-group search reads them together</span>
+<span class="linenos" data-linenos="952 "></span><span class="sd">    and interleaves the results; ``limit`` caps the merged output.</span>
+<span class="linenos" data-linenos="953 "></span>
+<span class="linenos" data-linenos="954 "></span><span class="sd">    Yields:</span>
+<span class="linenos" data-linenos="955 "></span><span class="sd">        LogEvent instances in ascending timestamp order across all files</span>
+<span class="linenos" data-linenos="956 "></span><span class="sd">    """</span>
+<span class="linenos" data-linenos="957 "></span>    <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">query_parquet_files_to_records</span><span class="p">(</span><span class="n">parquet_paths</span><span class="p">,</span> <span class="n">filter_node</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="n">backend</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="n">limit</span><span class="p">):</span>
+<span class="linenos" data-linenos="958 "></span>        <span class="k">yield</span> <span class="n">_dict_to_log_event</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
 </code></pre></div>
             </details>
     </div>
@@ -4904,6 +4831,9 @@ busy group cannot exhaust memory before the merge.</p>
         <p>Query several Parquet files and yield their rows merged by timestamp.</p>
 <p>The same merge as :func:<code>query_parquet_files_to_log_events</code>, except the row
 keeps <code>parsed</code>, which a :class:<code>LogEvent</code> has nowhere to hold.</p>
+<p>Several files go through one unioned scan — a single plan and a native sort
+in place of a connection, a plan, and a Python-side merge per file. A read
+that fails before producing its first row falls back to the per-file merge.</p>
 
 
 <table>
@@ -4932,24 +4862,40 @@ keeps <code>parsed</code>, which a :class:<code>LogEvent</code> has nowhere to h
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>tail_cw/query/engine.py</code></summary>
-              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="796 "></span><span class="k">def</span><span class="w"> </span><span class="nf">query_parquet_files_to_records</span><span class="p">(</span>
-<span class="linenos" data-linenos="797 "></span>    <span class="n">parquet_paths</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Path</span><span class="p">],</span>
-<span class="linenos" data-linenos="798 "></span>    <span class="n">filter_node</span><span class="p">:</span> <span class="n">FilterNode</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-<span class="linenos" data-linenos="799 "></span>    <span class="o">*</span><span class="p">,</span>
-<span class="linenos" data-linenos="800 "></span>    <span class="n">backend</span><span class="p">:</span> <span class="n">QueryBackend</span> <span class="o">=</span> <span class="n">QueryBackend</span><span class="o">.</span><span class="n">AUTO</span><span class="p">,</span>
-<span class="linenos" data-linenos="801 "></span>    <span class="n">limit</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-<span class="linenos" data-linenos="802 "></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]:</span>
-<span class="linenos" data-linenos="803 "></span><span class="w">    </span><span class="sd">"""Query several Parquet files and yield their rows merged by timestamp.</span>
-<span class="linenos" data-linenos="804 "></span>
-<span class="linenos" data-linenos="805 "></span><span class="sd">    The same merge as :func:`query_parquet_files_to_log_events`, except the row</span>
-<span class="linenos" data-linenos="806 "></span><span class="sd">    keeps ``parsed``, which a :class:`LogEvent` has nowhere to hold.</span>
-<span class="linenos" data-linenos="807 "></span>
-<span class="linenos" data-linenos="808 "></span><span class="sd">    Yields:</span>
-<span class="linenos" data-linenos="809 "></span><span class="sd">        Row dicts in ascending timestamp order across all files</span>
-<span class="linenos" data-linenos="810 "></span><span class="sd">    """</span>
-<span class="linenos" data-linenos="811 "></span>    <span class="n">streams</span> <span class="o">=</span> <span class="p">[</span><span class="n">query_parquet_file</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">filter_node</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="n">backend</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="n">limit</span><span class="p">)</span> <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">parquet_paths</span><span class="p">]</span>
-<span class="linenos" data-linenos="812 "></span>    <span class="n">merged</span> <span class="o">=</span> <span class="n">heapq</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="o">*</span><span class="n">streams</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">itemgetter</span><span class="p">(</span><span class="s1">'timestamp'</span><span class="p">))</span>
-<span class="linenos" data-linenos="813 "></span>    <span class="k">yield from</span> <span class="n">islice</span><span class="p">(</span><span class="n">merged</span><span class="p">,</span> <span class="n">limit</span><span class="p">)</span> <span class="k">if</span> <span class="n">limit</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">merged</span>
+              <div class="highlight"><pre><span></span><code><span class="linenos" data-linenos="906 "></span><span class="k">def</span><span class="w"> </span><span class="nf">query_parquet_files_to_records</span><span class="p">(</span>
+<span class="linenos" data-linenos="907 "></span>    <span class="n">parquet_paths</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Path</span><span class="p">],</span>
+<span class="linenos" data-linenos="908 "></span>    <span class="n">filter_node</span><span class="p">:</span> <span class="n">FilterNode</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="linenos" data-linenos="909 "></span>    <span class="o">*</span><span class="p">,</span>
+<span class="linenos" data-linenos="910 "></span>    <span class="n">backend</span><span class="p">:</span> <span class="n">QueryBackend</span> <span class="o">=</span> <span class="n">QueryBackend</span><span class="o">.</span><span class="n">AUTO</span><span class="p">,</span>
+<span class="linenos" data-linenos="911 "></span>    <span class="n">limit</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="linenos" data-linenos="912 "></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]:</span>
+<span class="linenos" data-linenos="913 "></span><span class="w">    </span><span class="sd">"""Query several Parquet files and yield their rows merged by timestamp.</span>
+<span class="linenos" data-linenos="914 "></span>
+<span class="linenos" data-linenos="915 "></span><span class="sd">    The same merge as :func:`query_parquet_files_to_log_events`, except the row</span>
+<span class="linenos" data-linenos="916 "></span><span class="sd">    keeps ``parsed``, which a :class:`LogEvent` has nowhere to hold.</span>
+<span class="linenos" data-linenos="917 "></span>
+<span class="linenos" data-linenos="918 "></span><span class="sd">    Several files go through one unioned scan — a single plan and a native sort</span>
+<span class="linenos" data-linenos="919 "></span><span class="sd">    in place of a connection, a plan, and a Python-side merge per file. A read</span>
+<span class="linenos" data-linenos="920 "></span><span class="sd">    that fails before producing its first row falls back to the per-file merge.</span>
+<span class="linenos" data-linenos="921 "></span>
+<span class="linenos" data-linenos="922 "></span><span class="sd">    Yields:</span>
+<span class="linenos" data-linenos="923 "></span><span class="sd">        Row dicts in ascending timestamp order across all files</span>
+<span class="linenos" data-linenos="924 "></span><span class="sd">    """</span>
+<span class="linenos" data-linenos="925 "></span>    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">parquet_paths</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">backend</span> <span class="o">!=</span> <span class="n">QueryBackend</span><span class="o">.</span><span class="n">POLARS</span><span class="p">:</span>
+<span class="linenos" data-linenos="926 "></span>        <span class="n">batched</span> <span class="o">=</span> <span class="n">_query_files_duckdb</span><span class="p">(</span><span class="n">parquet_paths</span><span class="p">,</span> <span class="n">filter_node</span><span class="p">,</span> <span class="n">limit</span><span class="p">)</span>
+<span class="linenos" data-linenos="927 "></span>        <span class="k">try</span><span class="p">:</span>
+<span class="linenos" data-linenos="928 "></span>            <span class="n">first</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">batched</span><span class="p">)</span>
+<span class="linenos" data-linenos="929 "></span>        <span class="k">except</span> <span class="ne">StopIteration</span><span class="p">:</span>
+<span class="linenos" data-linenos="930 "></span>            <span class="k">return</span>
+<span class="linenos" data-linenos="931 "></span>        <span class="k">except</span> <span class="ne">BaseException</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+<span class="linenos" data-linenos="932 "></span>            <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">err</span><span class="p">,</span> <span class="ne">Exception</span><span class="p">)</span> <span class="ow">or</span> <span class="n">is_engine_panic</span><span class="p">(</span><span class="n">err</span><span class="p">)):</span>
+<span class="linenos" data-linenos="933 "></span>                <span class="k">raise</span>
+<span class="linenos" data-linenos="934 "></span>        <span class="k">else</span><span class="p">:</span>
+<span class="linenos" data-linenos="935 "></span>            <span class="k">yield</span> <span class="p">{</span><span class="o">**</span><span class="n">first</span><span class="p">,</span> <span class="s1">'message'</span><span class="p">:</span> <span class="n">readable_message</span><span class="p">(</span><span class="n">first</span><span class="p">)}</span>
+<span class="linenos" data-linenos="936 "></span>            <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">batched</span><span class="p">:</span>
+<span class="linenos" data-linenos="937 "></span>                <span class="k">yield</span> <span class="p">{</span><span class="o">**</span><span class="n">row</span><span class="p">,</span> <span class="s1">'message'</span><span class="p">:</span> <span class="n">readable_message</span><span class="p">(</span><span class="n">row</span><span class="p">)}</span>
+<span class="linenos" data-linenos="938 "></span>            <span class="k">return</span>
+<span class="linenos" data-linenos="939 "></span>    <span class="k">yield from</span> <span class="n">_merged_per_file</span><span class="p">(</span><span class="n">parquet_paths</span><span class="p">,</span> <span class="n">filter_node</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="n">backend</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="n">limit</span><span class="p">)</span>
 </code></pre></div>
             </details>
     </div>
@@ -4963,6 +4909,8 @@ keeps <code>parsed</code>, which a :class:<code>LogEvent</code> has nowhere to h
     </div>
 
 </div>
+
+
 
 
 
@@ -4993,8 +4941,8 @@ keeps <code>parsed</code>, which a :class:<code>LogEvent</code> has nowhere to h
   
   
     Made with
-    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
-      Material for MkDocs
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
     </a>
   
 </div>
@@ -5004,7 +4952,7 @@ keeps <code>parsed</code>, which a :class:<code>LogEvent</code> has nowhere to h
 </footer>
       
     </div>
-    <div class="md-dialog" data-md-component="dialog">
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
@@ -5012,12 +4960,17 @@ keeps <code>parsed</code>, which a :class:<code>LogEvent</code> has nowhere to h
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["toc.autohide"], "search": "../../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
-    
-    
-      <script src="../../../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/tablesort/5.6.0/tablesort.min.js"></script>
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../../../..","features":["toc.autohide"],"redirect":null,"search":"../../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/tablesort/5.7.1/tablesort.min.js"></script>
       
         <script src="../../../../_javascript/tables.js"></script>
       

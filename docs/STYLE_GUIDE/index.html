@@ -1,4 +1,6 @@
 
+
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -15,6 +17,8 @@
         <link rel="canonical" href="https://tail-cw.kyleking.me/docs/STYLE_GUIDE/">
       
       
+      
+      
         <link rel="prev" href="../FILTER_GUIDE/">
       
       
@@ -25,18 +29,24 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="zensical-0.1.4">
     
     
       
-        <title>Personal Style Guides - tail_cw</title>
+        <title>Style Guide - tail_cw</title>
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
       
       
 
@@ -50,16 +60,14 @@
         
         
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
-        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
       
     
     
-      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
-    
       <link rel="stylesheet" href="../../_styles/mkdocstrings.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
@@ -80,14 +88,11 @@
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
-    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
     <div data-md-component="skip">
-      
-        
-        <a href="#personal-style-guides" class="md-skip">
-          Skip to content
-        </a>
-      
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
     </div>
     <div data-md-component="announce">
       
@@ -103,12 +108,13 @@
     <a href="../.." title="tail_cw" class="md-header__button md-logo" aria-label="tail_cw" data-md-component="logo">
       
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
       
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -120,7 +126,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Personal Style Guides
+              Style Guide
             
           </span>
         </div>
@@ -133,7 +139,7 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="green"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="None" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="green"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
     
   
 </form>
@@ -148,55 +154,29 @@
       
         <label class="md-header__button md-icon" for="__search">
           
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
         </label>
-        <div class="md-search" data-md-component="search" role="dialog">
-  <label class="md-search__overlay" for="__search"></label>
-  <div class="md-search__inner" role="search">
-    <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
-      <label class="md-search__icon md-icon" for="__search">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
-      </label>
-      <nav class="md-search__options" aria-label="Search">
-        
-        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-        </button>
-      </nav>
-      
-    </form>
-    <div class="md-search__output">
-      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
-        <div class="md-search-result" data-md-component="search-result">
-          <div class="md-search-result__meta">
-            Initializing search
-          </div>
-          <ol class="md-search-result__list" role="presentation"></ol>
-        </div>
-      </div>
-    </div>
-  </div>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
 </div>
       
     
-    
-      <div class="md-header__source">
+    <div class="md-header__source">
+      
         <a href="https://github.com/kyleking/tail-cw" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
   </div>
   <div class="md-source__repository">
     kyleking/tail-cw
   </div>
 </a>
-      </div>
-    
+      
+    </div>
   </nav>
   
 </header>
@@ -225,7 +205,7 @@
     <a href="../.." title="tail_cw" class="md-nav__button md-logo" aria-label="tail_cw" data-md-component="logo">
       
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
 
     </a>
     tail_cw
@@ -235,7 +215,7 @@
       <a href="https://github.com/kyleking/tail-cw" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
   </div>
   <div class="md-source__repository">
     kyleking/tail-cw
@@ -259,8 +239,7 @@
   <span class="md-ellipsis">
     
   
-    tail-cw
-  
+  tail-cw
 
     
   </span>
@@ -299,8 +278,7 @@
   <span class="md-ellipsis">
     
   
-    Docs
-  
+  Docs
 
     
   </span>
@@ -310,19 +288,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_2">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Docs
-  
+  Docs
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -335,8 +313,7 @@
   <span class="md-ellipsis">
     
   
-    CHANGELOG
-  
+  CHANGELOG
 
     
   </span>
@@ -347,10 +324,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -363,8 +340,7 @@
   <span class="md-ellipsis">
     
   
-    Configuration Guide
-  
+  Configuration Guide
 
     
   </span>
@@ -375,10 +351,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -391,8 +367,7 @@
   <span class="md-ellipsis">
     
   
-    Developer Notes
-  
+  Developer Notes
 
     
   </span>
@@ -403,10 +378,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -419,8 +394,7 @@
   <span class="md-ellipsis">
     
   
-    Filter syntax
-  
+  Filter syntax
 
     
   </span>
@@ -431,10 +405,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
     
@@ -443,7 +417,7 @@
   
     <li class="md-nav__item md-nav__item--active">
       
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
       
       
         
@@ -456,8 +430,7 @@
   <span class="md-ellipsis">
     
   
-    Personal Style Guides
-  
+  Style Guide
 
     
   </span>
@@ -467,15 +440,14 @@
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="./" class="md-nav__link md-nav__link--active">
+      <a href="././" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    Personal Style Guides
-  
+  Style Guide
 
     
   </span>
@@ -486,7 +458,8 @@
       
         
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -495,16 +468,16 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
   <a href="#git" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Git
-      
+      </span>
     </span>
   </a>
   
@@ -512,22 +485,22 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#commitizen-types-and-scopes" class="md-nav__link">
+  <a href="#types-and-scopes" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        Commitizen Types and Scopes
-      
+      <span class="md-typeset">
+        Types and scopes
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#git-description-guidelines" class="md-nav__link">
+  <a href="#commit-messages" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        Git Description Guidelines
-      
+      <span class="md-typeset">
+        Commit messages
+      </span>
     </span>
   </a>
   
@@ -536,20 +509,9 @@
           <li class="md-nav__item">
   <a href="#issue-labels-and-milestones" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        Issue Labels and Milestones
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#external-links" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        External Links
-      
+      <span class="md-typeset">
+        Issue labels and milestones
+      </span>
     </span>
   </a>
   
@@ -563,9 +525,9 @@
         <li class="md-nav__item">
   <a href="#python" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Python
-      
+      </span>
     </span>
   </a>
   
@@ -574,9 +536,9 @@
         <li class="md-nav__item">
   <a href="#adrs" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         ADRs
-      
+      </span>
     </span>
   </a>
   
@@ -589,10 +551,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -616,8 +578,7 @@
   <span class="md-ellipsis">
     
   
-    Adr
-  
+  Adr
 
     
   </span>
@@ -627,19 +588,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_6">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_6">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Adr
-  
+  Adr
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -652,8 +613,7 @@
   <span class="md-ellipsis">
     
   
-    Architecture Decision Records
-  
+  Architecture Decision Records
 
     
   </span>
@@ -664,10 +624,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -680,8 +640,7 @@
   <span class="md-ellipsis">
     
   
-    ADR 0001: Product scope and milestone sequencing
-  
+  ADR 0001: Product scope and milestone sequencing
 
     
   </span>
@@ -692,10 +651,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -708,8 +667,7 @@
   <span class="md-ellipsis">
     
   
-    ADR 0002: CLI-first layered architecture with an injected TUI runner
-  
+  ADR 0002: CLI-first layered architecture with an injected TUI runner
 
     
   </span>
@@ -720,10 +678,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -736,8 +694,7 @@
   <span class="md-ellipsis">
     
   
-    ADR 0003: Local Parquet cache with a dual DuckDB/Polars query engine
-  
+  ADR 0003: Local Parquet cache with a dual DuckDB/Polars query engine
 
     
   </span>
@@ -748,10 +705,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -764,8 +721,7 @@
   <span class="md-ellipsis">
     
   
-    ADR 0004: Live tail via StartLiveTail with a ring-buffered TUI
-  
+  ADR 0004: Live tail via StartLiveTail with a ring-buffered TUI
 
     
   </span>
@@ -776,10 +732,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -792,8 +748,7 @@
   <span class="md-ellipsis">
     
   
-    ADR 0005: Dashboards, metrics, and terminal charts
-  
+  ADR 0005: Dashboards, metrics, and terminal charts
 
     
   </span>
@@ -804,10 +759,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -820,8 +775,7 @@
   <span class="md-ellipsis">
     
   
-    ADR 0006: Dashboard rendering and interaction
-  
+  ADR 0006: Dashboard rendering and interaction
 
     
   </span>
@@ -832,10 +786,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -848,8 +802,7 @@
   <span class="md-ellipsis">
     
   
-    ADR 0007: VictoriaLogs and Grafana as a replacement candidate
-  
+  ADR 0007: VictoriaLogs and Grafana as a replacement candidate
 
     
   </span>
@@ -860,10 +813,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -876,8 +829,7 @@
   <span class="md-ellipsis">
     
   
-    ADR 0008: One interactive TUI instead of four subcommands
-  
+  ADR 0008: One interactive TUI instead of four subcommands
 
     
   </span>
@@ -888,10 +840,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -904,8 +856,7 @@
   <span class="md-ellipsis">
     
   
-    ADR 0009: No in-app profile switching
-  
+  ADR 0009: No in-app profile switching
 
     
   </span>
@@ -916,10 +867,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -932,8 +883,7 @@
   <span class="md-ellipsis">
     
   
-    ADR 0010: Keep tail-cw, and narrow what it builds
-  
+  ADR 0010: Keep tail-cw, and narrow what it builds
 
     
   </span>
@@ -944,10 +894,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -960,8 +910,7 @@
   <span class="md-ellipsis">
     
   
-    ADR 0011: Async AWS I/O, and where blocking work goes
-  
+  ADR 0011: Async AWS I/O, and where blocking work goes
 
     
   </span>
@@ -972,10 +921,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -988,8 +937,7 @@
   <span class="md-ellipsis">
     
   
-    ADR 0012: Export traces instead of drawing them
-  
+  ADR 0012: Export traces instead of drawing them
 
     
   </span>
@@ -1000,10 +948,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1016,8 +964,7 @@
   <span class="md-ellipsis">
     
   
-    ADR 0013: Read X-Ray directly for spans, and cap what a scan costs
-  
+  ADR 0013: Read X-Ray directly for spans, and cap what a scan costs
 
     
   </span>
@@ -1028,10 +975,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1044,8 +991,7 @@
   <span class="md-ellipsis">
     
   
-    ADR 0014: Bound disk use with a degrade ladder
-  
+  ADR 0014: Bound disk use with a degrade ladder
 
     
   </span>
@@ -1056,18 +1002,20 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1098,8 +1046,7 @@
   <span class="md-ellipsis">
     
   
-    Reference
-  
+  Reference
 
     
   </span>
@@ -1109,19 +1056,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Reference
-  
+  Reference
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1145,8 +1092,7 @@
   <span class="md-ellipsis">
     
   
-    Tail cw
-  
+  Tail cw
 
     
   </span>
@@ -1156,19 +1102,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_1">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_1">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Tail cw
-  
+  Tail cw
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1181,8 +1127,7 @@
   <span class="md-ellipsis">
     
   
-    Cli
-  
+  Cli
 
     
   </span>
@@ -1193,10 +1138,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1209,8 +1154,7 @@
   <span class="md-ellipsis">
     
   
-    Completion
-  
+  Completion
 
     
   </span>
@@ -1221,10 +1165,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1237,8 +1181,7 @@
   <span class="md-ellipsis">
     
   
-    Concurrency
-  
+  Concurrency
 
     
   </span>
@@ -1249,10 +1192,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1265,8 +1208,7 @@
   <span class="md-ellipsis">
     
   
-    Cpu budget
-  
+  Cpu budget
 
     
   </span>
@@ -1277,10 +1219,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1293,8 +1235,7 @@
   <span class="md-ellipsis">
     
   
-    Demo
-  
+  Demo
 
     
   </span>
@@ -1305,10 +1246,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1321,8 +1262,7 @@
   <span class="md-ellipsis">
     
   
-    Histogram
-  
+  Histogram
 
     
   </span>
@@ -1333,10 +1273,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1349,8 +1289,7 @@
   <span class="md-ellipsis">
     
   
-    History
-  
+  History
 
     
   </span>
@@ -1361,10 +1300,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1377,8 +1316,7 @@
   <span class="md-ellipsis">
     
   
-    Parser
-  
+  Parser
 
     
   </span>
@@ -1389,10 +1327,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1405,8 +1343,7 @@
   <span class="md-ellipsis">
     
   
-    Preview
-  
+  Preview
 
     
   </span>
@@ -1417,10 +1354,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1433,8 +1370,7 @@
   <span class="md-ellipsis">
     
   
-    Recents
-  
+  Recents
 
     
   </span>
@@ -1445,10 +1381,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1461,8 +1397,7 @@
   <span class="md-ellipsis">
     
   
-    Services
-  
+  Services
 
     
   </span>
@@ -1473,10 +1408,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1489,8 +1424,7 @@
   <span class="md-ellipsis">
     
   
-    Text
-  
+  Text
 
     
   </span>
@@ -1501,10 +1435,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1517,8 +1451,7 @@
   <span class="md-ellipsis">
     
   
-    Warm
-  
+  Warm
 
     
   </span>
@@ -1529,10 +1462,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1545,8 +1478,7 @@
   <span class="md-ellipsis">
     
   
-    Waterfall
-  
+  Waterfall
 
     
   </span>
@@ -1557,10 +1489,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1584,8 +1516,7 @@
   <span class="md-ellipsis">
     
   
-    Aws
-  
+  Aws
 
     
   </span>
@@ -1595,19 +1526,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_1_15_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_1_15">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_1_15_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_1_15">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Aws
-  
+  Aws
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1620,8 +1551,7 @@
   <span class="md-ellipsis">
     
   
-    Alarms
-  
+  Alarms
 
     
   </span>
@@ -1632,10 +1562,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1648,8 +1578,7 @@
   <span class="md-ellipsis">
     
   
-    Client
-  
+  Client
 
     
   </span>
@@ -1660,10 +1589,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1676,8 +1605,7 @@
   <span class="md-ellipsis">
     
   
-    Dashboards
-  
+  Dashboards
 
     
   </span>
@@ -1688,10 +1616,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1704,8 +1632,7 @@
   <span class="md-ellipsis">
     
   
-    Events
-  
+  Events
 
     
   </span>
@@ -1716,10 +1643,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1732,8 +1659,7 @@
   <span class="md-ellipsis">
     
   
-    Insights
-  
+  Insights
 
     
   </span>
@@ -1744,10 +1670,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1760,8 +1686,7 @@
   <span class="md-ellipsis">
     
   
-    Live tail
-  
+  Live tail
 
     
   </span>
@@ -1772,10 +1697,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1788,8 +1713,7 @@
   <span class="md-ellipsis">
     
   
-    Log groups
-  
+  Log groups
 
     
   </span>
@@ -1800,10 +1724,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1816,8 +1740,7 @@
   <span class="md-ellipsis">
     
   
-    Metrics
-  
+  Metrics
 
     
   </span>
@@ -1828,10 +1751,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1844,8 +1767,7 @@
   <span class="md-ellipsis">
     
   
-    Xray
-  
+  Xray
 
     
   </span>
@@ -1856,18 +1778,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1891,8 +1814,7 @@
   <span class="md-ellipsis">
     
   
-    Cache
-  
+  Cache
 
     
   </span>
@@ -1902,19 +1824,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_1_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_1_16">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_1_16_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_1_16">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Cache
-  
+  Cache
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1927,8 +1849,7 @@
   <span class="md-ellipsis">
     
   
-    Reads
-  
+  Reads
 
     
   </span>
@@ -1939,10 +1860,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1955,8 +1876,7 @@
   <span class="md-ellipsis">
     
   
-    Records
-  
+  Records
 
     
   </span>
@@ -1967,10 +1887,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1983,8 +1903,7 @@
   <span class="md-ellipsis">
     
   
-    Storage
-  
+  Storage
 
     
   </span>
@@ -1995,10 +1914,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2011,8 +1930,7 @@
   <span class="md-ellipsis">
     
   
-    Window
-  
+  Window
 
     
   </span>
@@ -2023,18 +1941,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2058,8 +1977,7 @@
   <span class="md-ellipsis">
     
   
-    Charts
-  
+  Charts
 
     
   </span>
@@ -2069,19 +1987,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_1_17_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_1_17">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_1_17_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_1_17">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Charts
-  
+  Charts
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -2094,8 +2012,7 @@
   <span class="md-ellipsis">
     
   
-    Index
-  
+  Index
 
     
   </span>
@@ -2106,10 +2023,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2122,8 +2039,7 @@
   <span class="md-ellipsis">
     
   
-    Palette
-  
+  Palette
 
     
   </span>
@@ -2134,10 +2050,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2150,8 +2066,7 @@
   <span class="md-ellipsis">
     
   
-    Sparkline
-  
+  Sparkline
 
     
   </span>
@@ -2162,18 +2077,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2197,8 +2113,7 @@
   <span class="md-ellipsis">
     
   
-    Config
-  
+  Config
 
     
   </span>
@@ -2208,19 +2123,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_1_18_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_1_18">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_1_18_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_1_18">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Config
-  
+  Config
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -2233,8 +2148,7 @@
   <span class="md-ellipsis">
     
   
-    Config
-  
+  Config
 
     
   </span>
@@ -2245,18 +2159,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2280,8 +2195,7 @@
   <span class="md-ellipsis">
     
   
-    Query
-  
+  Query
 
     
   </span>
@@ -2291,19 +2205,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_1_19_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_1_19">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_1_19_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_1_19">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Query
-  
+  Query
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -2316,8 +2230,7 @@
   <span class="md-ellipsis">
     
   
-    Engine
-  
+  Engine
 
     
   </span>
@@ -2328,10 +2241,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2344,8 +2257,7 @@
   <span class="md-ellipsis">
     
   
-    Expression
-  
+  Expression
 
     
   </span>
@@ -2356,10 +2268,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2372,8 +2284,7 @@
   <span class="md-ellipsis">
     
   
-    Facets
-  
+  Facets
 
     
   </span>
@@ -2384,10 +2295,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2400,8 +2311,7 @@
   <span class="md-ellipsis">
     
   
-    Fuzzy
-  
+  Fuzzy
 
     
   </span>
@@ -2412,10 +2322,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2428,8 +2338,7 @@
   <span class="md-ellipsis">
     
   
-    Otlp
-  
+  Otlp
 
     
   </span>
@@ -2440,10 +2349,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2456,8 +2365,7 @@
   <span class="md-ellipsis">
     
   
-    Parser
-  
+  Parser
 
     
   </span>
@@ -2468,10 +2376,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2484,8 +2392,7 @@
   <span class="md-ellipsis">
     
   
-    Patterns
-  
+  Patterns
 
     
   </span>
@@ -2496,10 +2403,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2512,8 +2419,7 @@
   <span class="md-ellipsis">
     
   
-    Report
-  
+  Report
 
     
   </span>
@@ -2524,10 +2430,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2540,8 +2446,7 @@
   <span class="md-ellipsis">
     
   
-    Rollup
-  
+  Rollup
 
     
   </span>
@@ -2552,10 +2457,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2568,8 +2473,7 @@
   <span class="md-ellipsis">
     
   
-    Severity
-  
+  Severity
 
     
   </span>
@@ -2580,10 +2484,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2596,8 +2500,7 @@
   <span class="md-ellipsis">
     
   
-    Trace
-  
+  Trace
 
     
   </span>
@@ -2608,18 +2511,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2643,8 +2547,7 @@
   <span class="md-ellipsis">
     
   
-    Tui
-  
+  Tui
 
     
   </span>
@@ -2654,19 +2557,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_1_20_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_1_20">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_1_20_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_1_20">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Tui
-  
+  Tui
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -2679,8 +2582,7 @@
   <span class="md-ellipsis">
     
   
-    Command bar
-  
+  Command bar
 
     
   </span>
@@ -2691,10 +2593,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2707,8 +2609,7 @@
   <span class="md-ellipsis">
     
   
-    Dashboard screen
-  
+  Dashboard screen
 
     
   </span>
@@ -2719,10 +2620,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2735,8 +2636,7 @@
   <span class="md-ellipsis">
     
   
-    Dashboards screen
-  
+  Dashboards screen
 
     
   </span>
@@ -2747,10 +2647,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2763,8 +2663,7 @@
   <span class="md-ellipsis">
     
   
-    Dive screen
-  
+  Dive screen
 
     
   </span>
@@ -2775,10 +2674,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2791,8 +2690,7 @@
   <span class="md-ellipsis">
     
   
-    Facets panel
-  
+  Facets panel
 
     
   </span>
@@ -2803,10 +2701,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2819,8 +2717,7 @@
   <span class="md-ellipsis">
     
   
-    Groups screen
-  
+  Groups screen
 
     
   </span>
@@ -2831,10 +2728,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2847,8 +2744,7 @@
   <span class="md-ellipsis">
     
   
-    Log viewer
-  
+  Log viewer
 
     
   </span>
@@ -2859,10 +2755,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2875,8 +2771,7 @@
   <span class="md-ellipsis">
     
   
-    Logs screen
-  
+  Logs screen
 
     
   </span>
@@ -2887,10 +2782,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2903,8 +2798,7 @@
   <span class="md-ellipsis">
     
   
-    Navigation
-  
+  Navigation
 
     
   </span>
@@ -2915,10 +2809,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2931,8 +2825,7 @@
   <span class="md-ellipsis">
     
   
-    Picker
-  
+  Picker
 
     
   </span>
@@ -2943,10 +2836,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2959,8 +2852,7 @@
   <span class="md-ellipsis">
     
   
-    Plot widget
-  
+  Plot widget
 
     
   </span>
@@ -2971,10 +2863,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2987,8 +2879,7 @@
   <span class="md-ellipsis">
     
   
-    Record detail
-  
+  Record detail
 
     
   </span>
@@ -2999,10 +2890,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3015,8 +2906,7 @@
   <span class="md-ellipsis">
     
   
-    Report screen
-  
+  Report screen
 
     
   </span>
@@ -3027,10 +2917,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3043,8 +2933,7 @@
   <span class="md-ellipsis">
     
   
-    Shell
-  
+  Shell
 
     
   </span>
@@ -3055,10 +2944,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3071,8 +2960,7 @@
   <span class="md-ellipsis">
     
   
-    Span detail
-  
+  Span detail
 
     
   </span>
@@ -3083,10 +2971,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3099,8 +2987,7 @@
   <span class="md-ellipsis">
     
   
-    Trace viewer
-  
+  Trace viewer
 
     
   </span>
@@ -3111,10 +2998,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3127,8 +3014,7 @@
   <span class="md-ellipsis">
     
   
-    Views
-  
+  Views
 
     
   </span>
@@ -3139,10 +3025,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3155,8 +3041,7 @@
   <span class="md-ellipsis">
     
   
-    Waterfall screen
-  
+  Waterfall screen
 
     
   </span>
@@ -3167,10 +3052,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3183,8 +3068,7 @@
   <span class="md-ellipsis">
     
   
-    Which key
-  
+  Which key
 
     
   </span>
@@ -3195,26 +3079,29 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -3230,10 +3117,24 @@
               
               <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
                 <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
                   <div class="md-sidebar__inner">
                     
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -3242,16 +3143,16 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
   <a href="#git" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Git
-      
+      </span>
     </span>
   </a>
   
@@ -3259,22 +3160,22 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#commitizen-types-and-scopes" class="md-nav__link">
+  <a href="#types-and-scopes" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        Commitizen Types and Scopes
-      
+      <span class="md-typeset">
+        Types and scopes
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#git-description-guidelines" class="md-nav__link">
+  <a href="#commit-messages" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        Git Description Guidelines
-      
+      <span class="md-typeset">
+        Commit messages
+      </span>
     </span>
   </a>
   
@@ -3283,20 +3184,9 @@
           <li class="md-nav__item">
   <a href="#issue-labels-and-milestones" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        Issue Labels and Milestones
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#external-links" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        External Links
-      
+      <span class="md-typeset">
+        Issue labels and milestones
+      </span>
     </span>
   </a>
   
@@ -3310,9 +3200,9 @@
         <li class="md-nav__item">
   <a href="#python" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Python
-      
+      </span>
     </span>
   </a>
   
@@ -3321,9 +3211,9 @@
         <li class="md-nav__item">
   <a href="#adrs" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         ADRs
-      
+      </span>
     </span>
   </a>
   
@@ -3341,206 +3231,63 @@
             <div class="md-content" data-md-component="content">
               
               <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
                 
                   
 
-
   
   
 
 
-<h1 id="personal-style-guides">Personal Style Guides<a class="headerlink" href="#personal-style-guides" title="Permanent link">⚓︎</a></h1>
+<h1 id="style-guide">Style Guide<a class="headerlink" href="#style-guide" title="Permanent link">⚓︎</a></h1>
 <h2 id="git">Git<a class="headerlink" href="#git" title="Permanent link">⚓︎</a></h2>
-<p>We use <a href="https://github.com/commitizen-tools/commitizen">Commitizen</a> to manage both an auto-generated <a href="https://keepachangelog.com/en/1.0.0/">Changelog</a> and incrementing the release version following <a href="https://semver.org/">semver</a>. For both of these automated outputs to work well, please follow the <a href="https://www.conventionalcommits.org/en/v1.0.0/">Conventional Commits</a> style, which is described in more detail below.</p>
-<h3 id="commitizen-types-and-scopes">Commitizen Types and Scopes<a class="headerlink" href="#commitizen-types-and-scopes" title="Permanent link">⚓︎</a></h3>
-<blockquote>
-<p><code>type(scope): description</code></p>
-</blockquote>
+<p><a href="https://github.com/commitizen-tools/commitizen">Commitizen</a> builds the <a href="https://keepachangelog.com/en/1.0.0/">changelog</a> and picks the next <a href="https://semver.org/">semver</a> version from <a href="https://www.conventionalcommits.org/en/v1.0.0/">Conventional Commits</a>, so every commit subject takes the form <code>type(scope): description</code>.</p>
+<h3 id="types-and-scopes">Types and scopes<a class="headerlink" href="#types-and-scopes" title="Permanent link">⚓︎</a></h3>
 <ul>
-<li><strong>Types</strong><ul>
-<li><em>fix</em>: A bug fix</li>
-<li><em>feat</em>: A new feature</li>
-<li><em>docs</em>: Documentation-only changes (code comments, separate docs)</li>
-<li><em>style</em>: Changes that do not affect the meaning of the code (white-space, formatting, missing semi-colons)</li>
-<li><em>perf</em>: A code change that improves performance</li>
-<li><em>refactor</em>: A change to production code that is not a <em>fix</em>, <em>feat</em>, or <em>perf</em></li>
-<li><em>test</em>: Adding missing or correcting existing tests</li>
-<li><em>build</em>: Changes that affect the build system or external dependencies</li>
-<li><em>ci</em>: Changes to our CI configuration files and scripts</li>
-<li>A <code>!</code> can be used to indicate a breaking change (<code>refactor!: drop support for Node 6</code>)</li>
-<li><strong>SemVer Rules</strong><ul>
-<li>Based on commit type, the version will be auto-incremented: <code>fix : PATCH // feat : MINOR // BREAKING CHANGE : MAJOR</code></li>
+<li><code>fix</code>: a bug fix (patch bump)</li>
+<li><code>feat</code>: a new feature (minor bump)</li>
+<li><code>docs</code>: documentation only</li>
+<li><code>style</code>: formatting that does not change meaning</li>
+<li><code>perf</code>: a performance improvement</li>
+<li><code>refactor</code>: production code that is not a <code>fix</code>, <code>feat</code>, or <code>perf</code></li>
+<li><code>test</code>: adding or correcting tests</li>
+<li><code>build</code>: build system or dependency changes</li>
+<li><code>ci</code>: CI configuration and scripts</li>
+<li>A <code>!</code> after the type or scope marks a breaking change (major bump), as in <code>refactor!: drop support for Node 6</code></li>
 </ul>
-</li>
-</ul>
-</li>
-<li><strong>Scopes</strong><ul>
-<li>A Class, File name, Issue Number, other appropriate noun. As examples: <code>build(uv): bump requests to v3</code> or <code>style(#32): add missing type annotations</code></li>
-</ul>
-</li>
-<li><strong>Tips</strong><ul>
-<li>What if a commit fits multiple types?<ul>
-<li>Go back and make multiple commits whenever possible. Part of the benefit of Conventional Commits is the focus on more organized and intentional changes</li>
-</ul>
-</li>
-<li>Use <code>git rebase -i</code> to fix commit names prior to merging if incorrect types/scopes are used</li>
-</ul>
-</li>
-</ul>
-<h3 id="git-description-guidelines">Git Description Guidelines<a class="headerlink" href="#git-description-guidelines" title="Permanent link">⚓︎</a></h3>
+<p>The scope is optional and names a class, file, or issue, as in <code>build(uv): bump requests to v3</code> or <code>style(#32): add missing type annotations</code>.
+When a commit fits more than one type, split it.</p>
+<h3 id="commit-messages">Commit messages<a class="headerlink" href="#commit-messages" title="Permanent link">⚓︎</a></h3>
+<p>Write the subject as a lowercase verb phrase and keep it near 50 characters (72 at most).
+A diff shows what changed and the body explains why, so add a body only when the reason is not obvious from the subject.
+See <a href="https://chris.beams.io/posts/git-commit/">How to Write a Git Commit Message</a> for the reasoning.</p>
+<p>Examples:</p>
 <ul>
-<li><a href="https://writingfordevelopers.substack.com/p/how-to-write-a-commit-message">Commit message guidelines</a><ul>
-<li>Full sentence with verb (<em>lowercase</em>) and concise description. Below are modified examples for Conventional Commits<ul>
 <li><code>fix(roles): bug in admin role permissions</code></li>
-<li><code>feat(ui): implement new button design</code></li>
+<li><code>feat(api): endpoints for the customer dashboard</code></li>
 <li><code>build(pip): upgrade package to remove vulnerabilities</code></li>
-<li><code>refactor: file structure to improve code readability</code></li>
-<li><code>perf(cli): rewrite methods</code></li>
-<li><code>feat(api): endpoints to implement new customer dashboard</code></li>
 </ul>
-</li>
-</ul>
-</li>
-<li><a href="https://chris.beams.io/posts/git-commit/">How to write a good commit message</a><ul>
-<li>A diff will tell you what changed, but only the commit message can properly tell you why.</li>
-<li>Keep in mind: <a href="http://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html">This</a> <a href="https://www.git-scm.com/book/en/v2/Distributed-Git-Contributing-to-a-Project#_commit_guidelines">has</a> <a href="https://github.com/torvalds/subsurface-for-dirk/blob/master/README.md#contributing">all</a> <a href="http://who-t.blogspot.co.at/2009/12/on-commit-messages.html">been</a> <a href="https://github.com/erlang/otp/wiki/writing-good-commit-messages">said</a> <a href="https://github.com/spring-projects/spring-framework/blob/30bce7/CONTRIBUTING.md#format-commit-messages">before</a>.</li>
-<li>From the seven rules of a great Git commit message:<ul>
-<li>(2) <a href="https://chris.beams.io/posts/git-commit/#limit-50">Try for 50 characters, but consider 72 the hard limit</a></li>
-<li>(7) <a href="https://chris.beams.io/posts/git-commit/#why-not-how">Use the body to explain what and why vs. how</a></li>
-</ul>
-</li>
-</ul>
-</li>
-</ul>
-<h3 id="issue-labels-and-milestones">Issue Labels and Milestones<a class="headerlink" href="#issue-labels-and-milestones" title="Permanent link">⚓︎</a></h3>
-<p>Personal Guide</p>
+<h3 id="issue-labels-and-milestones">Issue labels and milestones<a class="headerlink" href="#issue-labels-and-milestones" title="Permanent link">⚓︎</a></h3>
+<p>Labels are defined in <a href="https://github.com/kyleking/.github/labels.yml">labels.yml</a>.
+Milestones follow <a href="https://www.ianbicking.org/blog/2014/03/use-github-issues-to-organize-a-project.html">Ian Bicking&rsquo;s scheme</a>:</p>
 <ul>
-<li>For Issue Labels, see [labels.yml][labels]</li>
-<li>Milestones<ul>
-<li><strong>Current Tasks</strong>: main milestone (<em>name could change based on a specific project, sprint, or month</em>)</li>
-<li><strong>Next Tasks</strong></li>
-<li><strong>Blue Sky</strong></li>
-</ul>
-</li>
-</ul>
-<details>
-<summary>Research</summary>
-<ul>
-<li>[Sane GitHub Labels](https://medium.com/@dave_lunny/sane-github-labels-c5d2e6004b63) and see [sensible-github-labels](https://github.com/Relequestual/sensible-github-labels) for full descriptions of each</li>
-    <ul>
-        <li>“it is much more helpful to see the status and type of all issues at a glance.”</li>
-        <li>One of each:</li>
-        <ul>
-            <li>Status: …</li>
-                <ul><li>Abandoned, Accepted, Available, Blocked, Completed, In Progress, On Hold, Pending, Review Needed, Revision Needed</li></ul>
-            <li>Type: …</li>
-                <ul><li>Bug, Maintenance, Question, Enhancement</li></ul>
-            <li>Priority: …</li>
-                <ul><li>Critical, High, Medium, Low</li></ul>
-        </ul>
-    </ul>
-    <li>[Britecharts](https://britecharts.github.io/britecharts/github-labels.html)</li>
-    <ul>
-        <li>Status: …</li>
-            <ul>
-                <li>On Review – Request that we are pondering if including or not</li>
-                <li>Needs Reproducing – For bugs that need to be reproduced in order to get fixed</li>
-                <li>Needs Design – Feature that needs a design</li>
-                <li>Ready to Go – Issue that has been defined and is ready to get started with</li>
-                <li>In Progress – Issue that is being worked on right now.</li>
-                <li>Completed – Finished feature or fix</li>
-            </ul>
-        <li>Type: …</li>
-            <ul>
-                <li>Bug – An unexpected problem or unintended behavior</li>
-                <li>Feature – A new feature request</li>
-                <li>Maintenance – A regular maintenance chore or task, including refactors, build system, CI, performance improvements</li>
-                <li>Documentation – A documentation improvement task</li>
-                <li>Question – An issue or PR that needs more information or a user question</li>
-            </ul>
-        <li>Not Included</li>
-            <ul>
-                <li>Priority: They would add complexity and overhead due to the discussions, but could help with the roadmap</li>
-                <li>Technology Labels: It can create too much overhead, as properly tag with technologies all the issues could be time consuming</li>
-            </ul>
-        </ul>
-    </ul>
-    <li>[Ian Bicking Blog](https://www.ianbicking.org/blog/2014/03/use-github-issues-to-organize-a-project.html)</li>
-    <ul>
-        <li>Milestone Overview</li>
-        <ul>
-            <li>What are we doing right now?</li>
-            <li>What aren’t we doing right now?</li>
-                <ul>
-                    <li>2a. Stuff we’ll probably do soon</li>
-                    <li>2b. Stuff we probably won’t do soon</li>
-                </ul>
-            <li>What aren’t we sure about?</li>
-        </ul>
-        <li>Milestone Descriptions</li>
-        <ul>
-            <li>Stuff we are doing right now: this is the “main” milestone. We give it a name (like Alpha 2 or Strawberry Rhubarb Pie) and we write down what we are trying to accomplish with the milestone. We create a new milestone when we are ready for the next iteration.</li>
-            <li>Stuff we’ll probably do soon: this is a standing “**Next Tasks**” milestone. We never change or rename this milestone.</li>
-                <ul><li>We use a permanent “Next Tasks” milestone (as opposed to renaming it to “Alpha 3” or actual-next-iteration milestone) because we don’t want to presume or default to including something in the real next iteration. When we’re ready to start planning the next iteration we’ll create a new milestone, and only deliberately move things into that milestone.</li></ul>
-            <li>Stuff we probably won’t do soon: this is a standing “**Blue Sky**” milestone. We refer to these tickets and sometimes look through them, but they are easy to ignore, somewhat intentionally ignored.</li>
-            <li>What aren’t we sure about?: issues with no milestone.</li>
-        </ul>
-        <li>Label: “Needs Discussion” - (addressed in a triage meeting) - use liberally for either big or small tickets</li>
-        <li>“It’s better to give people more power: it’s actually helpful if people can overreach because it is an opportunity to establish where the limits really are and what purpose those limits have”</li>
-    </ul>
-</ul>
-</details>
-
-<h3 id="external-links">External Links<a class="headerlink" href="#external-links" title="Permanent link">⚓︎</a></h3>
-<p>Additional resources for Git best practices and commit message conventions.</p>
-<ul>
-<li>[Git: The Simple Guide][simple_git]</li>
-<li>[Commit Messages][gcmsg] and <a href="https://news.ycombinator.com/item?id=8874177">why use the present tense</a></li>
-<li><a href="https://github.com/erlang/otp/wiki/Writing-good-commit-messages">GitHub&rsquo;s Advice on GitHub</a></li>
-<li><a href="https://chris.beams.io/posts/git-commit/">Most Comprehensive Guide</a></li>
-<li><a href="https://git-scm.com/book/en/v2">Git Pro Book (free)</a><ul>
-<li><a href="https://git-scm.com/book/en/v2/Appendix-A%3A-Git-in-Other-Environments-Git-in-Bash">Bash Tab-Completion Snippet</a></li>
-</ul>
-</li>
+<li><code>Current Tasks</code> holds the work in progress (rename it per sprint or release)</li>
+<li><code>Next Tasks</code> holds work likely to start soon and is never renamed, so nothing joins the next iteration by default</li>
+<li><code>Blue Sky</code> holds work unlikely to start soon</li>
+<li>An issue with no milestone has not been triaged</li>
 </ul>
 <h2 id="python">Python<a class="headerlink" href="#python" title="Permanent link">⚓︎</a></h2>
-<p>This project follows standard Python conventions and uses automated tools for code quality.</p>
 <ul>
-<li><strong>Automated Tools</strong>: We use <code>ruff</code> for linting and formatting, configured in <code>pyproject.toml</code></li>
-<li><strong>Type Hints</strong>: Use type annotations where appropriate to improve code clarity and catch errors early</li>
-<li><strong>Docstrings</strong>: Follow standard conventions for documenting modules, classes, and functions</li>
+<li><code>ruff</code> lints and formats, configured in <code>pyproject.toml</code></li>
+<li>Annotate public functions and keep mypy and pyright passing</li>
+<li>Document public modules, classes, and functions with a one-line docstring, and add detail only for behavior the signature does not show</li>
 </ul>
-<p><strong>Additional Style Guide References</strong>:
-- <a href="https://gist.github.com/sloria/7001839">https://gist.github.com/sloria/7001839</a>
-- <a href="http://www.nilunder.com/blog/2013/08/03/pythonic-sensibilities/">http://www.nilunder.com/blog/2013/08/03/pythonic-sensibilities/</a>
-- <a href="https://innoq.github.io/cards42org_en/">https://innoq.github.io/cards42org_en/</a>
-- <a href="https://docs.openstack.org/hacking/latest/user/hacking.html#styleguide">https://docs.openstack.org/hacking/latest/user/hacking.html#styleguide</a>
-- <a href="https://www.python.org/doc/humor/">https://www.python.org/doc/humor/</a>
-- <a href="https://docs.python-guide.org/writing/reading/">https://docs.python-guide.org/writing/reading/</a>
-- <a href="https://realpython.com/python-refactoring/">https://realpython.com/python-refactoring/</a></p>
 <h2 id="adrs">ADRs<a class="headerlink" href="#adrs" title="Permanent link">⚓︎</a></h2>
-<p>Architecture Decision Records (ADRs) document important architectural decisions and their context. Use ADRs when making significant technical decisions that will impact the project long-term.</p>
-<p><strong>When to Create an ADR</strong>:
-- Choosing between major architectural patterns or frameworks
-- Adopting new technologies or deprecating existing ones
-- Making decisions that affect multiple components or the system as a whole
-- Resolving technical debates that need documentation for future reference</p>
-<p><strong>ADR Approaches</strong>:
-    - <a href="https://infraeng.dev/tech-spec">https://infraeng.dev/tech-spec</a> Template (And <a href="https://infraeng.dev/tech-spec-review/">associated review</a>) vs. <a href="https://infraeng.dev/decision-log/">https://infraeng.dev/decision-log/</a>
-    - Y-Statements: <a href="https://medium.com/olzzio/y-statements-10eb07b5a177">abbreviated shorthand</a>. Add this as a one-line decision option if a full ADR isn&rsquo;t needed (or when referencing an existing ADR) (<a href="https://scribe.rip/@docsoc/y-statements-10eb07b5a177">https://scribe.rip/@docsoc/y-statements-10eb07b5a177</a>)
-    - https://adr.github.io
-    - More formal implementation of <a href="https://adr.github.io/madr/">ADRs (MADR) that this is based on</a>. Template: <a href="https://github.com/adr/madr/blob/97fb8edec60b8dc70b8166ef62de34c4e26b46c0/template/adr-template.md">https://github.com/adr/madr/blob/97fb8edec60b8dc70b8166ef62de34c4e26b46c0/template/adr-template.md</a>
-    - <a href="https://github.com/ethereum/EIPs/blob/confluenceuser/EIPS/eip-5639.md">https://github.com/ethereum/EIPs/blob/confluenceuser/EIPS/eip-5639.md</a>
-- Examples
-    - <a href="https://github.com/pawamoy/mkdocstrings/issues/28">https://github.com/pawamoy/mkdocstrings/issues/28</a>
-    - <a href="https://github.com/arachne-framework/architecture/blob/060a956277a5ad71df93da49fee52463408841af/adr-002-configuration.md">https://github.com/arachne-framework/architecture/blob/060a956277a5ad71df93da49fee52463408841af/adr-002-configuration.md</a>
-    - <a href="https://github.com/arachne-framework/architecture/tree/060a956277a5ad71df93da49fee52463408841af">https://github.com/arachne-framework/architecture/tree/060a956277a5ad71df93da49fee52463408841af</a>
-    - <a href="https://github.com/ethereum/EIPs/blob/confluenceuser/EIPS/eip-1010.md">https://github.com/ethereum/EIPs/blob/confluenceuser/EIPS/eip-1010.md</a>
-    - <a href="https://docs-v1.prefect.io/core/pins/pin-01-introduce-pins.html">https://docs-v1.prefect.io/core/pins/pin-01-introduce-pins.html</a>
-    - <a href="https://peps.python.org/pep-0387">https://peps.python.org/pep-0387/</a>
-    - <a href="https://github.com/AICoE/aicoe-ci/blob/39de02af86a0d1f9dcd395fa88b858f1c6880411/docs/adr/0000-use-markdown-architectural-decision-records.md">https://github.com/AICoE/aicoe-ci/blob/39de02af86a0d1f9dcd395fa88b858f1c6880411/docs/adr/0000-use-markdown-architectural-decision-records.md</a>
-    - And many others!</p>
-<p>&lt;&ndash; Links &ndash;&gt;</p>
+<p>Write an Architecture Decision Record when a decision affects several components or is expensive to reverse: choosing a framework, adopting or retiring a technology, or settling a technical debate.
+Follow the <a href="https://adr.github.io/madr/">MADR template</a>.
+For a smaller decision, a one-line <a href="https://medium.com/olzzio/y-statements-10eb07b5a177">Y-statement</a> is enough.</p>
+
+
 
 
 
@@ -3571,8 +3318,8 @@
   
   
     Made with
-    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
-      Material for MkDocs
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
     </a>
   
 </div>
@@ -3582,7 +3329,7 @@
 </footer>
       
     </div>
-    <div class="md-dialog" data-md-component="dialog">
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
@@ -3590,12 +3337,17 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["toc.autohide"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
-    
-    
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/tablesort/5.6.0/tablesort.min.js"></script>
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["toc.autohide"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/tablesort/5.7.1/tablesort.min.js"></script>
       
         <script src="../../_javascript/tables.js"></script>
       
