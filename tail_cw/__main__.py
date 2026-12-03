@@ -52,6 +52,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             profile = getattr(args, 'profile', None) or os.environ.get('AWS_PROFILE')
             login = f'aws sso login --profile {profile}' if profile else 'aws sso login'
             message = f'{message}. The SSO session needs a new login: run `{login}` and retry'
+        elif _CREDSD_REAUTH in message:
+            message = f'{message}. Run `creds login --credential <name>` (`creds list` names it) and retry'
         sys.stderr.write(f'Error: {message}\n')
         return 1
     except BaseException as err:
@@ -63,6 +65,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 1
 
 
+_CREDSD_REAUTH = 're-authentication required'
 _SSO_LOGIN_ERRORS = frozenset({'SSOTokenLoadError', 'TokenRetrievalError', 'UnauthorizedSSOTokenError'})
 
 

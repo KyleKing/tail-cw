@@ -14,7 +14,7 @@ from typing import Any
 from unittest.mock import patch
 
 import pytest
-from botocore.exceptions import TokenRetrievalError  # type: ignore[import-untyped]
+from botocore.exceptions import CredentialRetrievalError, TokenRetrievalError  # type: ignore[import-untyped]
 
 from tail_cw.__main__ import main
 from tail_cw.aws.dashboards import Dashboard
@@ -132,6 +132,15 @@ def test_main_names_the_login_command_when_the_sso_refresh_fails(monkeypatch, ca
     assert 'Token has expired and refresh failed' in err
     assert '`aws sso login --profile read-prod`' in err
     assert 'Traceback' not in err
+
+
+def test_main_names_the_login_command_when_credsd_needs_a_new_session(capsys):
+    expired = CredentialRetrievalError(provider='custom-process', error_msg='error: re-authentication required: x')
+    with patch('tail_cw.services.run', side_effect=expired):
+        result = main(['logs', '/g'])
+
+    assert result == 1
+    assert '`creds login --credential <name>`' in capsys.readouterr().err
 
 
 def test_main_handles_config_error(tmp_path, capsys):
