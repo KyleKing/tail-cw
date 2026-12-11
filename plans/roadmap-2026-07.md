@@ -244,6 +244,19 @@ It fell back to `aws cloudwatch describe-alarms`, whose `Metrics[]` held the que
 expressions, and `MetricStat` inputs.
 Emitting the queries (or a `metrics` field mirroring `Metrics[]`) would cover it.
 
+**`export alarms` skips composite alarms and alarm actions.**
+On 2026-12-11 a quality-metrics agent needed every `irm-prod-` alarm with its actions,
+to tell which alarms post to Slack or page.
+`export alarms --profile read-prod irm-prod-` wrote 210 alarms, none of them composites
+(it missed `irm-prod-db-saturation-composite`, the noisiest alarm in the window), and no
+record carried `AlarmActions` or `ActionsEnabled`.
+It fell back to
+`aws cloudwatch describe-alarms --alarm-name-prefix irm-prod- --alarm-types MetricAlarm CompositeAlarm`,
+which returned 210 metric and 4 composite
+alarms with their actions and `AlarmRule`.
+Passing both alarm types and emitting `actions_enabled`, `alarm_actions`, and
+`alarm_rule` would cover it.
+
 **Push regex and numeric filters down once they are proven equal.**
 `pushdown_filter_pattern` sends text, phrases, and field `=` and `!=`, each checked live
 against CloudWatch first
