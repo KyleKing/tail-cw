@@ -34,11 +34,7 @@ Use the direct commands listed below instead
     for a flamegraph, or `py-spy dump --pid <pid>` against an already-running one.
     `benchmark_backends()` in `tail_cw/query/engine.py` times DuckDB against Polars for one
     Parquet file without needing py-spy at all
-- Docs: `uv run python docs/gen_ref_nav.py && uv run mkdocs build --strict`.
-    The generator must run first, because mkdocs collects files before any plugin does and a
-    stub written during a build is a build late.
-    `--strict` catches a relative markdown link in a docstring, which resolves from the
-    source tree and not from the generated reference page
+- Docs: `uv run calcipy-docs doc.build` (Zensical, config in `zensical.toml`)
 
 `-n auto` is not in `addopts` on purpose, so the default invocation stays debuggable.
 Every fixture is per-test (`tmp_path`), so parallel runs are safe; do not introduce a

@@ -26,15 +26,10 @@ It does not currently work, so use the commands above.
 ### Documentation
 
 ```sh
-uv run python docs/gen_ref_nav.py   # writes docs/reference/ stubs for mkdocstrings
-uv run mkdocs build --strict
+uv run calcipy-docs doc.build   # builds the site with Zensical into releases/site
 ```
 
-The generator runs first because mkdocs collects its files before any plugin does, so a
-stub written during a build is not picked up until the next one.
-`--strict` is worth keeping: a relative link in a docstring resolves from the source tree
-and not from the generated reference page, so it fails the build rather than shipping
-broken.
+Write `docs/docs/CODE_TAG_SUMMARY.md` (gitignored, built by the docs workflow) with `./run tags`.
 
 ### Maintenance
 

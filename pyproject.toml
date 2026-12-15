@@ -11,7 +11,7 @@ dev = [
 # Add project dependencies to `dev` above or to `[project].dependencies`.
 # Keep these comments so project edits above merge cleanly.
 template = [
-  "calcipy[recommended]>=7.0.0",
+  "calcipy[recommended]>=8.0.0",
   "corallium>=2.4.0",
   "pyright>=1.1.414",
 ]
