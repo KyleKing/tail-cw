@@ -251,7 +251,7 @@ class LogsScreen(ShellScreen):  # ruff: ignore[too-many-public-methods]
         """Whether the view is streaming rather than reading a window."""
         return self._live_mode
 
-    def compose_content(self) -> ComposeResult:  # ruff: ignore[no-self-use]
+    def compose_content(self) -> ComposeResult:  # ruff: ignore[unused-self]
         """Build the view's own widgets.
 
         Yields:
@@ -286,7 +286,7 @@ class LogsScreen(ShellScreen):  # ruff: ignore[too-many-public-methods]
 
         self._table.focus()
 
-    def commands(self) -> dict[str, ShellCommand]:  # ruff: ignore[no-self-use]
+    def commands(self) -> dict[str, ShellCommand]:  # ruff: ignore[unused-self]
         """Add the log-specific ``:`` commands."""
         return {
             'live': ShellCommand('Toggle between the historical window and a live stream'),
@@ -736,7 +736,7 @@ class LogsScreen(ShellScreen):  # ruff: ignore[too-many-public-methods]
         self.notify(message, severity='warning')
         self._update_live_status()
 
-    def note_live_sampled(self, sampled: bool) -> None:  # ruff: ignore[boolean-type-hint-positional-argument]
+    def note_live_sampled(self, sampled: bool) -> None:  # ruff: ignore[boolean-annotated-positional-parameter]
         """Record whether the server is sampling the live stream."""
         self._live_sampled = sampled
 

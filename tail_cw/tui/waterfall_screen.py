@@ -128,7 +128,7 @@ class WaterfallScreen(ShellScreen):
         self._trace: XRayTrace | None = None
         self._show_inferred = True
 
-    def compose_content(self) -> ComposeResult:  # ruff: ignore[no-self-use]
+    def compose_content(self) -> ComposeResult:  # ruff: ignore[unused-self]
         """Yield the span table and its status line."""
         yield DataTable(id='waterfall', cursor_type='row', zebra_stripes=False)
         yield Label('', id='waterfall_status')

@@ -285,20 +285,20 @@ class ShellScreen(Screen[None]):
         # screen out again and would arrive back here.
         self.call_after_refresh(self.refresh_bindings)
 
-    def compose_content(self) -> ComposeResult:  # ruff: ignore[no-self-use]
+    def compose_content(self) -> ComposeResult:  # ruff: ignore[unused-self]
         """Yield the widgets unique to this view."""
         return iter(())
 
-    def commands(self) -> dict[str, ShellCommand]:  # ruff: ignore[no-self-use]
+    def commands(self) -> dict[str, ShellCommand]:  # ruff: ignore[unused-self]
         """Return the ``:`` commands this view adds to the global set."""
         return {}
 
-    def run_view_command(self, name: str, argument: str) -> bool:  # ruff: ignore[no-self-use]
+    def run_view_command(self, name: str, argument: str) -> bool:  # ruff: ignore[unused-self]
         """Run a view-specific command, returning False when it is unknown."""
         del name, argument
         return False
 
-    def nav_siblings(self) -> list[NavTarget]:  # ruff: ignore[no-self-use]
+    def nav_siblings(self) -> list[NavTarget]:  # ruff: ignore[unused-self]
         """Return the targets ``[`` and ``]`` cycle at this level."""
         return []
 
@@ -420,7 +420,7 @@ class TailCWApp(App[None]):
         self._nav = initial(self._opening)
         self._commands = _global_commands()
 
-    def get_default_screen(self) -> Screen[None]:  # ruff: ignore[no-self-use]
+    def get_default_screen(self) -> Screen[None]:  # ruff: ignore[unused-self]
         """Return an empty base screen that the opening view is pushed over.
 
         The real root sits one level above Textual's default screen so the

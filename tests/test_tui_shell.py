@@ -61,7 +61,7 @@ class StubScreen(ShellScreen):
 class StubDashboardScreen(StubScreen):
     """A view that owns a command and cycles the session's dashboards."""
 
-    def commands(self) -> dict[str, ShellCommand]:  # ruff: ignore[no-self-use]
+    def commands(self) -> dict[str, ShellCommand]:  # ruff: ignore[unused-self]
         """Add one view-specific command."""
         return {'panels': ShellCommand('Filter panels')}
 
@@ -548,7 +548,7 @@ async def test_services_default_to_empty():
 class PlainApp(App[None]):
     """A host that is not a TailCWApp, to prove the shell property complains."""
 
-    def get_default_screen(self) -> ShellScreen:  # ruff: ignore[no-self-use]
+    def get_default_screen(self) -> ShellScreen:  # ruff: ignore[unused-self]
         """Mount a ShellScreen under the wrong kind of app."""
         return StubScreen(NavTarget(kind=ViewKind.GROUPS, label='groups'))
 

@@ -119,7 +119,7 @@ class DashboardsScreen(ShellScreen):
             debounce_seconds=debounce_seconds,
         )
 
-    def compose_content(self) -> ComposeResult:  # ruff: ignore[no-self-use]
+    def compose_content(self) -> ComposeResult:  # ruff: ignore[unused-self]
         """Yield the list-and-detail picker.
 
         Yields:
@@ -133,7 +133,7 @@ class DashboardsScreen(ShellScreen):
         self.restore_focus()
         self._load_dashboards()
 
-    def commands(self) -> dict[str, ShellCommand]:  # ruff: ignore[no-self-use]
+    def commands(self) -> dict[str, ShellCommand]:  # ruff: ignore[unused-self]
         """Add the dashboard-browser commands to the shared set."""
         return {'reload': ShellCommand('Re-read the dashboard list')}
 

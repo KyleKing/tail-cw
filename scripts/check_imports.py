@@ -4,4 +4,4 @@ from pprint import pprint
 
 import tail_cw
 
-pprint(vars(tail_cw))  # ruff: ignore[p-print]
+pprint(vars(tail_cw))  # ruff: ignore[pprint]

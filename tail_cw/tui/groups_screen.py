@@ -164,7 +164,7 @@ class GroupsScreen(ShellScreen):
             debounce_seconds=debounce_seconds,
         )
 
-    def compose_content(self) -> ComposeResult:  # ruff: ignore[no-self-use]
+    def compose_content(self) -> ComposeResult:  # ruff: ignore[unused-self]
         """Yield the list-and-preview picker.
 
         Yields:
@@ -192,7 +192,7 @@ class GroupsScreen(ShellScreen):
         """Rank this account's alarms by how often they changed state."""
         self.shell.open_report('alarms')
 
-    def commands(self) -> dict[str, ShellCommand]:  # ruff: ignore[no-self-use]
+    def commands(self) -> dict[str, ShellCommand]:  # ruff: ignore[unused-self]
         """Add the group-browser commands to the shared set."""
         return {
             'clear': ShellCommand('Clear the log group selection'),
@@ -213,7 +213,7 @@ class GroupsScreen(ShellScreen):
                 return False
         return True
 
-    def nav_siblings(self) -> list[NavTarget]:  # ruff: ignore[no-self-use]
+    def nav_siblings(self) -> list[NavTarget]:  # ruff: ignore[unused-self]
         """The group browser has no level to cycle through."""
         return []
 
