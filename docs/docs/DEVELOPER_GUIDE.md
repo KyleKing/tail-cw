@@ -49,6 +49,8 @@ Check aiobotocore's supported range first
 
 A pushed tag triggers a GitHub Actions publish to PyPI through Trusted Publishing.
 
+The maintainer works trunk-based on `main` and releases from a local checkout, so a push alone publishes nothing. Contributors other than the maintainer fork the repository and open a pull request.
+
 ```sh
 uv run cz bump   # Bumps the version from the commit history, writes the changelog, tags
 git push --follow-tags

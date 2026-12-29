@@ -5,14 +5,14 @@ requires = ["uv_build>=0.9.26,<2.0"]
 [dependency-groups]
 dev = [
   "pytest-asyncio>=1.5.0",
-  "pytest-xdist>=3.8.0",
+  "pytest-xdist>=3.9.0",
 ]
 # Template-owned: `copier update` rewrites this group.
 # Add project dependencies to `dev` above or to `[project].dependencies`.
 # Keep these comments so project edits above merge cleanly.
 template = [
-  "calcipy[recommended]>=8.0.0",
-  "corallium>=2.4.0",
+  "calcipy[recommended]>=8.0.1",
+  "corallium>=2.4.1",
   "pyright>=1.1.414",
 ]
 
@@ -23,16 +23,17 @@ classifiers = [
   "Operating System :: OS Independent",
   "Programming Language :: Python :: 3.13",
   "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
   "aiobotocore>=3.9.0",
-  "argcomplete>=3.7.2",
+  "argcomplete>=3.9.3",
   "beartype>=0.23.1",
   "botocore>=1.43.46,<1.43.47",
-  "diskcache>=5.6.3",
+  "diskcache>=5.6.4",
   "duckdb>=2.0.1",
   "msgspec>=0.23.0",
-  "platformdirs>=4.14.9",
+  "platformdirs>=4.16.0",
   "polars>=2.2.0", # collect(engine='streaming') replaced the streaming= flag here
   "rich>=15.0.0",
   "textual-plotext>=1.0.1",
@@ -108,7 +109,7 @@ filterwarnings = [
 # Docs: https://github.com/charliermarsh/ruff
 # Tip: uv run ruff rule unused-noqa
 line-length = 120
-required-version = ">=0.17.7,<0.18.0"
+required-version = ">=0.17.8,<0.18.0"
 target-version = 'py313'
 
 [tool.ruff.format]
